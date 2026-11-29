@@ -65,6 +65,10 @@ From [balance-report.md](balance-report.md) (M7.5). **No balance changes yet:** 
 
 ## Points of Interest
 
+**Odds** (docs/poi-plan.md §2, `PoiOddsLogic`): 4% per new Expand button, about 1.5 POIs in a run to wave 45 (from a simulation of the vanilla map growth, not measured in play); the POI by weight (Blood Ritual 0.3, Ascension Merchant 0.3, Legendary Merchant 0.1, Soul Urn 0.7, the rest 1).
+- **Luck now reaches POIs:** an extra roll in category POI (Four-Leaf Clover gives +1 to all) raises the omen chance from 4% to 7.8%, nearly twice the POIs over the rest of the run (about 1.4 more if taken early), and keeps the rarer POI (Legendary Merchant 1.6% → 3.1%). In category WizardSpell it keeps the rarer spell (Goldify 2.6% → 5.1%; Fireball, Lightning and Ice Spikes weigh the same, so they tie and each goes 26% → 20%). Four-Leaf Clover's spec (`LuckReroll` plus a rarity upgrade of 0.3) counts none of this; at 15 points a POI, 1.4 more POIs is about 20 points early.
+- **Check in play:** does 1.5 a run feel right? Runs that end early see fewer, and the player can steer towards omens on several lanes.
+
 **Lightning Trap** (docs/poi-plan.md §4): 15.1 points against 15, rated at the best mana rate per wave.
 - **The mana is the main cost:** 15 mana/s is about 2,250 gold of mana buildings. So the best rate on the reference boards is low early (1 mana/s up to wave 5) and on boss waves, and the full 15 late.
 - **Value by wave** at the best rate: about 20–24 points from wave 4 to 10, about 12 late. It is strongest early and mid game.
@@ -83,7 +87,7 @@ From [balance-report.md](balance-report.md) (M7.5). **No balance changes yet:** 
   - Is selling used? Sell prices differ per merchant (half of *this* merchant's price), so the Legendary Merchant pays more for the same treasure than the Normal one.
   - Ascension Merchant at 65%: is one cheap ascension of your choice too strong compared to finding it in an offer?
 
-**Wizard's Tower** (docs/poi-plan.md §7): 17.6 points against 15 (P80 19.3, early 19.3, late 7.1), with a reach of 10.
+**Wizard's Tower** (docs/poi-plan.md §7): 17.0 points against 15 (P80 19.0, early 19.3, late 6.5), with a reach of 10. The spell weights changed to 1/1/1/0.5/0.25/0.1 (Fireball, Lightning, Ice Spikes, Tornado, Necromancy, Goldify); the power fitted for the old mix still holds (18.5 in the report before), so it wasn't refitted.
 - **Power** (his base damage by wave, `WizardTowerLogic.Power`): solved per wave so the tower is worth 15 points when it appears (probe `BalanceProbe.WizardTowerPower`, tests/out/wizard-tower.txt), fitted by a cubic: about 6 at wave 5, 35 at 10, 190 at 20, 450 at 30, 795 at 40. The reach went from 8 to 10 (his value early rose, so his damage there fell; late it barely changes).
 - **Late he can't reach the budget:** a spell every 5 s lands too few hits against the late boards, so even unlimited damage is worth about 15 points at wave 18, 9 at 30 and 6 at 40. From about wave 15 the power is the one that reaches 90% of that ceiling (his spells kill what they hit). Options if he should matter more late: more targets per spell (bigger blast, more spikes), a shorter interval that shrinks with the waves, or an omen window that ends (like the Soul Urn's, wave 40).
 - **Modelled, not measured:**

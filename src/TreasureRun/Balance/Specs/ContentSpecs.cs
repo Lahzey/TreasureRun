@@ -276,8 +276,8 @@ namespace TreasureRun.Balance
                     c.Mods.ExtraGold += gold;
                 })
                 .Offered(global::TreasureRun.Pois.WizardTowerLogic.MinWave)
-                .Because($"a random spell every 5 s at monsters within {(global::TreasureRun.Pois.WizardTowerLogic.Range):0} cells (fireball, lightning, ice spikes 3 in 11.4 each, tornado and " +
-                         "necromancy 1, goldify 0.4); damage fixed by wave, solved for 15 points per wave (probe BalanceProbe.WizardTowerPower). " +
+                .Because($"a random spell every 5 s at monsters within {(global::TreasureRun.Pois.WizardTowerLogic.Range):0} cells (weights fireball, lightning and " +
+                         "ice spikes 1, tornado 0.5, necromancy 0.25, goldify 0.1; luck keeps the rarer); damage fixed by wave, solved for 15 points per wave (probe BalanceProbe.WizardTowerPower). " +
                          "The ley link (10 mana/s for a spell every 4 s) needs the Ley Line Network and isn't rated");
         }
 

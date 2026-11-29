@@ -32,8 +32,25 @@ From the vanilla code (`TileManager`, `TileSpawnLocation`, `SpawnManager`):
    - An omen **can't be removed**. If a risky POI lands on your only path end and you are not up to it, tough luck.
 2. **Spawning:** after every expansion, **each new Expand button rolls** for an omen.
    - There is **no pity**, and **no protection** against several omens at once (a four-way split can show three).
-   - The roll goes through `Luck` (category `POI`). The chance is a setting (`PointsOfInterest.OmenChance`, default 10%).
+   - The roll goes through `Luck` (category `POI`). The chance is a setting (`PointsOfInterest.OmenChancePerButton`, default **4%**, `PoiOddsLogic.OmenChance`), for about **1.5 POIs in a run** to wave 45:
+     - A simulation of the vanilla map growth (`TileManager.SpawnNewTile`: 8 left, 16 straight and 8 right tiles, 2 of each split; singles forced early and late; a dead end once the open ends match the waves left) gives about **43 buttons** that roll in a run.
+     - About **36.7** of them are used and become a section rather than a dead end, for 1 to 4 lanes (34–37 when the player expands at random, 36–37 when omens go first). 4% × 36.7 ≈ 1.47 POIs, and about 1.7 omens seen.
+     - A run that ends early sees fewer.
    - The start tile's buttons don't roll.
+   - **Which POI:** by weight among those available at the wave (`PoiOddsLogic.Weights`, one table). Also through luck (category `POI`): with extra rolls the rarer POI is kept (see Luck below).
+
+     | POI | Weight | Share (all available) | With one extra roll |
+     |---|---|---|---|
+     | Laboratory, Lightning Trap, Lizard Nest, Wandering Merchant, Wizard's Tower | 1 each | 15.6% each | 12.2% each |
+     | Soul Urn | 0.7 | 10.9% | 18.3% |
+     | Blood Ritual | 0.3 | 4.7% | 8.8% |
+     | Ascension Merchant | 0.3 | 4.7% | 8.8% |
+     | Legendary Merchant | 0.1 | 1.6% | 3.1% |
+
+   - **Luck** (`Core/Luck.cs`, arithmetic in `Core/LuckLogic.cs`): every random check has a category, and luck is extra rolls. With +n the check is rolled n+1 times and the best result is kept, with −n the worst. Four-Leaf Clover gives +1 to every category, Lucky Coin +1 to treasure rarity.
+     - What "best" means is the caller's. For a treasure's rarity it is the higher rarity, however likely it is (20% Common and 25% Uncommon: Uncommon still wins). For POIs and the Wizard's spells it is the rarer outcome (`Luck.Rarest`).
+     - On a tie (equal weights) the earlier roll stays, so equal outcomes keep their odds among themselves.
+     - A chance check of p with one extra roll succeeds with 1 − (1 − p)²: the omen chance goes from 4% to 7.8%.
 3. **The whole section is predefined:**
    - A POI is the entire 7×7 tile, generated procedurally for **any exit combination**: one, two or three exits, in any direction.
    - So a POI never fails to fit. The only exception: when vanilla must place a **dead end** (an end tile with a portal), the omen is lost and the vanilla dead end stays.
@@ -47,7 +64,7 @@ From the vanilla code (`TileManager`, `TileSpawnLocation`, `SpawnManager`):
 ## 3. The system (as built)
 
 ### 3.1 Flow
-1. **A new Expand button appears** (`TileSpawnLocation.Start` postfix). `PoiDirector.OnMarker` rolls against `OmenChance` through `Luck`. On success it picks a POI by weight among those whose `MinWave` has passed, stores the omen in `RunState.PoiOmens` (grid position → id), and shows the badge (`OmenBadge`).
+1. **A new Expand button appears** (`TileSpawnLocation.Start` postfix). `PoiDirector.OnMarker` rolls against `OmenChancePerButton` through `Luck`. On success it picks a POI by weight among those whose `MinWave` has passed (`Luck.Rarest`), stores the omen in `RunState.PoiOmens` (grid position → id), and shows the badge (`OmenBadge`).
    - The badge is the icon to the left of the button, with the name below.
    - It is a child of the button, so it pops in and out with it.
 2. **The button is used** (`TileSpawnLocation.SpawnTile` prefix). The omen becomes pending.
@@ -85,6 +102,7 @@ From the vanilla code (`TileManager`, `TileSpawnLocation`, `SpawnManager`):
 | File | Role |
 |---|---|
 | `PoiDef.cs` | `PoiDef` (id, name, description, icon, weight, `MinWave`, `IsAvailable`, `Style`, `Attach`) and `PoiRegistry` |
+| `PoiOddsLogic.cs` | the omen chance and every POI's omen weight (pure) |
 | `PoiDirector.cs` | omen rolls, the pending omen, placement; debug hooks `ForceExits`, `ForceNextOmen` |
 | `PoiPatches.cs` | Harmony hooks (above), plus the debug filter on the tile choice |
 | `PoiSectionLogic.cs` | layout, routing, validation, mesh (pure) |
@@ -127,7 +145,7 @@ From the vanilla code (`TileManager`, `TileSpawnLocation`, `SpawnManager`):
   - `poi ritual` prints the nearest Blood Ritual's state; `poi ritual mana [n]` infuses at once (all that is left, or n), `rate <0-30>` sets its slider, `gold` offers the gold, `sacrifice [id]` gives a treasure (without an id the window opens), `kills [n]` adds killing blows (all that are left, or n; with a tower in the centre the entombment follows). For testing an attack quickly: `poi ritual new <tower>` puts a Blood Ritual omen on the nearest open Expand button and expands it into a ritual that comes complete (the first three rites done free, the tower built in its centre, the kills added: the entombment plays), `poi ritual omen <tower>` only places that omen (expand it where you like), `poi ritual done <tower>` completes the nearest ritual (an entombed one takes that tower's attack instead). `poi ritual solo [attack|all] [waves] [speed]` switches every other tower off and plays the given waves (default 12,15,18, x3) for each attack, printing the monsters that got through.
   - `cells <x> <z> [step]` prints a tile's height map.
   - `dump <object>` prints its hierarchy.
-- **Settings:** `PointsOfInterest.Enabled`, `PointsOfInterest.OmenChance`, `Debug.PoiForce` (every new button gets an omen).
+- **Settings:** `PointsOfInterest.Enabled`, `PointsOfInterest.OmenChancePerButton`, `Debug.PoiForce` (every new button gets an omen).
 - **Scenarios:**
   - `poi-sections`: an omen, then each exit combination as a section, checked by raycast against the layout, with its waypoint links.
   - `poi-lightning-trap`: the pole cells are blocked; strikes per second, damage per strike and mana per second at 15 and 5 mana/s; at 0; out of mana; close-up and popup screenshots.
@@ -189,7 +207,7 @@ Three POIs share the code, each with its own omen icon, wagon and shop skin:
 | Kind | Offers | Leaves | Omen weight | From wave |
 |---|---|---|---|---|
 | **Wandering Merchant** (`merchant`) | 3 treasures, no ascensions (rarity rolled like an offer, luck counts; no pity, no Prism) | once all 3 are bought | 1 | 2 |
-| **Legendary Merchant** (`legendary_merchant`) | 3 Legendary treasures | once all 3 are bought | 0.25 | 6 |
+| **Legendary Merchant** (`legendary_merchant`) | 3 Legendary treasures | once all 3 are bought | 0.1 | 6 |
 | **Ascension Merchant** (`ascension_merchant`) | 3 ascensions of towers in play (built towers, unlocked buildings); several may be for the same tower, since only one can be bought | after the first purchase | 0.3 | 6 |
 
 - An omen only rolls when the kind has enough to offer (3 treasures, or 2 Legendaries or ascensions).
@@ -312,16 +330,16 @@ An erratic wizard's crooked tower. Named with the possessive: someone lives ther
   - A spell picks its targets when it leaves the gadget, after the wind-up; with nobody left in range it fizzles. No second spell starts while one winds up.
   - `VoxTool preview <file.vox> --game` renders a model as the in-game camera sees it.
   - Omen icon `poi/wizard_tower`: the tower under its hat with all six gadgets as the game places them, simplified (the chimney behind the brim on the left with the lantern in front of it, the rod and orb behind the hat, the anemometer high on the right, the crystal on its balcony, the alembic on the ground); nothing the tower doesn't have, every part touching the next, the hat's tip exactly at the centre line. Colours: stone, the hat's violet, a darker violet for the chimney, gold, one warm orange (fire, runes, the window), cyan (ice, the orb), green (the lantern), iron, wood and the cups' white.
-- **Spells:** during waves he casts every **5 s** (`WizardTowerLogic.Interval`) at monsters within **10 cells** of the tower. With nobody in range the spell waits until someone comes. He picks at random by weight among the spells that have a target:
+- **Spells:** during waves he casts every **5 s** (`WizardTowerLogic.Interval`) at monsters within **10 cells** of the tower. With nobody in range the spell waits until someone comes. He picks at random by weight among the spells that have a target, through luck (category `WizardSpell`: with extra rolls the rarer spell is kept; the three everyday spells weigh the same, so between them the first roll stays; the shares with one extra roll are Fireball, Lightning and Ice Spikes 20.2% each, Tornado 21.9%, Necromancy 12.2%, Goldify 5.1%):
 
 | Spell | Weight | Target | Effect | Base damage (x Power), multipliers |
 |---|---|---|---|---|
-| **Fireball** | 3 (26%) | the largest group (monsters within 1.5 of each one; ties: furthest along), aimed where it will be when the ball lands | blast of radius 1.5, then a burn: half the blast again in 4 ticks over 2 s (his own burn, not vanilla's), flames on the burning | x1, 5/8/3 (fire bites armor) |
-| **Lightning** | 3 (26%) | the most shield; with no shields in range the most health and armor | one big hit: a bolt with forks from the orb, an X-ray flash | x4, 6/3/12 |
-| **Ice Spikes** | 3 (26%) | the fastest (ties: furthest along), three different monsters while there are enough | three spikes, each a hit and +25% slow (vanilla slow) | x1.2 each, 6/6/6 |
-| **Tornado** | 1 (9%) | the furthest along that isn't a boss | a funnel that drifts back up the path at 1 cell a second for 3.5 s; monsters it touches (not bosses) whirl inside it, are carried back, and are ground 4 times a second; released, they walk on from there | x0.5 per second, 5/5/5 |
-| **Necromancy** | 1 (9%) | none (his whole reach) | an aura for 4 s: monsters slain inside rise as the Necropolis's minions (`RisenMinion`: a fifth of their max health, walk back up the path, blow up on the first monster); a green circle at the reach, a sigil round the tower, wisps | none (the minions' blasts) |
-| **Goldify** | 0.4 (4%) | the toughest (shield + armor + health) that isn't a boss | the monster dies at once and stands for 1 s as a gold statue (a gilded copy), then bursts into coins: 25 times its kill gold in all | none |
+| **Fireball** | 1 (26%) | the largest group (monsters within 1.5 of each one; ties: furthest along), aimed where it will be when the ball lands | blast of radius 1.5, then a burn: half the blast again in 4 ticks over 2 s (his own burn, not vanilla's), flames on the burning | x1, 5/8/3 (fire bites armor) |
+| **Lightning** | 1 (26%) | the most shield; with no shields in range the most health and armor | one big hit: a bolt with forks from the orb, an X-ray flash | x4, 6/3/12 |
+| **Ice Spikes** | 1 (26%) | the fastest (ties: furthest along), three different monsters while there are enough | three spikes, each a hit and +25% slow (vanilla slow) | x1.2 each, 6/6/6 |
+| **Tornado** | 0.5 (13%) | the furthest along that isn't a boss | a funnel that drifts back up the path at 1 cell a second for 3.5 s; monsters it touches (not bosses) whirl inside it, are carried back, and are ground 4 times a second; released, they walk on from there | x0.5 per second, 5/5/5 |
+| **Necromancy** | 0.25 (6.5%) | none (his whole reach) | an aura for 4 s: monsters slain inside rise as the Necropolis's minions (`RisenMinion`: a fifth of their max health, walk back up the path, blow up on the first monster); a green circle at the reach, a sigil round the tower, wisps | none (the minions' blasts) |
+| **Goldify** | 0.1 (3%) | the toughest (shield + armor + health) that isn't a boss | the monster dies at once and stands for 1 s as a gold statue (a gilded copy), then bursts into coins: 25 times its kill gold in all | none |
 
   - Mini-bosses count as bosses.
   - Goldify: a monster turned to gold doesn't split or spawn anything, and the wizard counts as a tower type for its kill gold. The 24 extra kill golds are paid outside the kill, so gold multipliers count once (they are in the kill's own gold).

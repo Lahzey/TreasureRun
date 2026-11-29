@@ -7,7 +7,8 @@ namespace TreasureRun.Pois
 {
     /// <summary>
     /// Runs the Points of Interest of a Treasure Run (docs/poi-plan.md):
-    ///  - after each expansion, every new Expand button rolls for an omen (no pity, no cap: a four-way split can show three);
+    ///  - after each expansion, every new Expand button rolls for an omen (no pity, no cap: a four-way split can show three),
+    ///    and an omen is a POI by weight (<see cref="PoiOddsLogic"/>), both through luck;
     ///  - an omen can't be removed: using its button places the POI's section, whatever exits vanilla picked for it;
     ///  - a dead end (no exits) stays a vanilla dead end and the omen is lost.
     /// </summary>
@@ -54,9 +55,7 @@ namespace TreasureRun.Pois
                 List<PoiDef> pool = PoiRegistry.Available(wave, run);
                 if (pool.Count == 0) return null;
                 if (!ModConfig.DebugPoiForce.Value && !Luck.Check(LuckCategory.POI, Mathf.Clamp01(ModConfig.PoiOmenChance.Value))) return null;
-                float total = pool.Sum(d => d.Weight), r = Luck.Raw01() * total;
-                def = pool.Last();
-                foreach (PoiDef d in pool) { r -= d.Weight; if (r < 0f) { def = d; break; } }
+                def = Luck.Rarest(LuckCategory.POI, pool, d => d.Weight);
             }
             return def == null ? null : new PoiOmenRecord { Id = def.Id, X = x, Y = y, Wave = wave };
         }

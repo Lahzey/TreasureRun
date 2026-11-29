@@ -43,8 +43,10 @@ namespace TreasureRun.Core
             PoiEnabled = config.Bind("PointsOfInterest", "Enabled", true,
                 "Treasure Run: Points of Interest. After each expansion, every new Expand button may get an omen: the icon of " +
                 "the POI that the button will place (docs/poi-plan.md).");
-            PoiOmenChance = config.Bind("PointsOfInterest", "OmenChance", 0.1f,
-                "Chance (0-1) that a new Expand button gets an omen. Rolled through luck (category POI).");
+            // A new key, so the old default (10%) left in existing config files doesn't stay.
+            PoiOmenChance = config.Bind("PointsOfInterest", "OmenChancePerButton", (float)Pois.PoiOddsLogic.OmenChance,
+                "Chance (0-1) that a new Expand button gets an omen. Rolled through luck (category POI). About 37 buttons a run " +
+                "become a section, so the default 4% gives about 1.5 POIs in a run to wave 45.");
             DebugPoiForce = config.Bind("Debug", "PoiForce", false,
                 "Development: every new Expand button gets an omen (when a POI is available at the current wave).");
             ShowDevHud = config.Bind("Debug", "ShowDevHud", true,

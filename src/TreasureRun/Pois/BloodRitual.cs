@@ -45,7 +45,6 @@ namespace TreasureRun.Pois
             Id = BloodRitualLogic.Id,
             Name = "Blood Ritual",
             Icon = "poi/blood_ritual",
-            Weight = BloodRitualLogic.Weight,
             MinWave = BloodRitualLogic.MinWave,
             Description = $"An old circle of blood magic. Complete its four rites ({BloodRitualLogic.ManaNeeded} mana, {BloodRitualLogic.GoldNeeded} gold, " +
                           $"a treasure, {BloodRitualLogic.KillsNeeded} killing blows by the tower in its centre) and that tower is entombed in frozen blood: " +

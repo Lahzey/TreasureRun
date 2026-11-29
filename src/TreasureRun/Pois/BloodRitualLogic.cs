@@ -71,7 +71,6 @@ namespace TreasureRun.Pois
         public const int MinWave = 8;
         /// <summary>No omens after this wave: a later ritual would have no time to pay off.</summary>
         public const int LastOmenWave = 38;
-        public const float Weight = 0.7f;
 
         public const int ManaNeeded = 1500, MaxManaPerSecond = 30;
         public const int GoldNeeded = 1500;

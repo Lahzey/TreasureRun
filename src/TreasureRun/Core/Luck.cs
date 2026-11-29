@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 namespace TreasureRun.Core
 {
@@ -13,7 +14,10 @@ namespace TreasureRun.Core
         MiniBossChest,
         TreeChest,
         University,
+        /// <summary>A new Expand button's omen, and which POI it is (the rarer the better).</summary>
         POI,
+        /// <summary>The Wizard's Tower's spell (the rarer the better).</summary>
+        WizardSpell,
         /// <summary>Chance-based treasure effects (chain lightning, extra levels, ...).</summary>
         Proc,
         GoldenGoblin,
@@ -75,17 +79,18 @@ namespace TreasureRun.Core
         /// <summary>
         /// Generic best-of-n roll. <paramref name="compare"/> returns &gt; 0 when the first argument is better.
         /// </summary>
-        public static T Best<T>(LuckCategory category, Func<T> roll, Comparison<T> compare)
-        {
-            int extra = ExtraRolls(category);
-            T result = roll();
-            for (int i = 0; i < Math.Abs(extra); i++)
-            {
-                T next = roll();
-                int c = compare(next, result);
-                if (extra > 0 ? c > 0 : c < 0) result = next;
-            }
-            return result;
-        }
+        public static T Best<T>(LuckCategory category, Func<T> roll, Comparison<T> compare) =>
+            LuckLogic.Best(ExtraRolls(category), roll, compare);
+
+        /// <summary>
+        /// A weighted pick, rolled again with luck: <paramref name="better"/> (&gt; 0 when the first is better) decides
+        /// which roll is kept. Ties keep the earlier roll.
+        /// </summary>
+        public static T Weighted<T>(LuckCategory category, IReadOnlyList<T> items, Func<T, double> weight, Comparison<T> better) =>
+            Best(category, () => LuckLogic.Weighted(items, weight, Raw01()), better);
+
+        /// <summary>A weighted pick where the rarer outcome is the better one (lower weight wins; equal weights tie).</summary>
+        public static T Rarest<T>(LuckCategory category, IReadOnlyList<T> items, Func<T, double> weight) =>
+            Weighted(category, items, weight, LuckLogic.Rarer(weight));
     }
 }

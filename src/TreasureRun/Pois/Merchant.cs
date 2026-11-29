@@ -45,7 +45,6 @@ namespace TreasureRun.Pois
                 Name = NameOf(kind),
                 Icon = "poi/" + IdOf(kind),
                 MinWave = MerchantLogic.MinWave(kind),
-                Weight = kind == MerchantKind.Normal ? 1f : kind == MerchantKind.Legendary ? 0.25f : 0.3f,
                 Description = $"A merchant's wagon parked by the path, selling {what} (one at a discount) and buying your treasures " +
                               $"for half their price. {leaves}",
                 IsAvailable = run => MerchantStock.Candidates(kind, new List<TreasureDef>()).Count >= (kind == MerchantKind.Normal ? 3 : 2),

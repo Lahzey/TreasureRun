@@ -18,7 +18,6 @@ namespace TreasureRun.Pois
     {
         public const string Id = "lizard_nest";
         public const int MinWave = 3;
-        public const float Weight = 1f;
 
         /// <summary>Lizards: 1 at wave 1, rising to 5 at <see cref="RampTo"/>; hatchlings per lizard: 5 to 15.</summary>
         public const int MinLizards = 1, MaxLizards = 5, MinBrood = 5, MaxBrood = 15;

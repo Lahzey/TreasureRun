@@ -39,7 +39,6 @@ namespace TreasureRun.Pois
             Id = LaboratoryLogic.Id,
             Name = "Laboratory",
             Icon = "poi/laboratory",
-            Weight = LaboratoryLogic.Weight,
             MinWave = LaboratoryLogic.MinWave,
             Description = "An abandoned laboratory with an empty chamber. Build a tower or building in it to study its kind: " +
                           "every wave that kind gets a little better, for good. While it is studied, it does nothing else.",

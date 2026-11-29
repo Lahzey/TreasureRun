@@ -25,7 +25,6 @@ namespace TreasureRun.Pois
     {
         public const string Id = "laboratory";
         public const int MinWave = 2;
-        public const float Weight = 1f;
 
         /// <summary>What one wave of research gives (0.05 = 5%).</summary>
         public const double PerWave = 0.05;

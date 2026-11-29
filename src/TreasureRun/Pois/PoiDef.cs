@@ -14,7 +14,8 @@ namespace TreasureRun.Pois
         public string Id, Name, Description;
         /// <summary>Icon name in the icons folder (rendered from tools/IconTool/Icons).</summary>
         public string Icon;
-        public float Weight = 1f;
+        /// <summary>Omen weight (<see cref="PoiOddsLogic.Weights"/>, all in one table).</summary>
+        public double Weight => PoiOddsLogic.Weight(Id);
         /// <summary>First wave an omen of it can appear.</summary>
         public int MinWave = 1;
         public Func<RunState, bool> IsAvailable;

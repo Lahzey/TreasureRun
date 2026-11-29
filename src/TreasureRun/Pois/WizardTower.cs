@@ -226,7 +226,8 @@ namespace TreasureRun.Pois
             if (enemies.Count == 0) return false;
             WizardSpell? spell = Forced.HasValue && WizardTowerLogic.HasTarget(Forced.Value, targets)
                 ? Forced
-                : WizardTowerLogic.Pick(Luck.Raw01(), s => WizardTowerLogic.HasTarget(s, targets));
+                : Luck.Best(LuckCategory.WizardSpell, () => WizardTowerLogic.Pick(Luck.Raw01(), s => WizardTowerLogic.HasTarget(s, targets)),
+                            WizardTowerLogic.Better);
             if (spell == null) return false;
             Forced = null;
             WizardSpell chosen = spell.Value;

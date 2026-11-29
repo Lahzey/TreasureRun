@@ -33,7 +33,6 @@ namespace TreasureRun.Pois
             Id = LizardNestLogic.Id,
             Name = "Lizard Nest",
             Icon = "poi/lizard_nest",
-            Weight = LizardNestLogic.Weight,
             MinWave = LizardNestLogic.MinWave,
             Description = "A nest of giant lizards beside the path. In the wave it is found, they crawl out and join the attack: " +
                           "slow and tough, and when one dies its brood swarms out. Live through that wave, and the treasure chest " +

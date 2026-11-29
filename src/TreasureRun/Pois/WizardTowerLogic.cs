@@ -56,19 +56,28 @@ namespace TreasureRun.Pois
         public static readonly WizardSpell[] Spells =
             { WizardSpell.Fireball, WizardSpell.Lightning, WizardSpell.IceSpikes, WizardSpell.Tornado, WizardSpell.Necromancy, WizardSpell.Goldify };
 
-        /// <summary>Common 3, rare 1, very rare 0.4.</summary>
+        /// <summary>A spell's weight: its share of the casts is its weight over the total of the spells that have a target.</summary>
         public static double Weight(WizardSpell s)
         {
             switch (s)
             {
+                // The three everyday spells weigh the same, so with luck they tie and keep their own odds among
+                // themselves (the first roll stays) instead of the fireball losing to the other two.
                 case WizardSpell.Fireball:
                 case WizardSpell.Lightning:
-                case WizardSpell.IceSpikes: return 3;
-                case WizardSpell.Tornado:
-                case WizardSpell.Necromancy: return 1;
-                default: return 0.4;
+                case WizardSpell.IceSpikes: return 1;
+                case WizardSpell.Tornado: return 0.5;
+                case WizardSpell.Necromancy: return 0.25;
+                default: return 0.1;
             }
         }
+
+        /// <summary>
+        /// Which of two picked spells luck keeps (category WizardSpell, &gt; 0 when the first is better): the rarer one, the
+        /// rarer spells being the stronger ones. Equal weights tie (the earlier roll stays).
+        /// </summary>
+        public static int Better(WizardSpell? a, WizardSpell? b) =>
+            (b.HasValue ? Weight(b.Value) : double.MaxValue).CompareTo(a.HasValue ? Weight(a.Value) : double.MaxValue);
 
         public static double TotalWeight
         {
@@ -77,8 +86,6 @@ namespace TreasureRun.Pois
 
         /// <summary>Share of the casts that are this spell (when every spell has a target).</summary>
         public static double Chance(WizardSpell s) => Weight(s) / TotalWeight;
-
-        public static string Rarity(WizardSpell s) => Weight(s) >= 3 ? "common" : Weight(s) >= 1 ? "rare" : "very rare";
 
         public static string Name(WizardSpell s)
         {
