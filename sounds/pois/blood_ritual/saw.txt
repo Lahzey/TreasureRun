@@ -1,0 +1,6 @@
+pois/blood_ritual/saw
+  duration 1.20 s | peak -1.5 dBFS | RMS -10.8 dBFS | loudest 50 ms -8.9 dBFS
+  attack 30 ms | decays to -30 dB at 1.21 s | brightness (spectral centroid) 744
+  envelope per 50 ms (dBFS): -10 -13 -12 -10 -10 -13 -11 -9 -11 -12 -12 -10 -9 -11 -13 -10 -10 -12 -12 -10 -11 -10 -11 -11
+  brightness per 100 ms:    757 714 700 551 657 739 874 569 851 933 817 680
+  dominant pitch per 100 ms: 86 65 86 65 65 65 65 86 65 108 65 86

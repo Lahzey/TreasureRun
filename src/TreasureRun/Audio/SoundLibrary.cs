@@ -30,9 +30,10 @@ namespace TreasureRun.Audio
 
         /// <summary>
         /// Plays a one-shot at a world position through the vanilla pool. <paramref name="maxVoices"/> limits how many
-        /// copies of this sound play at once (a swarm of rockets should not stack into noise).
+        /// copies of this sound play at once (a swarm of rockets should not stack into noise). <paramref name="pitch"/> shifts it
+        /// (0.5 = an octave down), on top of the random variance.
         /// </summary>
-        public static void Play(string name, Vector3 position, float volume = 1f, float pitchVariance = 0.05f, int maxVoices = 6)
+        public static void Play(string name, Vector3 position, float volume = 1f, float pitchVariance = 0.05f, int maxVoices = 6, float pitch = 1f)
         {
             SFXManager sfx = SFXManager.instance;
             if (sfx == null || sfx.volume <= 0f) return;
@@ -49,13 +50,19 @@ namespace TreasureRun.Audio
             }
             source.transform.position = position;
             source.PlayClip(clip, sfx.volume * volume, pitchVariance);
+            if (pitch != 1f)
+            {
+                // Lower, the clip plays longer: keep the pool from taking the source back before it ends.
+                source.audioS.pitch *= pitch;
+                source.timer = clip.length / Mathf.Max(0.05f, source.audioS.pitch) + 0.1f;
+            }
         }
 
         /// <summary>
         /// Plays a one-shot in the world at full volume out to <paramref name="minDistance"/> (a temporary source with the
         /// game's spatial settings), for loud events the pool's sources would fade with the camera's height.
         /// </summary>
-        public static void PlayLoud(string name, Vector3 position, float volume, float minDistance)
+        public static void PlayLoud(string name, Vector3 position, float volume, float minDistance, float pitch = 1f)
         {
             SFXManager sfx = SFXManager.instance;
             AudioClip clip = Get(name);
@@ -74,8 +81,9 @@ namespace TreasureRun.Audio
             src.maxDistance = minDistance * 4f;
             src.clip = clip;
             src.volume = sfx.volume * volume;
+            src.pitch = pitch;
             src.Play();
-            UnityEngine.Object.Destroy(go, clip.length + 0.1f);
+            UnityEngine.Object.Destroy(go, clip.length / Mathf.Max(0.05f, pitch) + 0.1f);
         }
 
         /// <summary>

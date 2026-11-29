@@ -19,6 +19,7 @@ namespace SfxTool
             RegisterWizard();
             RegisterLizardNest();
             RegisterLaboratory();
+            RegisterBloodRitual();
         }
 
         /// <summary>One coin: a short metallic tick (two high partials) with a noise click.</summary>

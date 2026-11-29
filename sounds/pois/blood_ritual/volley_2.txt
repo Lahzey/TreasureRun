@@ -1,0 +1,6 @@
+pois/blood_ritual/volley_2
+  duration 0.40 s | peak -4.5 dBFS | RMS -17.4 dBFS | loudest 50 ms -11.5 dBFS
+  attack 60 ms | decays to -30 dB at 0.35 s | brightness (spectral centroid) 2.5k
+  envelope per 50 ms (dBFS): -31 -13 -11 -16 -29 -33 -35 -48
+  brightness per 100 ms:    3.6k 1.3k 1.0k 476
+  dominant pitch per 100 ms: 172 151 151 151

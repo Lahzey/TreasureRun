@@ -327,5 +327,214 @@ namespace TreasureRun.Tests
             Directory.CreateDirectory(dir);
             File.WriteAllText(Path.Combine(dir, "laboratory.txt"), sb.ToString());
         }
+
+        /// <summary>
+        /// Blood Ritual: each attack's points against the Blood Lance's at the same power (for their factors); the power
+        /// whose net points at completion (costs paid that wave) reach the budget, per wave; the entombed tower against an
+        /// average tower; the rating. Writes tests/out/blood-ritual.txt.
+        /// </summary>
+        [Test, Explicit]
+        public void WaveMeanMonster()
+        {
+            var sb = new StringBuilder();
+            var xs = new System.Collections.Generic.List<double>();
+            var ys = new System.Collections.Generic.List<double>();
+            for (int w = 1; w <= WaveModel.LastWave; w++)
+            {
+                WaveStats s = WaveModel.Get(w);
+                double n = System.Math.Max(1, s.Count);
+                double oneHit = s.Health / n / 10 + s.Armor / n / 5 + s.Shield / n / 5; // base damage that kills it with x10/x5/x5
+                sb.AppendLine($"{w,3} | mean {s.MeanTotal,9:0.0} | h {s.Health / n,8:0.0} a {s.Armor / n,8:0.0} s {s.Shield / n,8:0.0} | one hit (10/5/5) {oneHit,7:0.0} | count {s.Count,5:0} | boss {s.HasBoss}");
+                xs.Add(w); ys.Add(oneHit);
+            }
+            double[] c = CubicFit(xs, ys);
+            sb.AppendLine($"Cubic fit of the one-hit damage: {c[0]:0.###} + {c[1]:0.####} w + {c[2]:0.#####} w^2 + {c[3]:0.######} w^3");
+            string dir = Path.Combine(TestContext.CurrentContext.TestDirectory, "..", "..", "..", "..", "out");
+            Directory.CreateDirectory(dir);
+            File.WriteAllText(Path.Combine(dir, "wave-mean.txt"), sb.ToString());
+        }
+
+
+        /// <summary>The Blood Ritual's attack alone on the reference board's path at a wave: raw stream headroom.</summary>
+        public static double Solo(Pois.BloodAttack a, int w)
+        {
+            Board b = ReferenceBoards.Get(w, BoardVariant.Mixed).Clone();
+            b.Groups.Clear();
+            var ctx = new AtomContext { Board = b, Acquired = 0, Wave = w };
+            ContentSpecs.BloodRitual(Pois.BloodRitualLogic.Power, a, 0, 1, false).Atoms[0].Apply(ctx);
+            return Evaluator.Raw(b).RawStream;
+        }
+
+        /// <summary>
+        /// Factors that give every attack the solo headroom (mean over waves 16-28) of the attacks that held the waves alone
+        /// in play the way intended (Boiling Blood and Blood Thorns: a few waves after an early completion, then giving way).
+        /// </summary>
+        [Test, Explicit("fits the Blood Ritual's factors to a solo level")]
+        public void BloodRitualSoloFit()
+        {
+            int[] waves = { 16, 20, 24, 28 };
+            double Mean(Pois.BloodAttack a) { double s = 0; foreach (int w in waves) s += Solo(a, w); return s / waves.Length; }
+            double target = (Mean(Pois.BloodAttack.Boil) + Mean(Pois.BloodAttack.Thorns)) / 2;
+            var sb = new StringBuilder($"target solo headroom {target:0.00} (Boil {Mean(Pois.BloodAttack.Boil):0.00}, Thorns {Mean(Pois.BloodAttack.Thorns):0.00})\n");
+            foreach (Pois.BloodAttackDef d in Pois.BloodRitualLogic.Defs)
+            {
+                double coded = d.Factor, ratio = d.Second != null ? d.Second.Factor / d.Factor : 0, before = Mean(d.Attack);
+                void Set(double f) { d.Factor = f; if (d.Second != null) d.Second.Factor = f * ratio; }
+                double lo = System.Math.Log(coded / 20), hi = System.Math.Log(coded * 20);
+                for (int i = 0; i < 30; i++)
+                {
+                    double mid = (lo + hi) / 2;
+                    Set(System.Math.Exp(mid));
+                    if (Mean(d.Attack) < target) lo = mid; else hi = mid;
+                }
+                double fit = System.Math.Exp((lo + hi) / 2);
+                Set(coded);
+                sb.AppendLine($"{d.Name,-16} coded x{coded:0.000} solo {before:0.00} -> fit x{fit:0.000} (x{fit / coded:0.00})");
+            }
+            TestContext.WriteLine(sb.ToString());
+        }
+
+        [Test, Explicit("writes the Blood Ritual's solo headroom")]
+        public void BloodRitualSolo()
+        {
+            var sb = new StringBuilder();
+            foreach (Pois.BloodAttackDef def in Pois.BloodRitualLogic.Defs)
+            {
+                sb.Append($"{def.Name,-16}");
+                foreach (int w in new[] { 10, 12, 14, 16, 18, 20, 24, 28, 32, 36, 40 }) sb.Append($" {w}:{Solo(def.Attack, w):0.00}");
+                sb.AppendLine();
+            }
+            TestContext.WriteLine(sb.ToString());
+        }
+
+        [Test, Explicit]
+        public void BloodRitualLevers()
+        {
+            var sb = new StringBuilder();
+            const int d = Pois.BloodRitualLogic.CompletionDelay;
+            int[] waves = { 10, 15, 20, 25, 30, 35, 40 };
+            double Alone(Pois.BloodAttack a, double power, int w) =>
+                Valuation.PointsAt(ContentSpecs.BloodRitual(_ => power, a, d, 1, false), w - d, w, BoardVariant.Mixed);
+            int[] calib = { 12, 18, 24, 30, 36, 42 };
+            double Mean(Pois.BloodAttack a)
+            {
+                double sum = 0;
+                foreach (int w in calib) sum += Alone(a, Pois.BloodRitualLogic.Power(w), w);
+                return sum / calib.Length;
+            }
+            double lanceMean = Mean(Pois.BloodAttack.Lance);
+            sb.AppendLine($"Each attack alone at its coded factor, and the factor that matches its mean points (waves 12-42 by 6) to the Blood Lance's ({lanceMean:0.0}) at Power(w) (points jump where hits start killing: the fit is a hint):");
+            // A factor scales an attack's every part (the Storm's great strike with its ticks).
+            void SetFactor(Pois.BloodAttackDef def, double main, double ratio)
+            {
+
+                def.Factor = main;
+                if (def.Second != null) def.Second.Factor = main * ratio;
+            }
+            foreach (Pois.BloodAttackDef def in Pois.BloodRitualLogic.Defs)
+            {
+                double coded = def.Factor, before = Mean(def.Attack);
+                double ratio = def.Second != null ? def.Second.Factor / def.Factor : 0;
+                double lo = System.Math.Log(0.02), hi = System.Math.Log(50);
+                for (int i = 0; i < 30; i++)
+                {
+                    double mid = (lo + hi) / 2;
+                    SetFactor(def, System.Math.Exp(mid), ratio);
+                    if (Mean(def.Attack) < lanceMean) lo = mid; else hi = mid;
+                }
+                double fit = System.Math.Exp((lo + hi) / 2);
+                SetFactor(def, fit, ratio);
+                double after = Mean(def.Attack);
+                SetFactor(def, coded, ratio);
+                sb.Append($"{def.Name,-16} coded x{coded:0.00} mean {before,5:0.0} | fit x{fit:0.000} mean {after,5:0.0} |");
+                foreach (int w in calib) { SetFactor(def, fit, ratio); sb.Append($" {w}:{Alone(def.Attack, Pois.BloodRitualLogic.Power(w), w),5:0.0}"); SetFactor(def, coded, ratio); }
+                sb.AppendLine();
+            }
+
+            // Solo: the attack alone on an empty board (the reference board's lanes and path), damage capacity over the
+            // wave's hit points (raw stream headroom; 1 = it just holds the wave by itself).
+            sb.AppendLine();
+            sb.AppendLine("Solo: each attack alone on the board, raw stream headroom (capacity / hit points; >= 1 holds the wave alone)");
+            int[] soloWaves = { 10, 12, 14, 16, 18, 20, 24, 28, 32, 36, 40 };
+            sb.Append($"{"",-16}");
+            foreach (int w in soloWaves) sb.Append($" {w,5}");
+            sb.AppendLine();
+            foreach (Pois.BloodAttackDef def in Pois.BloodRitualLogic.Defs)
+            {
+                sb.Append($"{def.Name,-16}");
+                foreach (int w in soloWaves) sb.Append($" {Solo(def.Attack, w),5:0.00}");
+                sb.AppendLine();
+            }
+
+            sb.AppendLine();
+            sb.AppendLine("Rating by gold+mana scale and completion delay (Lance at Power(w)):");
+            foreach (int delay in new[] { 3, 4 })
+                foreach (double k in new[] { 2, 1, 0.8 })
+                {
+                    Spec s = ContentSpecs.BloodRitual(Pois.BloodRitualLogic.Power, Pois.BloodAttack.Lance, delay, k);
+                    Rating rr = Valuation.Rate("x", "x", "poi", null, false, s);
+                    sb.Append($"delay {delay} costs x{k:0.0}: {rr.Points:0.0} (P80 {rr.P80:0.0}, early {rr.Early:0.0}, late {rr.Late:0.0}, peak {rr.PeakWave}) |");
+                    for (int w = 8; w <= 44; w += 4) sb.Append($" {w}:{Valuation.Value(s, w, BoardVariant.Mixed):0.0}");
+                    sb.AppendLine();
+                }
+
+            sb.AppendLine();
+            sb.AppendLine("The Blood Lance at Power(w): its ceiling (damage without end), its points, in average towers, its share of the");
+            sb.AppendLine("board's damage, the board's towers, its hit, and the ritual's net points at completion (costs paid that wave)");
+            sb.AppendLine("wave | ceiling | alone | towers | dmg share | board towers | hit | net");
+            for (int w = Pois.BloodRitualLogic.MinWave + d; w <= WaveModel.LastWave; w += 3)
+            {
+                double power = Pois.BloodRitualLogic.Power(w);
+                double ceiling = Alone(Pois.BloodAttack.Lance, 1e6, w);
+                Board b = ReferenceBoards.Get(w, BoardVariant.Mixed);
+                double gold = 0;
+                foreach (TowerGroup g in b.Scope(null)) gold += b.GroupCost(g);
+                double avgCost = gold / System.Math.Max(1, b.TowerCount);
+                var one = new Spec().Custom(Category.Economy, "one more average tower", c => c.Mods.ExtraGold += avgCost);
+                double avg = Valuation.PointsAt(one, w, w, BoardVariant.Mixed);
+                double alone = Alone(Pois.BloodAttack.Lance, power, w);
+                Board with = b.Clone();
+                var ctx = new AtomContext { Board = with, Acquired = w - d, Wave = w };
+                ContentSpecs.BloodRitual(_ => power, Pois.BloodAttack.Lance, d, 1, false).Atoms[0].Apply(ctx);
+                Headroom h = Evaluator.Raw(with);
+                double mine = 0, all = 0;
+                foreach (GroupResult g in h.Groups) { all += g.Removed; if (g.Kind == TowerKind.Poi) mine += g.Removed; }
+                double net = Valuation.PointsAt(ContentSpecs.BloodRitual(_ => power, Pois.BloodAttack.Lance, d), w - d, w, BoardVariant.Mixed);
+                sb.AppendLine($"{w,4} | {ceiling,5:0.0} | {alone,5:0.0} | {alone / System.Math.Max(0.01, avg),4:0.0} | {mine / System.Math.Max(1, all),4:0%} | {b.TowerCount,4:0} | {power,6:0} | {net,5:0.0}");
+            }
+            sb.AppendLine();
+            sb.AppendLine("Power k*w^2: rating (gold+mana x1 / x0.7 / x0.5) and the Lance's share of the board's damage at waves 15, 21, 27, 33, 39");
+            foreach (double k in new[] { 0.6, 0.5, 0.45, 0.4 })
+            {
+                sb.Append($"k {k:0.00}:");
+                foreach (double cost in new[] { 1, 0.7, 0.5 })
+                {
+                    Rating rk = Valuation.Rate("x", "x", "poi", null, false, ContentSpecs.BloodRitual(w => System.Math.Max(10, k * w * w), Pois.BloodAttack.Lance, d, cost));
+                    sb.Append($" x{cost:0.0} {rk.Points,5:0.0} (P80 {rk.P80:0.0})");
+                }
+                sb.Append(" | share");
+                foreach (int w in new[] { 15, 21, 27, 33, 39 })
+                {
+                    Board with = ReferenceBoards.Get(w, BoardVariant.Mixed).Clone();
+                    var ctx = new AtomContext { Board = with, Acquired = w - d, Wave = w };
+                    ContentSpecs.BloodRitual(_ => k * w * w, Pois.BloodAttack.Lance, d, 1, false).Atoms[0].Apply(ctx);
+                    Headroom h = Evaluator.Raw(with);
+                    double mine = 0, all = 0;
+                    foreach (GroupResult g in h.Groups) { all += g.Removed; if (g.Kind == TowerKind.Poi) mine += g.Removed; }
+                    sb.Append($" {w}:{mine / System.Math.Max(1, all):0%}");
+                }
+                sb.AppendLine();
+            }
+            Rating r = Valuation.Rate(Pois.BloodRitualLogic.Id, "Blood Ritual", "poi", null, false, ContentSpecs.Poi(Pois.BloodRitualLogic.Id));
+            foreach (Pois.BloodAttackDef def in Pois.BloodRitualLogic.Defs)
+            {
+                Rating ra = Valuation.Rate("x", "x", "poi", null, false, ContentSpecs.BloodRitual(Pois.BloodRitualLogic.Power, def.Attack));
+                sb.AppendLine($"Rating with {def.Name,-16}: {ra.Points,5:0.0} (P80 {ra.P80:0.0}, early {ra.Early:0.0}, late {ra.Late:0.0})");
+            }
+            sb.AppendLine($"Rating as coded: {r.Points:0.0} points (P80 {r.P80:0.0}, early {r.Early:0.0}, late {r.Late:0.0}, peak {r.PeakWave}) {r.Flag}");
+            string dir = Path.Combine(TestContext.CurrentContext.TestDirectory, "..", "..", "..", "..", "out");
+            Directory.CreateDirectory(dir);
+            File.WriteAllText(Path.Combine(dir, "blood-ritual.txt"), sb.ToString());
+        }
     }
 }

@@ -114,8 +114,32 @@ namespace TreasureRun.Pois
             if (slider == null && ActionLabel != null && open.demolishButton != null)
             {
                 Text label = open.demolishText ?? open.demolishButton.GetComponentInChildren<Text>(true);
-                if (label != null) label.text = ActionLabel();
+                if (label != null)
+                {
+                    label.text = ActionLabel();
+                    FitLabel(label, open.demolishButton.transform as RectTransform);
+                }
             }
+        }
+
+        private Text fittedLabel;
+        private int labelSize;
+
+        /// <summary>
+        /// Our labels are longer than "Demolish": the font shrinks just enough for the text to fit inside the button (with
+        /// a margin) instead of running over its edges.
+        /// </summary>
+        private void FitLabel(Text label, RectTransform button)
+        {
+            if (label != fittedLabel) { fittedLabel = label; labelSize = label.fontSize; }
+            label.resizeTextForBestFit = false;
+            label.fontSize = labelSize;
+            if (button == null) return;
+            float labelScale = Mathf.Abs(label.transform.lossyScale.x), buttonScale = Mathf.Abs(button.lossyScale.x);
+            if (labelScale < 1e-6f) return;
+            float room = button.rect.width * buttonScale / labelScale * 0.84f;
+            float wanted = label.preferredWidth;
+            if (wanted > room && room > 0f) label.fontSize = Mathf.Max(1, Mathf.FloorToInt(labelSize * room / wanted));
         }
 
         /// <summary>

@@ -1,0 +1,6 @@
+pois/blood_ritual/blood_drop_3
+  duration 0.40 s | peak -7.0 dBFS | RMS -27.3 dBFS | loudest 50 ms -19.4 dBFS
+  attack 20 ms | decays to -30 dB at 0.30 s | brightness (spectral centroid) 3.1k
+  envelope per 50 ms (dBFS): -19 -26 -34 -38 -41 -43 -48 -60
+  brightness per 100 ms:    3.5k 2.1k 1.1k 909
+  dominant pitch per 100 ms: 86 129 108 108

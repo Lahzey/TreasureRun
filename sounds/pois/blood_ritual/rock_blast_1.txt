@@ -1,0 +1,6 @@
+pois/blood_ritual/rock_blast_1
+  duration 1.96 s | peak -1.5 dBFS | RMS -13.1 dBFS | loudest 50 ms -4.2 dBFS
+  attack 10 ms | decays to -30 dB at 1.76 s | brightness (spectral centroid) 599
+  envelope per 50 ms (dBFS): -4 -6 -8 -9 -10 -8 -8 -7 -7 -12 -16 -16 -17 -17 -19 -21 -17 -22 -23 -21 -24 -25 -31 -25 -33 -23 -29 -27 -30 -28 -29 -34 -30 -35 -35 -39 -40 -47 -58 -60
+  brightness per 100 ms:    1.3k 474 484 324 373 539 692 527 251 289 277 181 124 111 113 119 121 128 124 142
+  dominant pitch per 100 ms: 65 65 65 65 65 65 65 65 65 65 86 65 65 65 65 65 65 65 65 65

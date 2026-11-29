@@ -1,0 +1,6 @@
+pois/blood_ritual/thorn_land_3
+  duration 0.20 s | peak -2.0 dBFS | RMS -14.7 dBFS | loudest 50 ms -9.0 dBFS
+  attack 0 ms | decays to -30 dB at 0.14 s | brightness (spectral centroid) 390
+  envelope per 50 ms (dBFS): -9 -21 -33 -60
+  brightness per 100 ms:    240 1.9k
+  dominant pitch per 100 ms: 86 65

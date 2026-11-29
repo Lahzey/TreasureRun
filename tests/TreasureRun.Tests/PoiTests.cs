@@ -26,7 +26,7 @@ namespace TreasureRun.Tests
         {
             for (int seed = 0; seed < 25; seed++)
             {
-                foreach (SectionStyle style in new SectionStyle[] { new SectionStyle(), new LightningTrapStyle(), new MerchantStyle { Rotation = 90 * (seed % 4) }, new SoulUrnStyle(), new WizardTowerStyle(), new LizardNestStyle(), new LaboratoryStyle() })
+                foreach (SectionStyle style in new SectionStyle[] { new SectionStyle(), new LightningTrapStyle(), new MerchantStyle { Rotation = 90 * (seed % 4) }, new SoulUrnStyle(), new WizardTowerStyle(), new LizardNestStyle(), new LaboratoryStyle(), new BloodRitualStyle() })
                 {
                     SectionLayout l = PoiSectionLogic.Generate(exits, style, new SystemRng(seed));
                     Assert.That(PoiSectionLogic.Validate(l), Is.Null, $"{exits} seed {seed} {style.GetType().Name}");
@@ -570,6 +570,97 @@ namespace TreasureRun.Tests
             // Under the budget within the 10-wave horizon (balance-todo.md); the lever must still work.
             double more = Valuation.Rate(LaboratoryLogic.Id, "Laboratory", "poi", null, false, ContentSpecs.Laboratory(3 * LaboratoryLogic.PerWave)).Points;
             Assert.That(more, Is.GreaterThan(r.Points + 2), "more research per wave rates higher");
+        }
+
+        [Test]
+        public void BloodRitualTakesARandom3x3OfGrass([ValueSource(nameof(AllExits))] SectionExits exits)
+        {
+            var centres = new HashSet<(int, int)>();
+            for (int seed = 0; seed < 25; seed++)
+            {
+                SectionLayout l = PoiSectionLogic.Generate(exits, new BloodRitualStyle(), new SystemRng(seed));
+                var (cx, cz) = BloodRitualStyle.CentreOf(l);
+                centres.Add((cx, cz));
+                int reserved = 0;
+                for (int x = 0; x < SectionLayout.Size; x++)
+                    for (int z = 0; z < SectionLayout.Size; z++)
+                    {
+                        bool inside = BloodRitualLogic.InCircle(x - cx, z - cz);
+                        if (l.Cells[x, z] == SectionCell.Reserved) reserved++;
+                        Assert.That(l.Cells[x, z] == SectionCell.Reserved, Is.EqualTo(inside), $"{exits} seed {seed}: cell {x},{z}");
+                        if (inside) Assert.That(l.Height[x, z], Is.EqualTo(1), $"{exits} seed {seed}: the circle is level");
+                    }
+                Assert.That(reserved, Is.EqualTo(9), $"{exits} seed {seed}");
+            }
+            Assert.That(centres.Count, Is.GreaterThan(1), $"{exits}: the circle lands in different places");
+        }
+
+        [Test]
+        public void BloodRitualStepsRunInOrder()
+        {
+            Assert.That(BloodRitualLogic.StepOf(0, true, true, 100), Is.EqualTo(RitualStep.Mana), "mana first, whatever else is done");
+            Assert.That(BloodRitualLogic.StepOf(BloodRitualLogic.ManaNeeded, false, true, 100), Is.EqualTo(RitualStep.Gold));
+            Assert.That(BloodRitualLogic.StepOf(BloodRitualLogic.ManaNeeded, true, false, 100), Is.EqualTo(RitualStep.Sacrifice));
+            Assert.That(BloodRitualLogic.StepOf(BloodRitualLogic.ManaNeeded, true, true, 99), Is.EqualTo(RitualStep.Kills));
+            Assert.That(BloodRitualLogic.StepOf(BloodRitualLogic.ManaNeeded, true, true, BloodRitualLogic.KillsNeeded), Is.EqualTo(RitualStep.Done));
+            Assert.That(BloodRitualLogic.Progress(BloodRitualLogic.ManaNeeded / 2, false, false, 0), Is.EqualTo(0.125).Within(1e-9));
+            Assert.That(BloodRitualLogic.Progress(BloodRitualLogic.ManaNeeded, true, true, BloodRitualLogic.KillsNeeded / 2), Is.EqualTo(0.875).Within(1e-9));
+            Assert.That(BloodRitualLogic.ManaWanted(BloodRitualLogic.ManaNeeded - 3, 10), Is.EqualTo(3), "it takes no more than is left");
+            Assert.That(BloodRitualLogic.ManaWanted(0, 10), Is.EqualTo(10));
+        }
+
+        [Test]
+        public void BloodRitualHasAnAttackForEveryAttackingTower()
+        {
+            var seen = new HashSet<BloodAttack>();
+            foreach (TowerInfo t in TowerData.All)
+            {
+                BloodAttack? a = BloodRitualLogic.AttackOf(t.Kind);
+                if (t.Kind == TowerKind.Lookout) { Assert.That(a, Is.Null, "the Lookout lands no killing blows"); continue; }
+                Assert.That(a, Is.Not.Null, t.Name);
+                Assert.That(seen.Add(a.Value), Is.True, $"{t.Name}: its own attack");
+                Assert.That(BloodRitualLogic.Def(a.Value).Attack, Is.EqualTo(a.Value));
+            }
+            Assert.That(seen.Count, Is.EqualTo(System.Enum.GetValues(typeof(BloodAttack)).Length));
+            Assert.That(BloodRitualLogic.AttackOf(TowerKind.Poi), Is.Null);
+            // Damage: a multiple of the power unit, which grows with the square of the wave.
+            Assert.That(BloodRitualLogic.Power(20), Is.EqualTo(BloodRitualLogic.PowerScale * System.Math.Pow(20, BloodRitualLogic.PowerExponent)).Within(1e-9));
+            Assert.That(BloodRitualLogic.Damage(BloodAttack.Lance, 30),
+                        Is.EqualTo((int)System.Math.Round(BloodRitualLogic.Def(BloodAttack.Lance).Factor * BloodRitualLogic.Power(30))));
+            // The Blood Moon's mega beam: twice a turn's hit, every fifth shot (the turns rated at 4 in 5).
+            BloodAttackDef moon = BloodRitualLogic.Def(BloodAttack.Moon);
+            Assert.That(moon.Second.Factor, Is.EqualTo(moon.Factor * 2).Within(1e-9));
+            Assert.That(moon.Second.Interval, Is.EqualTo(moon.Interval * BloodRitualLogic.MoonMegaEvery).Within(1e-9));
+            Assert.That(moon.HitsEach, Is.EqualTo(1 - 1.0 / BloodRitualLogic.MoonMegaEvery).Within(1e-9));
+            Assert.That(BloodRitualLogic.Def(BloodAttack.Ray).Range, Is.EqualTo(20), "the Blood Judgement reaches far");
+            // Every hit bleeds for half its damage; the balance model sees the bleed and the Storm's great strike.
+            Assert.That(BloodRitualLogic.BleedOf(100), Is.EqualTo(50));
+            Assert.That(BloodRitualLogic.BleedOf(0), Is.EqualTo(0));
+            foreach (BloodAttackDef d in BloodRitualLogic.Defs)
+            {
+                var parts = BloodRitualLogic.InfosAt(d.Attack, 100);
+                Assert.That(parts.Count, Is.EqualTo(d.Second != null ? 2 : 1), d.Name);
+                Assert.That(parts.TrueForAll(p => p.info.Bleed == BloodRitualLogic.BleedShare), d.Name);
+            }
+            Assert.That(BloodRitualLogic.Def(BloodAttack.Storm).Second, Is.Not.Null, "the Crimson Storm's great strike");
+        }
+
+        [Test]
+        public void BloodRitualIsRatedAtThePoiBudget()
+        {
+            Spec s = ContentSpecs.Poi(BloodRitualLogic.Id);
+            Assert.That(s, Is.Not.Null);
+            Rating r = Valuation.Rate(BloodRitualLogic.Id, "Blood Ritual", "poi", null, false, s);
+            TestContext.WriteLine($"Blood Ritual: {r.Points:0.0} points (P80 {r.P80:0.0}, early {r.Early:0.0}, late {r.Late:0.0}, peak {r.PeakWave}) {r.Flag}");
+            // Over the usual +25%: its strength was set in play at the user's request (hold waves alone a few waves after an early
+            // completion), and the framework overrates it there (docs/balance-todo.md, Blood Ritual).
+            Assert.That(r.Points, Is.InRange(Pools.PoiBudget * 0.75, Pools.PoiBudget * 1.5), "near the POI budget (every attack equally likely)");
+            // The attacks are tuned against each other in play (poi ritual solo: each holds the waves alone a few waves after
+            // an early completion, then gives way). The framework ranks them differently (its one-hit cliff misses slow hits
+            // that kill through bleed and repeat passes: it rates the Blood Boulder below zero, the strongest in play), so
+            // their ratings are only printed (docs/balance-todo.md, Blood Ritual).
+            foreach (BloodAttackDef d in BloodRitualLogic.Defs)
+                TestContext.WriteLine($"{d.Name}: {Valuation.Rate("x", "x", "poi", null, false, ContentSpecs.BloodRitual(BloodRitualLogic.Power, d.Attack)).Points:0.0}");
         }
 
         private static bool PathCellsReachable(SectionLayout l)

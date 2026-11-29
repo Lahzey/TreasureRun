@@ -1,0 +1,6 @@
+pois/blood_ritual/rot
+  duration 0.90 s | peak -1.5 dBFS | RMS -18.7 dBFS | loudest 50 ms -9.7 dBFS
+  attack 10 ms | decays to -30 dB at 0.76 s | brightness (spectral centroid) 5.6k
+  envelope per 50 ms (dBFS): -10 -12 -16 -18 -19 -22 -23 -26 -28 -28 -29 -32 -33 -31 -34 -41 -51 -60
+  brightness per 100 ms:    5.7k 6.0k 6.5k 5.6k 3.3k 3.2k 3.0k 2.8k 2.4k
+  dominant pitch per 100 ms: 151 1.7k 1.4k 1.7k 1.6k 1.8k 1.5k 1.3k 1.4k

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Blood Ritual: a little stone tower entombed in spikes of frozen blood on the ritual circle, two pillars with blood-red flames beside it. Colours follow the models: basalt #3a3236 / #574c52, the channel of blood #a0101e, spikes #aa1428 / #7a0a1a with edges #ff6a78 and tips #ffb2ba, the tower's stone #b4aa98, flames #ff4040 / #ffb0a0, on night #1a0a0d. -->
+  <circle cx="32" cy="32" r="30" fill="#1a0a0d" stroke="#c8202e" stroke-width="3"/>
+  <g stroke="#1a0a0d" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round">
+    <!-- the circle and its channel of blood -->
+    <ellipse cx="32" cy="47" rx="23" ry="7.5" fill="#3a3236"/>
+    <ellipse cx="32" cy="47" rx="17" ry="5.2" fill="none" stroke="#a0101e" stroke-width="2"/>
+    <!-- the pillars: basalt shafts with glowing runes, braziers with flames -->
+    <path d="M9 46 V28 H14 V46 Z" fill="#574c52"/>
+    <path d="M10.5 40 H12.5 M11.5 34 V36" stroke="#ff4040" stroke-width="1.4"/>
+    <rect x="8" y="25.5" width="7" height="2.5" fill="#6e6870"/>
+    <path d="M9.5 25.5 Q11.5 17 13.5 25.5 Z" fill="#ff4040"/>
+    <path d="M10.8 25.5 Q11.5 21.5 12.2 25.5 Z" fill="#ffb0a0" stroke="none"/>
+    <path d="M50 46 V28 H55 V46 Z" fill="#574c52"/>
+    <path d="M51.5 40 H53.5 M52.5 34 V36" stroke="#ff4040" stroke-width="1.4"/>
+    <rect x="49" y="25.5" width="7" height="2.5" fill="#6e6870"/>
+    <path d="M50.5 25.5 Q52.5 17 54.5 25.5 Z" fill="#ff4040"/>
+    <path d="M51.8 25.5 Q52.5 21.5 53.2 25.5 Z" fill="#ffb0a0" stroke="none"/>
+    <!-- the tower inside: a little stone tower with a crenellated top -->
+    <path d="M27 47 V27 H25.5 V22 H28.5 V24 H30.8 V22 H33.2 V24 H35.5 V22 H38.5 V27 H37 V47 Z" fill="#b4aa98"/>
+    <rect x="30.6" y="30" width="2.8" height="4" fill="#5a4a3a" stroke="none"/>
+    <!-- the back spikes, leaning in over it -->
+    <path d="M21 48 L26 13 L29.5 48 Z" fill="#7a0a1a"/>
+    <path d="M34.5 48 L38 11 L43 48 Z" fill="#7a0a1a"/>
+    <!-- the front spikes, frozen blood with bright edges -->
+    <path d="M16 49 L22 24 L27 49 Z" fill="#aa1428"/>
+    <path d="M22 24 L24.5 49" stroke="#ff6a78" stroke-width="1.2"/>
+    <path d="M37 49 L42.5 22 L48 49 Z" fill="#aa1428"/>
+    <path d="M42.5 22 L45 49" stroke="#ff6a78" stroke-width="1.2"/>
+    <path d="M25 50 L32 30 L39 50 Z" fill="#c21c30"/>
+    <path d="M32 30 L35.5 50" stroke="#ff6a78" stroke-width="1.2"/>
+    <!-- pale tips -->
+    <path d="M26 13 L25.2 19 L27 19 Z M38 11 L37.3 17 L39 17 Z M22 24 L21.2 29 L23.2 29 Z M42.5 22 L41.7 27 L43.7 27 Z M32 30 L31 35 L33.2 35 Z" fill="#ffb2ba" stroke="none"/>
+  </g>
+</svg>

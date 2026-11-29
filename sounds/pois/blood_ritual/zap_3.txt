@@ -1,0 +1,6 @@
+pois/blood_ritual/zap_3
+  duration 0.70 s | peak -3.0 dBFS | RMS -18.7 dBFS | loudest 50 ms -14.4 dBFS
+  attack 25 ms | decays to -30 dB at 0.55 s | brightness (spectral centroid) 8.6k
+  envelope per 50 ms (dBFS): -14 -15 -15 -16 -16 -17 -19 -22 -27 -33 -41 -44 -48 -51
+  brightness per 100 ms:    8.9k 8.4k 8.8k 8.8k 7.9k 3.7k 1.7k
+  dominant pitch per 100 ms: 366 366 366 366 172 65 65

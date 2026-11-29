@@ -1,0 +1,6 @@
+pois/blood_ritual/drain
+  duration 1.00 s | peak -6.0 dBFS | RMS -20.4 dBFS | loudest 50 ms -11.7 dBFS
+  attack 225 ms | decays to -30 dB at 0.91 s | brightness (spectral centroid) 1.1k
+  envelope per 50 ms (dBFS): -20 -20 -29 -32 -12 -21 -29 -20 -14 -25 -32 -18 -22 -31 -35 -22 -28 -33 -40 -47
+  brightness per 100 ms:    895 1.6k 716 1.2k 891 838 1.2k 791 1.9k 1.7k
+  dominant pitch per 100 ms: 65 65 65 65 65 65 65 65 65 65

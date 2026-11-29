@@ -142,6 +142,23 @@ come first, then the families.
   - **Crackles and snaps** where it folds or pulls taut. Crackles are bright (1–4 kHz); snaps are short cracks with weight, around 500 Hz – 1 kHz and below, the loudest moments of the rustle.
 - **A flap** (cloth snapping taut) is a snap followed by a short swell of the body.
 
+### Rotors: helicopter chop (`BloodHeliChop` in `Recipes/BloodSounds.cs`)
+
+- A helicopter (the user's reference, 2.1 s) is a **dark** beat: a blade slap every 60 ms (16.7 Hz) over a steady drone (65-130 Hz). The slaps are 20-30 ms bursts that live at 200 Hz - 2 kHz; above 2 kHz there is almost nothing (4-8 kHz 30 dB under the low end, 8-16 kHz 70 dB under). A first try with slaps at 0.9 and 2.2 kHz was 10-20 dB too bright up there and sounded like a whirring fan; low-passed slaps round 420 Hz and 1 kHz with a 110 → 70 Hz whump, and a drone band round 320 Hz, came within about 3 dB in every band up to 4 kHz.
+- Chop rate = the thing it stands for (one chop per blade thrown: 33 Hz for the Blood Maelstrom). Above about 20 Hz the chops start to fuse into a rough buzz; `saw_half` keeps the reference's 16.7 Hz for comparison.
+- A periodic loop stays seamless if its length and the `Seamless` crossfade both hold whole periods (the chops in the crossfade then line up).
+
+### Rock and dirt: bursts, thuds (`RockBurst`, `ThornLand` in `Recipes/BloodSounds.cs`)
+
+- **Rock is dark; glass and ice are bright.** A crack high-passed at 500 Hz and gone in 20 ms, stone clacks at 400 Hz - 1.8 kHz, gravel grains at 300 Hz - 1 kHz, a body thump under 100 Hz: a burst with a spectral centroid round 1 kHz reads as stone. The Icicle Cannon's shatter (centroid 11.6 kHz) on a rolling boulder read as glass.
+- **An explosion that shakes the ground** is the burst plus a rumble after it: brown noise under 110 Hz trembling at 7-13 Hz (an amplitude wobble, itself wobbling slowly), dying over 1-2 s, and a larger room in the reverb.
+- **An impact on dirt** is a short dull thud (a sine falling 120 → 60 Hz, gone in 0.1 s, with low noise), a soft noise burst under 900 Hz and a few crumbs; no crack, nothing ringing.
+
+### Pitch without changing the length
+
+- A game-side pitch (`AudioSource.pitch`, `SoundLibrary.Play(..., pitch)`) resamples: half the pitch, twice as long. To change only the pitch, render the recipe again at the new pitch: scale every frequency (tones, filter bands and cut-offs, bells), keep every time and decay. That is what an editor's "change pitch" (a resample plus a time-stretch) approximates, but exactly, with no smeared hits. The Blood Moon's ladder (`BloodMoonStrike(pitch)`, `moon_rung_1`-`5`) is built this way.
+- Keep what must not move: a boom transposed two octaves down drops under 20 Hz and vanishes (hold it at a floor), and textures (crackles, rattles) can keep their pitch. Level the rungs by loudness (`LevelRms`), so a lower rung isn't quieter.
+
 ### Brittle and wet: shells, twigs, splats (`EggCrack`, `TwigRustle`, `Splat`)
 - **An egg cracking** (fitted to a recording by hand): three tiny ticks 8-10 ms apart as the shell gives (`Tick`: 1-2 ms of twice high-passed noise, 15-20 dB under the crack); the main crack, broadband with a bite round 2.7 kHz and a low-mid knock of the body (100-500 Hz, as loud as the crack); a duller second crack (1-2 kHz) 25 ms later; fragments crackling for 90 ms; two faint low knocks as it settles. Nothing rings.
 - **Twigs and dry grass** (`TwigRustle`): crisp grains (700 Hz - 4 kHz, a new level every 3-12 ms, mostly quiet) over `ClothRustle` high-passed twice, and only a little of the low "whff" of the moving mass, or the bed turns into a rumble.
@@ -233,6 +250,7 @@ When an example has many measured details, write the sound as a **model** and le
 - **Image:** waveform with the loudness envelope (orange) on top; spectrogram below (40 Hz to 16 kHz, log scale, dotted lines at 100 Hz, 1 kHz and 10 kHz; vertical lines every 100 ms, brighter every second). Bright = loud.
 - **Report:** duration, peak, RMS, loudest 50 ms, attack time, time until −30 dB, brightness (spectral centroid), and per-100 ms brightness and dominant pitch.
 - **Matching the game:** compare with `SoundReference/reference.md`. Most vanilla one-shots sit at a loudest-50 ms level of about −8 to −16 dBFS and an RMS of about −15 to −25 dBFS. Examples: `CardLoud` −15.5 / −20.0, `Explosion1` −9.0 / −16.3, `TeslaZap` −9.6 / −14.3.
+- **Compare what is heard, not the file.** Vanilla plays its clips at volume 1, so a Ballista shot is heard at −7.6 dBFS (loudest 50 ms) and its hit at about −9.5. What a mod sound is heard at is its file level + 20 log10(play volume), + 20 log10(min distance / 5) for `PlayLoud` and loops with a larger min distance (from a far camera). The Blood Ritual's attacks were levelled files played at 0.35-0.7: heard 10-20 dB under the Ballista, so only the loud mega beam came through over the music. Level the file and play at 1: weapon one-shots heard round −9 to −13, loops round −13 to −15 (a constant sound reads louder than a hit at the same level), the rare big hits louder.
 - **Louder than normalising allows:** a sound with sharp peaks (a slam) hits 0 dBFS long before it sounds loud. `.Normalize(-1).Drive(2.5).Normalize(-1)` soft-limits it: the quiet parts rise by up to 8 dB, the peaks stay (the shutter: loudest 50 ms −11.0 → −6.8 dBFS, RMS −21.1 → −15.8; lower the quiet layers a little afterwards, the limiter lifts them more than the peak). For variants whose sharp peaks differ (cracks, clicks), peak normalising leaves them up to 5 dB apart; `LevelRms(-20)` sets them to the same loudness and rounds the peaks off instead. World sounds fade with the camera's distance (the pool rolls off from 5 units); `SoundLibrary.PlayLoud` with a larger minimum distance (×5.62 = +15 dB for a far camera) keeps a loud event loud, and `PlayUi` plays without position (the same everywhere). A volume above 1 in `PlayUi` plays the clip on several sources started on the same sample, which add up coherently (2 = +6 dB); keep the file's peak below about −2 dBFS, since the sum can clip at full game volume.
 
 ## In the game

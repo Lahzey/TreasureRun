@@ -193,7 +193,58 @@ namespace TreasureRun.Balance
             ["wizard_tower"] = () => WizardTower(global::TreasureRun.Pois.WizardTowerLogic.Power),
             ["lizard_nest"] = () => LizardNest(1),
             ["laboratory"] = () => Laboratory(global::TreasureRun.Pois.LaboratoryLogic.PerWave),
+            ["blood_ritual"] = () => BloodRitual(global::TreasureRun.Pois.BloodRitualLogic.Power),
         };
+
+        /// <summary>
+        /// The Blood Ritual: complete <c>CompletionDelay</c> waves after its omen (Pois.BloodRitualLogic), from then the
+        /// entombed tower, a fixed source at <paramref name="power"/>: <paramref name="attack"/>, or without one every attack
+        /// equally likely (the kind entombed is whatever the player built in the centre; each attack a fourteenth of a
+        /// group). At completion: the gold, the mana (spare mana, <c>ManaGold</c> a gold each), the treasure sacrificed (the
+        /// least useful one, <c>SacrificePoints</c>) and the entombed tower itself (a copy of its kind, no refund).
+        /// <paramref name="costs"/> scales the gold and mana.
+        /// </summary>
+        public static Spec BloodRitual(Func<int, double> power, global::TreasureRun.Pois.BloodAttack? attack = null,
+                                       int delay = global::TreasureRun.Pois.BloodRitualLogic.CompletionDelay, double costs = 1, bool payCosts = true)
+        {
+            var defs = attack.HasValue
+                ? new[] { global::TreasureRun.Pois.BloodRitualLogic.Def(attack.Value) }
+                : global::TreasureRun.Pois.BloodRitualLogic.Defs;
+            double share = 1.0 / defs.Length;
+            string what = attack.HasValue ? defs[0].Name : "any of its attacks, equally likely";
+            bool Done(AtomContext c) => c.Wave >= c.Acquired + delay;
+            return S.Custom(Category.Offense, $"the entombed tower: {what}", c =>
+                {
+                    if (!Done(c)) return;
+                    foreach (var def in defs)
+                        foreach (var (info, part) in global::TreasureRun.Pois.BloodRitualLogic.InfosAt(def.Attack, power(c.Wave)))
+                        {
+                            var g = new TowerGroup { Kind = TowerKind.Poi, Count = share, Custom = info };
+                            g.Bonus.TargetFactor *= part.Targets;
+                            g.Bonus.Stun += part.Freeze;
+                            c.Board.Groups.Add(g);
+                        }
+                })
+                .Custom(Category.Economy, "the gold and the mana", c =>
+                {
+                    if (Done(c) && payCosts)
+                        c.Mods.ExtraGold -= costs * (global::TreasureRun.Pois.BloodRitualLogic.GoldNeeded
+                                                     + global::TreasureRun.Pois.BloodRitualLogic.ManaGold * global::TreasureRun.Pois.BloodRitualLogic.ManaNeeded);
+                })
+                .Custom(Category.Meta, "a treasure sacrificed", c => { if (Done(c) && payCosts) c.Mods.DirectPoints -= global::TreasureRun.Pois.BloodRitualLogic.SacrificePoints; })
+                .Custom(Category.Economy, "the tower entombed (no refund)", c =>
+                {
+                    if (!Done(c) || !payCosts) return;
+                    Board then = ReferenceBoards.Get(c.Acquired + delay, c.Board.Variant);
+                    foreach (var def in defs)
+                        c.Mods.ExtraGold -= share * then.Price(def.From, Math.Max(0, (then.Group(def.From)?.Count ?? 1) - 1));
+                })
+                .Offered(global::TreasureRun.Pois.BloodRitualLogic.MinWave)
+                .Because($"complete {delay} waves after the omen: {(global::TreasureRun.Pois.BloodRitualLogic.ManaNeeded)} mana " +
+                         $"({(global::TreasureRun.Pois.BloodRitualLogic.ManaGold):0.##} gold each), {(global::TreasureRun.Pois.BloodRitualLogic.GoldNeeded)} gold, " +
+                         $"a treasure ({(global::TreasureRun.Pois.BloodRitualLogic.SacrificePoints)} points) and the tower entombed; then {what}, fixed damage by wave " +
+                         $"with {(global::TreasureRun.Pois.BloodRitualLogic.BleedShare):P0} bleed (the attacks tuned in play to hold waves alone a few waves after an early completion)");
+        }
 
         /// <summary>
         /// The Wizard's Tower at a power (its base damage by wave, Pois.WizardTowerLogic.Power): every damaging spell is a

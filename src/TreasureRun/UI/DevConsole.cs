@@ -563,12 +563,18 @@ namespace TreasureRun.UI
                 Debugging.ObjectDump.Write(go.transform, depth, Print);
             });
 
-            Add("poi", "poi [list | omen <id> [all] | next <id> | exits <L|T|R|LT|LR|TR|LTR> | rate <0-15> | shop | buy <slot> | sell <id> | press <buy n|sell id> | close | souls [n] | fill [chest|gold|rune] | cast [fireball|lightning|ice|tornado|necromancy|goldify] | hatch | research [n]]",
+            Add("poi", "poi [list | omen <id> [all] | next <id> | exits <L|T|R|LT|LR|TR|LTR> | rate <0-15> | shop | buy <slot> | sell <id> | press <buy n|sell id> | close | souls [n] | fill [chest|gold|rune] | cast [fireball|lightning|ice|tornado|necromancy|goldify] | hatch | research [n] | ritual [mana [n] | rate <0-30> | gold | sacrifice [id] | kills [n] | new <tower> | omen <tower> | done <tower> | solo [attack,attack|all] [waves] [speed]]]",
                 "Points of Interest: list omens and sites; put an omen on the open Expand buttons (first, or all); make the next " +
                 "omen roll succeed; force the exits of the next tile; set the mana per second of the nearest Lightning Trap; open the " +
                 "nearest open merchant's shop, buy an offer or sell a treasure there directly, press a button of the open shop " +
                 "(confirmations need two presses), close the shop window; send souls into the nearest Soul Urn, or fill it at once " +
-                "(with a given reward, else a random one); make the nearest Wizard's Tower cast; hatch the nearest waiting Lizard Nest (during a wave); make the nearest busy Laboratory research n waves now.", true, a =>
+                "(with a given reward, else a random one); make the nearest Wizard's Tower cast; hatch the nearest waiting Lizard Nest (during a wave); make the nearest busy Laboratory research n waves now; " +
+                "the nearest Blood Ritual: its state, infuse mana at once (all that is left, or n), set its mana per second, offer the gold, " +
+                "sacrifice a treasure (by id; without one the window opens), add killing blows (all that are left, or n); " +
+                "a completed ritual entombing a tower (ballista, mortar, tesla, frost, flame, poison, shredder, encampment, vampire, " +
+                "cannon, monument, obelisk, radar, particle): 'new' expands the nearest open Expand button into one now, 'omen' puts " +
+                "the omen on it (expand it yourself), 'done' completes the nearest ritual (or swaps an entombed one's attack); 'solo' plays waves (default 12,15,18) with " +
+                "only the entombed ritual fighting, for each attack or one, and counts the monsters that get through.", true, a =>
             {
                 string sub = Arg(a, 0, "list").ToLowerInvariant();
                 Core.RunState run = TreasureRunMode.Run;
@@ -687,6 +693,65 @@ namespace TreasureRun.UI
                     int n = int.Parse(Arg(a, 1, "1"));
                     for (int i = 0; i < n; i++) l.ForceResearch();
                     Print($"Laboratory: {l.Status}. Research: {Pois.LabResearch.Summary()}");
+                    return;
+                }
+                if (sub == "ritual")
+                {
+                    string what = Arg(a, 1, "").ToLowerInvariant();
+                    if (what == "new" || what == "omen")
+                    {
+                        bool bare = Arg(a, 2, "") == "none";
+                        var (prefab, type) = RitualTower(Arg(a, 2, "ballista"));
+                        if (prefab == null && !bare) { Print($"No attacking tower matches '{Arg(a, 2, "")}'."); return; }
+                        Pois.PoiDef def = Pois.PoiRegistry.Find(Pois.BloodRitualLogic.Id);
+                        TileSpawnLocation marker = FindObjectsOfType<TileSpawnLocation>().Where(m => m.gameObject.activeInHierarchy)
+                            .OrderBy(m => m.transform.position.sqrMagnitude).FirstOrDefault(m => Pois.PoiDirector.PlaceOmen(m, def));
+                        if (marker == null) { Print("No open Expand button (or POIs are off)."); return; }
+                        Pois.BloodRitual.DevOnPlaced = bare ? (System.Action<Pois.BloodRitual>)null : r => r.StartCoroutine(CompleteRitual(r, prefab, type));
+                        Print($"Blood Ritual omen on the Expand button at {marker.posX},{marker.posY}: it comes complete, entombing a {type}.");
+                        if (what == "new") marker.SpawnTile();
+                        return;
+                    }
+                    Pois.BloodRitual r = Pois.BloodRitual.All.Where(x => x != null).OrderBy(x => x.Center.sqrMagnitude).FirstOrDefault();
+                    if (r == null) { Print("No Blood Ritual."); return; }
+                    if (what == "open") { r.DevOpenPopup(); Print("Popup opened."); return; }
+                    if (what == "solo")
+                    {
+                        if (!r.Complete) { Print("The nearest Blood Ritual isn't complete (poi ritual new <tower>)."); return; }
+                        string which = Arg(a, 2, "all").ToLowerInvariant();
+                        string[] names = which.Split(',');
+                        var attacks = Pois.BloodRitualLogic.Defs.Where(d => which == "all" || names.Any(n => d.Attack.ToString().ToLowerInvariant().Contains(n)
+                                                                           || d.Name.ToLowerInvariant().Contains(n))).Select(d => d.Attack).ToList();
+                        if (attacks.Count == 0) { Print($"No attack matches '{which}'."); return; }
+                        int[] waves = Arg(a, 3, "12,15,18").Split(',').Select(int.Parse).ToArray();
+                        float speed = float.Parse(Arg(a, 4, "3"), System.Globalization.CultureInfo.InvariantCulture);
+                        r.StartCoroutine(Debugging.BloodSolo.Run(r, attacks, waves, speed));
+                        return;
+                    }
+                    if (what == "done")
+                    {
+                        var (prefab, type) = RitualTower(Arg(a, 2, "ballista"));
+                        if (prefab == null) { Print($"No attacking tower matches '{Arg(a, 2, "")}'."); return; }
+                        if (r.Complete) Print(r.DevRetomb(type) ? $"Blood Ritual now attacks as an entombed {type}." : "Can't.");
+                        else r.StartCoroutine(CompleteRitual(r, prefab, type));
+                        return;
+                    }
+                    switch (what)
+                    {
+                        case "mana": r.DevInfuse(int.Parse(Arg(a, 2, Pois.BloodRitualLogic.ManaNeeded.ToString()))); break;
+                        case "rate": r.SetRate(int.Parse(Arg(a, 2, "10"))); break;
+                        case "gold": r.OfferGold(); break;
+                        case "sacrifice":
+                        {
+                            string id = Arg(a, 2, "");
+                            if (id.Length == 0) { Pois.SacrificeUI.Open(r); break; }
+                            TreasureDef def = FindTreasure(id);
+                            Print(def != null && r.Sacrifice(def) ? $"Sacrificed {def.Name}." : $"Can't sacrifice '{id}'{(def != null ? ": " + (Pois.BloodRitual.WhyNot(def) ?? "not owned or not this rite") : "")}.");
+                            break;
+                        }
+                        case "kills": r.DevKills(int.Parse(Arg(a, 2, Pois.BloodRitualLogic.KillsNeeded.ToString()))); break;
+                    }
+                    Print($"Blood Ritual: {r.Status}");
                     return;
                 }
                 Print("Unknown subcommand.");
@@ -939,6 +1004,48 @@ namespace TreasureRun.UI
             if (pay) ResourceManager.instance.Spend(price);
             message = $"Built {match.Key} at {x},{z} (height +{Mathf.RoundToInt(pos.y * 3f) - 1}){(Pois.LabSpecimen.Is(go) ? " in a Laboratory's chamber" : "")}.";
             return go;
+        }
+
+        /// <summary>The build prefab name and tower type of an attacking tower by any part of its name or type (not the Lookout).</summary>
+        private static (string prefab, TowerType type) RitualTower(string query)
+        {
+            string q = query.ToLowerInvariant();
+            if (q == "ballista") q = "crossbow";
+            if (q == "mortar") q = "morter";
+            if (q == "vampire" || q == "lair") q = "vampire";
+            var towers = new List<(string prefab, TowerType type)>();
+            foreach (var p in BuildPrefabs())
+            {
+                Tower t = p.Value.Key.GetComponent<Tower>();
+                if (t == null || t.towerType == TowerType.Lookout) continue;
+                if (!Enum.TryParse(t.towerType.ToString(), out Balance.TowerKind kind) || Pois.BloodRitualLogic.AttackOf(kind) == null) continue;
+                towers.Add((p.Key, t.towerType));
+            }
+            // The exact type first ("cannon" is the Cannon, not the Particle Cannon), then any part of a name.
+            foreach (var t in towers) if (string.Equals(t.type.ToString(), q, StringComparison.OrdinalIgnoreCase)) return t;
+            foreach (var t in towers) if (t.type.ToString().StartsWith(q, StringComparison.OrdinalIgnoreCase)) return t;
+            foreach (var t in towers) if (Matches(t.prefab, q) || Matches(t.type.ToString(), q)) return t;
+            return (null, TowerType.Crossbow);
+        }
+
+        /// <summary>
+        /// Completes a Blood Ritual for testing: the first three rites at once, the tower built free in its centre, the
+        /// kills added; the ritual then entombs it as in play.
+        /// </summary>
+        private static System.Collections.IEnumerator CompleteRitual(Pois.BloodRitual r, string prefab, TowerType type)
+        {
+            yield return null;
+            if (r == null) yield break;
+            r.DevRites();
+            yield return null;
+            Vector2Int g = r.Grid;
+            GameObject built = BuildAt(prefab, g.x, g.y, false, out string message);
+            Print(message);
+            if (built == null) yield break;
+            yield return new WaitForSeconds(0.1f);
+            r.DevScan();
+            r.DevKills(Pois.BloodRitualLogic.KillsNeeded);
+            Print($"Blood Ritual at {g.x},{g.y}: entombing the {type}.");
         }
 
         /// <summary>Build button prefab per name (key = prefab name), with its flyweight for the price.</summary>

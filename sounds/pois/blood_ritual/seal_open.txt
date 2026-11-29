@@ -1,0 +1,6 @@
+pois/blood_ritual/seal_open
+  duration 1.20 s | peak -1.0 dBFS | RMS -19.7 dBFS | loudest 50 ms -10.6 dBFS
+  attack 855 ms | decays to -30 dB at 1.15 s | brightness (spectral centroid) 3.6k
+  envelope per 50 ms (dBFS): -28 -23 -24 -22 -21 -21 -22 -24 -24 -24 -24 -24 -24 -23 -25 -27 -13 -11 -16 -19 -24 -25 -31 -47
+  brightness per 100 ms:    2.0k 2.4k 2.4k 2.1k 2.0k 2.0k 1.8k 1.9k 6.3k 4.2k 3.3k 1.4k
+  dominant pitch per 100 ms: 366 194 129 215 258 108 280 280 65 65 65 65

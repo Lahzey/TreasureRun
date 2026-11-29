@@ -49,6 +49,7 @@ namespace TreasureRun.Pois
             all.Add(WizardTower.Create());
             all.Add(LizardNest.Create());
             all.Add(Laboratory.Create());
+            all.Add(BloodRitual.Create());
         }
 
         /// <summary>POIs whose omen can appear at a wave.</summary>

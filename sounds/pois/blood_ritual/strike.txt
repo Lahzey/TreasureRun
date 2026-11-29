@@ -1,0 +1,6 @@
+pois/blood_ritual/strike
+  duration 1.80 s | peak -2.0 dBFS | RMS -18.9 dBFS | loudest 50 ms -9.0 dBFS
+  attack 110 ms | decays to -30 dB at 1.51 s | brightness (spectral centroid) 5.4k
+  envelope per 50 ms (dBFS): -35 -11 -9 -16 -15 -18 -18 -20 -18 -14 -16 -16 -19 -21 -21 -24 -23 -23 -28 -26 -30 -30 -29 -29 -37 -32 -36 -40 -41 -40 -41 -42 -48 -56 -60 -60
+  brightness per 100 ms:    7.9k 7.0k 7.5k 7.2k 1.8k 414 278 238 211 230 439 296 259 263 262 203 215 199
+  dominant pitch per 100 ms: 65 65 65 65 65 65 65 86 65 65 108 65 108 151 129 65 65 86

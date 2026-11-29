@@ -1,0 +1,6 @@
+pois/blood_ritual/lance_3
+  duration 0.55 s | peak -3.5 dBFS | RMS -18.9 dBFS | loudest 50 ms -9.9 dBFS
+  attack 0 ms | decays to -30 dB at 0.40 s | brightness (spectral centroid) 4.8k
+  envelope per 50 ms (dBFS): -10 -17 -21 -25 -28 -28 -31 -35 -41 -49 -60
+  brightness per 100 ms:    3.6k 4.9k 5.6k 6.2k 6.2k 3.7k
+  dominant pitch per 100 ms: 129 108 151 151 151 172

@@ -1,0 +1,6 @@
+pois/blood_ritual/jet
+  duration 2.00 s | peak -3.0 dBFS | RMS -16.5 dBFS | loudest 50 ms -14.7 dBFS
+  attack 1000 ms | decays to -30 dB at 2.01 s | brightness (spectral centroid) 5.0k
+  envelope per 50 ms (dBFS): -18 -21 -18 -20 -16 -17 -16 -17 -17 -15 -17 -15 -18 -16 -16 -16 -17 -18 -15 -16 -16 -18 -15 -18 -16 -17 -16 -17 -18 -16 -15 -15 -18 -16 -16 -18 -17 -17 -16 -17
+  brightness per 100 ms:    5.1k 5.0k 4.9k 5.0k 5.0k 4.9k 5.0k 4.9k 5.1k 4.9k 5.0k 4.9k 5.0k 5.1k 5.0k 4.9k 5.0k 4.9k 4.9k 4.9k
+  dominant pitch per 100 ms: 108 129 86 86 151 86 108 65 151 129 86 65 129 129 65 86 65 65 129 108

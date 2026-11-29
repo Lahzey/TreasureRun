@@ -6,7 +6,7 @@ How to read it (docs/balance-framework.md): **points** ≈ % tougher monsters th
 
 Budgets: cards 2–6, Common 12, Uncommon 18, Rare 24, Epic 30, Legendary 36, Mythical 54; ascensions 25% more than their rarity; Points of Interest 15. All constants are uncalibrated until M8. The treasures are mostly placeholders: no balance changes until M9.
 
-**Summary:** 653 items, 36 over budget, 470 under, 1 unrated, 0 missing specs.
+**Summary:** 654 items, 36 over budget, 470 under, 1 unrated, 0 missing specs.
 
 ## Treasures
 
@@ -212,6 +212,7 @@ Budgets: cards 2–6, Common 12, Uncommon 18, Rare 24, Epic 30, Legendary 36, My
 | **Legendary Merchant** (`legendary_merchant`) | POI | 20.3 | 15.0 | **over** | 16.6 / 12.0 / w13 | 1.00 · 0.79 |  | 0/0/-41/0/59 | formula | the discounted offer and one more bought, rated at their budgets; price from MerchantLogic |
 | **Wizard's Tower** (`wizard_tower`) | POI | 18.5 | 15.0 |  | 20.9 / 6.8 / w8 | 1.00 · 0.70 |  | 56/3/41/0/0 | formula | a random spell every 5 s at monsters within 10 cells (fireball, lightning, ice spikes 3 in 11.4 each, tornado and necromancy 1, goldify 0.4); damage fixed by wave, solved for 15 points per wave (probe BalanceProbe.WizardTowerPower). The ley link (10 mana/s for a spell every 4 s) needs the Ley Line Network and isn't rated |
 | **Lizard Nest** (`lizard_nest`) | POI | 17.1 | 15.0 |  | 10.5 / 16.1 / w25 | 1.00 · 0.87 |  | 0/0/11/-15/75 | formula | 1-5 lizards (12x the wave's average monster in health, 1.2x in armor), each releasing 5-15 hatchlings (0.12x), counted as more health and armor on its one wave; then a chest |
+| **Blood Ritual** (`blood_ritual`) | POI | 16.4 | 15.0 |  | 27.9 / 3.1 / w8 | 1.00 · 0.59 |  | 53/0/-39/0/-7 | formula | complete 4 waves after the omen: 1500 mana (0.1 gold each), 1500 gold, a treasure (9 points) and the tower entombed; then any of its attacks, equally likely, fixed damage by wave with 50 % bleed (the attacks tuned in play to hold waves alone a few waves after an early completion) |
 | **Wandering Merchant** (`merchant`) | POI | 16.3 | 15.0 |  | 15.5 / 14.6 / w13 | 1.00 · 0.95 |  | 0/0/-35/0/65 | formula | the discounted offer and one more bought, rated at their budgets; price from MerchantLogic |
 | **Ascension Merchant** (`ascension_merchant`) | POI | 15.7 | 15.0 |  | 14.6 / 14.7 / w15 | 1.00 · 0.97 |  | 0/0/-30/0/70 | formula | one ascension bought (the discounted one half the time), rated at its budget; price from MerchantLogic |
 | **Lightning Trap** (`lightning_trap`) | POI | 14.1 | 15.0 |  | 8.9 / 13.4 / w8 | 1.00 · 0.84 |  | 100/0/0/0/0 | formula | strikes everything in the centre cell 4 times a second; 0-15 mana/s (rated at the best rate per wave), damage in proportion, mana paid in mana buildings; solved for 15 points per wave |

@@ -134,23 +134,27 @@ namespace TreasureRun.Pois
 
         /// <summary>
         /// Build mode: a mouse ray aimed at an empty chamber past the lab's tall boxes shows the ghost in the chamber
-        /// (vanilla would stop at the box: not grass, no ghost). Runs after the War Blimp's deck hook and leaves a deck to it.
+        /// (vanilla would stop at the box: not grass, no ghost); the same for a Blood Ritual's open centre. Runs after the
+        /// War Blimp's deck hook and leaves a deck to it.
         /// </summary>
         [HarmonyPrefix, HarmonyPatch(typeof(BuildingManager), nameof(BuildingManager.SamplePoint)), HarmonyPriority(Priority.Low)]
         private static bool SamplePointPrefix(BuildingManager __instance, ref bool __result)
         {
-            if (!TreasureRunMode.Active || Laboratory.All.Count == 0 || Camera.main == null || BlimpDeckPatches.OverDeck) return true;
+            if (!TreasureRunMode.Active || Laboratory.All.Count == 0 && BloodRitual.All.Count == 0 || Camera.main == null || BlimpDeckPatches.OverDeck) return true;
             if (!SampleChamber(__instance, Camera.main.ScreenPointToRay(Input.mousePosition))) return true;
             __result = true;
             return false;
         }
 
-        /// <summary>Shows the build ghost in the empty chamber a ray aims at (the mouse's, or a scenario's); false if none.</summary>
+        /// <summary>
+        /// Shows the build ghost in the empty chamber (or open ritual centre) a ray aims at (the mouse's, or a scenario's);
+        /// false if none.
+        /// </summary>
         internal static bool SampleChamber(BuildingManager bm, Ray ray)
         {
-            Laboratory lab = Laboratory.ChamberUnder(ray, bm.buildableMask);
-            if (lab == null) return false;
-            bm.DisplayGhost(lab.Slot, lab.Slot.y > 0.34f ? "+" + (Mathf.RoundToInt(lab.Slot.y * 3f) - 1) : "");
+            Vector3? slot = Laboratory.ChamberUnder(ray, bm.buildableMask)?.Slot ?? BloodRitual.CentreUnder(ray, bm.buildableMask)?.Slot;
+            if (slot == null) return false;
+            bm.DisplayGhost(slot.Value, slot.Value.y > 0.34f ? "+" + (Mathf.RoundToInt(slot.Value.y * 3f) - 1) : "");
             return true;
         }
 

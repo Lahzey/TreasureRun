@@ -1,0 +1,6 @@
+pois/blood_ritual/raven_3
+  duration 0.60 s | peak -1.5 dBFS | RMS -17.7 dBFS | loudest 50 ms -12.9 dBFS
+  attack 15 ms | decays to -30 dB at 0.55 s | brightness (spectral centroid) 4.0k
+  envelope per 50 ms (dBFS): -13 -13 -16 -23 -16 -15 -21 -24 -27 -30 -36 -51
+  brightness per 100 ms:    3.9k 3.4k 4.3k 4.4k 4.0k 2.9k
+  dominant pitch per 100 ms: 1.1k 1.1k 1.1k 1.3k 1.1k 1.0k

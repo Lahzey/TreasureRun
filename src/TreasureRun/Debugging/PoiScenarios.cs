@@ -11,7 +11,7 @@ namespace TreasureRun.Debugging
     /// <summary>Points of Interest (docs/poi-plan.md): omens, generated sections for every exit combination, the Lightning Trap.</summary>
     internal static class PoiScenarios
     {
-        public static IEnumerable<Scenario> All => new Scenario[] { new PoiSectionsScenario(), new LightningTrapScenario(), new MerchantScenario(), new SoulUrnScenario(), new WizardTowerScenario(), new LizardNestScenario(), new LaboratoryScenario() };
+        public static IEnumerable<Scenario> All => new Scenario[] { new PoiSectionsScenario(), new LightningTrapScenario(), new MerchantScenario(), new SoulUrnScenario(), new WizardTowerScenario(), new LizardNestScenario(), new LaboratoryScenario(), new BloodRitualScenario() };
 
         /// <summary>Lets the running wave end (killing everything) so the Expand buttons are open again.</summary>
         public static IEnumerator OpenButtons(ScenarioContext c)

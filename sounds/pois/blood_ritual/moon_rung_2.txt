@@ -1,0 +1,6 @@
+pois/blood_ritual/moon_rung_2
+  duration 1.40 s | peak -2.6 dBFS | RMS -17.0 dBFS | loudest 50 ms -7.9 dBFS
+  attack 185 ms | decays to -30 dB at 1.03 s | brightness (spectral centroid) 4.1k
+  envelope per 50 ms (dBFS): -35 -28 -10 -8 -9 -13 -14 -17 -22 -22 -23 -21 -20 -23 -27 -26 -29 -32 -33 -37 -37 -38 -40 -42 -45 -50 -56 -60
+  brightness per 100 ms:    7.1k 5.5k 4.7k 4.2k 1.5k 686 468 371 335 537 684 454 733 410
+  dominant pitch per 100 ms: 258 65 65 301 301 301 301 301 301 301 301 301 301 301
