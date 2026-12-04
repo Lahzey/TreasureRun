@@ -36,6 +36,7 @@ namespace TreasureRun
             Voxels.ModelOverrides.Initialize();
             Castles.CastleCatalog.RegisterAll();
             Castles.CastlePatches.Initialize();
+            Recording.RunRecorder.Initialize();
 
             harmony = new Harmony(Guid);
             harmony.PatchAll(typeof(Plugin).Assembly);

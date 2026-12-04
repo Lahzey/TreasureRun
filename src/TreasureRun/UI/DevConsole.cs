@@ -31,7 +31,9 @@ namespace TreasureRun.UI
         private static readonly List<string> lines = new List<string>();
         private static StringBuilder capture;
 
-        private bool open;
+        private static bool open;
+        /// <summary>The console window is open (its text field takes the keys).</summary>
+        public static bool IsOpen => open;
         private bool focus;
         private string input = "";
         private readonly List<string> history = new List<string>();
@@ -41,6 +43,9 @@ namespace TreasureRun.UI
         private float pollTimer;
 
         public static bool GodMode { get; private set; }
+
+        /// <summary>The console folder (in.txt, out.txt and reports).</summary>
+        internal static string ConsoleDir => Dir;
 
         private static string Dir
         {
@@ -94,7 +99,7 @@ namespace TreasureRun.UI
                 string cmd = raw.Trim();
                 if (cmd.Length == 0) continue;
                 capture = new StringBuilder();
-                Execute(cmd);
+                Execute(cmd, fromFile: true);
                 output.Append(capture).Append("#done ").AppendLine(cmd);
                 capture = null;
             }
@@ -189,7 +194,19 @@ namespace TreasureRun.UI
             if (lines.Count > 1000) lines.RemoveRange(0, lines.Count - 1000);
         }
 
-        public static void Execute(string commandLine)
+        /// <summary>Commands that only read or show things: typed in the in-game console, they leave a run unflagged.</summary>
+        private static readonly HashSet<string> ReadOnly = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+        {
+            "help", "state", "cards", "buildings", "balance", "treasuredoc", "shot", "zoom", "active", "bounds", "dump",
+            "cells", "planes", "castleinfo", "closeui", "speed",
+            // autoplay marks its runs itself
+        };
+
+        /// <summary>
+        /// Runs a console command. Every command from the command file (in.txt, how tools drive the game), and every
+        /// command typed in that changes the game, flags the run as automated in its recording (RunRecorder).
+        /// </summary>
+        public static void Execute(string commandLine, bool fromFile = false)
         {
             lines.Add("> " + commandLine);
             string[] parts = Tokenize(commandLine);
@@ -204,6 +221,9 @@ namespace TreasureRun.UI
                 Print("Only available in a game.");
                 return;
             }
+            bool readOnly = ReadOnly.Contains(cmd.Name) || (cmd.Name == "waves" && (parts.Length < 2 || parts[1] == "list" || parts[1] == "show" || parts[1] == "state"));
+            if (fromFile || !readOnly) Recording.RunRecorder.MarkAutomated(fromFile ? "console file" : "console: " + cmd.Name);
+            if (cmd.Name == "start" || cmd.Name == "restart") Recording.RunRecorder.MarkNextAutomated(fromFile ? "console file" : "console: " + cmd.Name);
             try { cmd.Run(parts.Skip(1).ToArray()); }
             catch (Exception e) { Print($"Error: {e.Message}"); Plugin.Log.LogError(e); }
         }
@@ -227,7 +247,7 @@ namespace TreasureRun.UI
             return result.ToArray();
         }
 
-        private static void Add(string name, string usage, string help, bool needsGame, Action<string[]> run)
+        internal static void Add(string name, string usage, string help, bool needsGame, Action<string[]> run)
         {
             commands[name] = new Command { Name = name, Usage = usage, Help = help, NeedsGame = needsGame, Run = run };
         }
@@ -260,6 +280,7 @@ namespace TreasureRun.UI
         private static void RegisterAll()
         {
             if (commands.Count > 0) return;
+            Debugging.AgentCommands.Register();
 
             Add("help", "help [filter]", "Lists commands.", false, a =>
             {
@@ -358,6 +379,21 @@ namespace TreasureRun.UI
                     SpawnManager.instance.StartNextWave();
                     Print($"Wave {SpawnManager.instance.level} started.");
                 }
+            });
+
+            Add("autoplay", "autoplay [seed] [speed] [runs] [random] [randompicks] [h=<per wave>] | off | status | placement",
+                "A bot plays whole runs (no god mode): towers near the path, rated picks, prints each wave. random: random placement; " +
+                "randompicks: random cards and treasures; h=0.02: its towers deal 2% more damage per wave.", true, a =>
+            {
+                if (a.Length > 0 && a[0] == "off") { Debugging.AutoPlayer.Stop("by command"); return; }
+                if (a.Length > 0 && a[0] == "status") { Print(Debugging.AutoPlayer.Status()); return; }
+                if (a.Length > 0 && a[0] == "placement") { Print(Debugging.AutoPlayer.Placement()); return; }
+                if (GodMode) Execute("god");
+                var ci = System.Globalization.CultureInfo.InvariantCulture;
+                var nums = a.Where(x => !x.Contains("=") && x != "random" && x != "randompicks").ToArray();
+                string h = a.FirstOrDefault(x => x.StartsWith("h="));
+                Debugging.AutoPlayer.Begin(int.Parse(Arg(nums, 0, "1")), float.Parse(Arg(nums, 1, "3"), ci), int.Parse(Arg(nums, 2, "1")),
+                    a.Contains("random"), a.Contains("randompicks"), h != null ? float.Parse(h.Substring(2), ci) : 0f);
             });
 
             Add("killall", "killall", "Kills every enemy (with gold and drops).", true, a =>
@@ -561,6 +597,56 @@ namespace TreasureRun.UI
                                 ?? Resources.FindObjectsOfTypeAll<GameObject>().FirstOrDefault(g => g.scene.IsValid() && Matches(g.name, q));
                 if (go == null) { Print("Not found."); return; }
                 Debugging.ObjectDump.Write(go.transform, depth, Print);
+            });
+
+            Add("waves", "waves [list | show <n> | jump <n>]",
+                "Custom Treasure Run waves (docs/custom-waves-plan.md): the book for this run's tier classes, one wave in full, or jump so wave n comes next.", true, a =>
+            {
+                string sub = Arg(a, 0, "list").ToLowerInvariant();
+                if (!Waves.CustomWaves.Active) { Print("Custom waves are off (Treasure Run with Waves.Custom on)."); return; }
+                if (sub == "state")
+                {
+                    SpawnManager s = SpawnManager.instance;
+                    int nulls = s.currentEnemies.Count(e => e == null), dead = s.currentEnemies.Count(e => e != null && e.dead);
+                    Print($"level {s.level}, combat {s.combat}, enemiesLeftToSpawn {s.enemiesLeftToSpawn}, custom spawner running {Waves.WaveSpawner.Spawning}, " +
+                          $"current enemies {s.currentEnemies.Count} ({nulls} destroyed, {dead} dead), levelTime {s.levelTime:0.0}, time scale {Time.timeScale}, game over {GameManager.instance.gameOver}, health {GameManager.instance.health}");
+                    return;
+                }
+                if (sub == "gold")
+                {
+                    Waves.CustomWaves.DevGold = a.Length > 1 ? double.Parse(a[1], System.Globalization.CultureInfo.InvariantCulture) : 1;
+                    Print($"Development kill gold multiplier x{Waves.CustomWaves.DevGold} (from the next spawn on).");
+                    return;
+                }
+                if (sub == "factor")
+                {
+                    Waves.CustomWaves.DevFactor = a.Length > 1 ? double.Parse(a[1], System.Globalization.CultureInfo.InvariantCulture) : 1;
+                    Print($"Development stat factor multiplier x{Waves.CustomWaves.DevFactor} (from the next spawn on).");
+                    return;
+                }
+                if (sub == "jump")
+                {
+                    int n = Mathf.Clamp(int.Parse(Arg(a, 1, "1")), 1, Waves.WaveBookLogic.LastWave);
+                    SpawnManager.instance.level = n - 1;
+                    Print($"Wave {n} comes next.");
+                    return;
+                }
+                if (sub == "show")
+                {
+                    int n = int.Parse(Arg(a, 1, (SpawnManager.instance.level + 1).ToString()));
+                    Waves.ResolvedWave r = Waves.CustomWaves.Resolve(n);
+                    if (r == null) { Print($"No custom wave {n}."); return; }
+                    Print(Waves.CustomWaves.Describe(r, next: false, rich: false));
+                    Print($"toughness {r.Toughness:0} (target {r.Target:0}), gold {r.Gold:0}, {r.Count} monsters over {r.Length:0.#} s, rush {r.Rush:0.0}");
+                    return;
+                }
+                var sb = new StringBuilder($"Custom waves, classes {Waves.CustomWaves.Classes}:\n");
+                foreach (Waves.Wave w in Waves.WaveBookLogic.Waves)
+                {
+                    Waves.ResolvedWave r = w.Resolve(Waves.CustomWaves.Classes, Waves.CustomWaves.Lanes);
+                    sb.AppendLine($"{w.Number,2} {w.Kind,-8} {w.Name ?? "",-15} x{Waves.WaveCurve.WavePressure(w.Number, w.Pressure):0.00}  {r.Count,4} monsters  {r.Length,5:0} s  {string.Join(", ", r.Groups.Select(g => g.Count + " " + g.Monster))}");
+                }
+                Print(sb.ToString().TrimEnd());
             });
 
             Add("poi", "poi [list | omen <id> [all] | next <id> | exits <L|T|R|LT|LR|TR|LTR> | rate <0-15> | shop | buy <slot> | sell <id> | press <buy n|sell id> | close | souls [n] | fill [chest|gold|rune] | cast [fireball|lightning|ice|tornado|necromancy|goldify] | hatch | research [n] | ritual [mana [n] | rate <0-30> | gold | sacrifice [id] | kills [n] | new <tower> | omen <tower> | done <tower> | solo [attack,attack|all] [waves] [speed]]]",
@@ -868,13 +954,13 @@ namespace TreasureRun.UI
                 }
             });
 
-            Add("treasuredoc", "treasuredoc", "Writes the treasure list (docs/treasures.md format) to console/treasures.md.", false, a =>
+            Add("treasuredoc", "treasuredoc", "Writes the treasure list to console/treasures.md (docs) and console/treasures.jsonl (the catalog for run databases).", false, a =>
             {
                 var sb = new StringBuilder();
                 sb.AppendLine("# Treasures").AppendLine();
-                sb.AppendLine("Generated from the source (`src/TreasureRun/Treasures/Effects`, console command `treasuredoc`). " +
-                              "Treasures in the `Starter` module are M2 placeholders and not representative of the intended design. " +
-                              "Castle treasures only appear with their castle.").AppendLine();
+                sb.AppendLine("Generated from the source (`src/TreasureRun/Treasures/Effects`, console command `treasuredoc`, which also writes the " +
+                              "catalog `treasures.jsonl`). Treasures in the `Starter` and `Placeholder` modules are placeholders for the first " +
+                              "recorded runs, not the intended design. Castle treasures only appear with their castle.").AppendLine();
                 foreach (Rarity r in Enum.GetValues(typeof(Rarity)))
                 {
                     var list = TreasureRegistry.All.Where(d => d.Rarity == r).OrderBy(d => d.Castle ?? "").ThenBy(d => d.Name).ToList();
@@ -891,6 +977,16 @@ namespace TreasureRun.UI
                 string file = System.IO.Path.Combine(Dir, "treasures.md");
                 File.WriteAllText(file, sb.ToString());
                 Print($"Wrote {file}");
+
+                // The catalog: one JSON object per treasure, for joining recorded runs (docs/run-recording.md).
+                var lines = TreasureRegistry.All.OrderBy(d => d.Rarity).ThenBy(d => d.Id).Select(d => new Recording.Json()
+                    .Str("id", d.Id).Str("name", d.Name).Str("rarity", d.Rarity.ToString()).Num("rarityRank", (int)d.Rarity)
+                    .Str("module", d.Module).Str("castle", d.Castle).Str("exclusionGroup", d.ExclusionGroup)
+                    .Bool("unique", d.Unique).Num("weight", d.Weight).Strs("tags", d.Tags).Str("description", d.Description)
+                    .Str("mod", Plugin.Version).Line());
+                string catalog = System.IO.Path.Combine(Dir, "treasures.jsonl");
+                File.WriteAllLines(catalog, lines);
+                Print($"Wrote {catalog}");
             });
 
             Add("balance", "balance <id|title> | report | coverage | pathstats",

@@ -81,11 +81,11 @@ namespace TreasureRun.Pois
         protected virtual void Idle(float dt, bool combat) { }
 
         protected static int Wave => Mathf.Max(1, GameHelpers.Level);
-        protected int Damage => BloodRitualLogic.Damage(D.Attack, Wave);
+        protected int Damage => Waves.CustomWaves.Scaled(BloodRitualLogic.Damage(D.Attack, Wave), Wave);
         protected int Hit(Enemy e, float scale = 1f) => R.Hit(e, Mathf.Max(1, Mathf.RoundToInt(Damage * scale)), D.Health, D.Armor, D.Shield);
         /// <summary>A hit with another part of the attack (its own damage factor and multipliers).</summary>
         protected int HitPart(Enemy e, BloodAttackDef part, float scale = 1f) =>
-            R.Hit(e, Mathf.Max(1, Mathf.RoundToInt(BloodRitualLogic.Damage(part, Wave) * scale)), part.Health, part.Armor, part.Shield);
+            R.Hit(e, Mathf.Max(1, Mathf.RoundToInt(Waves.CustomWaves.Scaled(BloodRitualLogic.Damage(part, Wave), Wave) * scale)), part.Health, part.Armor, part.Shield);
         protected int HitAll(Vector3 at, float radius, float scale = 1f)
         {
             int n = 0;

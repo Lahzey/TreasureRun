@@ -110,10 +110,10 @@ namespace TreasureRun.Debugging
             e.baseHealth = health; e.baseArmor = armor; e.baseShield = shield;
             e.baseSpeed = speed;
             e.healthRegen = e.armorRegen = e.shieldRegen = 0;
+            go.name = Waves.WaveSpawner.DummyName; // before SetStats: dummies keep their given stats (no wave stat factor)
             e.SetStats();
             Waypoint nearest = UnityEngine.Object.FindObjectsOfType<Waypoint>().OrderBy(w => Vector3.SqrMagnitude(w.transform.position - at)).FirstOrDefault();
             if (nearest != null) e.SetFirstSpawnPoint(nearest);
-            go.name = "TR_Dummy";
             // Registered like a spawned monster, so code that scans the wave's monsters (chains, bats) sees it.
             if (!SpawnManager.instance.currentEnemies.Contains(e)) SpawnManager.instance.currentEnemies.Add(e);
             spawned.Add(go);
@@ -201,6 +201,14 @@ namespace TreasureRun.Debugging
             new BallistaDpsScenario(),
             new AscensionAttachScenario(),
             new PaintBuildScenario(),
+            new WaveScenario(),
+            new SimCalibrationScenario(),
+            new RecordingScenario(),
+            new TreasurePassScenario(),
+            new SorceryScenario(),
+            new SpeedControlScenario(),
+            new UnlockDrawScenario(),
+            new BearerScenario(),
         }.Concat(Phase1Scenarios.All).Concat(Phase2Scenarios.All).Concat(Phase3Scenarios.All).Concat(BalanceScenarios.All).Concat(PoiScenarios.All).ToList();
 
         private static Runner runner;
@@ -219,6 +227,9 @@ namespace TreasureRun.Debugging
                 runner = go.AddComponent<Runner>();
             }
             DevConsole.Print($"Running {list.Count} scenario(s): {string.Join(", ", list.Select(s => s.Name))}");
+            // The starting kit's treasure offer would hand a random treasure to whichever scenario picks first.
+            Cards.CardRules.CancelStartingOffers();
+            TreasureOfferUI.DismissAll();
             runner.StartCoroutine(RunAll(list));
         }
 
@@ -226,6 +237,10 @@ namespace TreasureRun.Debugging
         {
             float oldScale = Time.timeScale;
             Time.timeScale = SpeedUp;
+            // No level-ups from the waves scenarios play: each would be cleared by picking slot 0, and the random cards
+            // pile up (a faster Ballista, ...) under the scenarios that measure against vanilla. Card scenarios draw themselves.
+            int cardEvery = SpawnManager.instance != null ? SpawnManager.instance.cardDrawFrequency : 0;
+            if (SpawnManager.instance != null) SpawnManager.instance.cardDrawFrequency = 1000;
             int passed = 0, failed = 0, crashed = 0;
             foreach (Scenario s in list)
             {
@@ -255,6 +270,7 @@ namespace TreasureRun.Debugging
                 yield return null;
             }
             Time.timeScale = oldScale;
+            if (SpawnManager.instance != null && cardEvery > 0) SpawnManager.instance.cardDrawFrequency = cardEvery;
             DevConsole.Print($"#scenarios finished: {passed} passed, {failed} failed, {crashed} crashed");
         }
 
@@ -313,7 +329,10 @@ namespace TreasureRun.Debugging
             {
                 var asc = go.GetComponent<TestAscension>();
                 c.Expect(asc != null, $"{label} Ballista has the ascension component");
-                c.Expect(go.GetComponent<Tower>().damage == damageBefore + 5, $"{label} Ballista damage {go.GetComponent<Tower>().damage} = {damageBefore} + 5");
+                // Height adds base damage (vanilla: round(3y - 1)); the new Ballista may stand on another height.
+                int HeightBonus(GameObject g) => Mathf.RoundToInt(g.transform.position.y * 3f - 1f);
+                int vanilla = damageBefore - HeightBonus(before) + HeightBonus(go);
+                c.Expect(go.GetComponent<Tower>().damage == vanilla + 5, $"{label} Ballista damage {go.GetComponent<Tower>().damage} = {vanilla} + 5");
                 bool vanillaHidden = go.GetComponentsInChildren<MeshRenderer>(true)
                     .Where(r => r.GetComponent<MeshFilter>()?.sharedMesh?.name == "default").All(r => !r.enabled);
                 bool modelShown = go.GetComponentsInChildren<MeshRenderer>(true).Any(r => r.name.StartsWith("TR_Model_") && r.enabled);

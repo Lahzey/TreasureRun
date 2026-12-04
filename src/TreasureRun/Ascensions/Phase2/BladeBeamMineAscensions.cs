@@ -152,7 +152,7 @@ namespace TreasureRun.Ascensions.Phase2
 
     /// <summary>
     /// Beam Cannon (Particle Cannon, Epic): a continuous beam on its target while there is mana, ticking 10 times a second
-    /// on the first monster on the line: 1.3x the vanilla damage per second for 1.6x the mana per second
+    /// on the first monster on the line: 1.6x the vanilla damage per second for 1.2x the mana per second
     /// (<see cref="BeamCannonLogic"/>).
     /// </summary>
     internal sealed class BeamCannon : AscendedTower

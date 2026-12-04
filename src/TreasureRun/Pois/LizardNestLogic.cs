@@ -19,7 +19,7 @@ namespace TreasureRun.Pois
         public const string Id = "lizard_nest";
         public const int MinWave = 3;
 
-        /// <summary>Lizards: 1 at wave 1, rising to 5 at <see cref="RampTo"/>; hatchlings per lizard: 5 to 15.</summary>
+        /// <summary>Lizards: 1 at wave 1, rising to 5 at <see cref="RampTo"/> (a new one each time the ramp passes a whole number, the second at wave 11); hatchlings per lizard: 5 to 15.</summary>
         public const int MinLizards = 1, MaxLizards = 5, MinBrood = 5, MaxBrood = 15;
         public const int RampTo = 40;
 
@@ -39,7 +39,11 @@ namespace TreasureRun.Pois
         /// </summary>
         public const float SpawnGap = 1.4f;
 
-        public static int Lizards(int wave) => Ramp(wave, MinLizards, MaxLizards);
+        public static int Lizards(int wave)
+        {
+            double t = Math.Max(0, Math.Min(1, (wave - 1) / (double)(RampTo - 1)));
+            return Math.Max(MinLizards, Math.Min(MaxLizards, (int)Math.Floor(MinLizards + t * (MaxLizards - MinLizards) + 1e-9)));
+        }
         public static int Brood(int wave) => Ramp(wave, MinBrood, MaxBrood);
 
         private static int Ramp(int wave, int lo, int hi)
@@ -48,7 +52,11 @@ namespace TreasureRun.Pois
             return Math.Max(lo, Math.Min(hi, (int)Math.Round(lo + t * (hi - lo), MidpointRounding.AwayFromZero)));
         }
 
-        /// <summary>The wave's average monster (health + armor + shield); past the last modelled wave, +5% a wave like endless.</summary>
+        /// <summary>
+        /// The wave's average monster (health + armor + shield); past the last modelled wave, +5% a wave like endless.
+        /// The vanilla average (not the custom wave's own, whose key rounds can be a few colossi). In game the custom
+        /// waves' stat factor scales the lizards like every monster of the wave (Waves/WaveSpawner), so they keep up.
+        /// </summary>
         public static double MeanMonster(int wave)
         {
             int w = Math.Max(1, Math.Min(WaveModel.LastWave, wave));
@@ -56,8 +64,17 @@ namespace TreasureRun.Pois
             return wave > WaveModel.LastWave ? mean * Math.Pow(1.05, wave - WaveModel.LastWave) : mean;
         }
 
-        public static int LizardHealthAt(int wave) => Math.Max(1, (int)Math.Round(LizardHealth * MeanMonster(wave)));
-        public static int LizardArmorAt(int wave) => (int)Math.Round(LizardArmor * MeanMonster(wave));
+        public static int LizardHealthAt(int wave) => Math.Max(1, (int)Math.Round(LizardHealth * Growth(wave) * MeanMonster(wave)));
+        public static int LizardArmorAt(int wave) => (int)Math.Round(LizardArmor * Growth(wave) * MeanMonster(wave));
+
+        /// <summary>Early lizards are smaller: half their size up to wave <see cref="GrownFrom"/>, full size from <see cref="GrownAt"/>.</summary>
+        public const int GrownFrom = 5, GrownAt = 15;
+
+        /// <summary>
+        /// A lizard's size against its full size (first playtest: two full lizards at wave 6 doubled the wave for a board of
+        /// level-1 Ballistas and ended the run).
+        /// </summary>
+        public static double Growth(int wave) => 0.5 + 0.5 * Math.Max(0, Math.Min(1, (wave - GrownFrom) / (double)(GrownAt - GrownFrom)));
         public static int HatchlingHealthAt(int wave) => Math.Max(5, (int)Math.Round(HatchlingHealth * MeanMonster(wave)));
 
         /// <summary>A lizard's vanilla gold level (its kill pays this plus the tower types that hit it).</summary>

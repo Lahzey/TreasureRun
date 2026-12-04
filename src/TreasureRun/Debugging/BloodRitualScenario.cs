@@ -119,12 +119,15 @@ namespace TreasureRun.Debugging
                      "the popup lists the rites and has the mana slider");
             // Between waves: the expansion started one, so end it first.
             DevConsole.Execute("killall");
-            for (float t = 0f; t < 30f && SpawnManager.instance.combat; t += 0.2f) { DevConsole.Execute("killall"); yield return c.Wait(0.2f); }
+            // Up to 180 s: a custom wave of many weak monsters streams for up to 150 s.
+            for (float t = 0f; t < 180f && SpawnManager.instance.combat; t += 0.2f) { DevConsole.Execute("killall"); yield return c.Wait(0.2f); }
             int idleInfused = r.Mana;
             int idleBank = rm.mana;
             yield return c.Wait(1f);
             c.Expect(!SpawnManager.instance.combat && rm.mana >= idleBank && r.Mana == idleInfused, $"between waves it draws no mana ({r.Mana - idleInfused} infused)");
             yield return PoiScenarios.OpenButtons(c);
+            rm.mana = rm.maxMana; // a long wave just now drew the bank down (30/s while it ran)
+            rm.SetManaBar();
             DevConsole.Execute("wave");
             yield return c.Wait(0.2f);
             int bankBefore = rm.mana, infusedBefore = r.Mana;
@@ -139,9 +142,10 @@ namespace TreasureRun.Debugging
             c.Expect(r.Step == RitualStep.Gold, $"{BloodRitualLogic.ManaNeeded} mana: on to the gold");
             c.Expect(r.PillarLit(0) && !r.PillarLit(3) && BloodRitual.PillarHeight(0) < BloodRitual.PillarHeight(3),
                      $"the first rite lights the smallest pillar ({BloodRitual.PillarHeight(0)} voxels; the last is {BloodRitual.PillarHeight(3)})");
-            int bankAfter = rm.mana;
+            // The rite's mana only ever leaves the bank by being infused, so the ritual's own count tells: it stays at the
+            // goal. (The bank itself may still fall: towers spend mana on their shots during the wave.)
             yield return c.Wait(1f);
-            c.Expect(r.Mana == BloodRitualLogic.ManaNeeded && rm.mana >= bankAfter, "it takes no more mana once the rite is done");
+            c.Expect(r.Mana == BloodRitualLogic.ManaNeeded, $"it takes no more mana once the rite is done (infused {r.Mana})");
 
             // ----- 2. gold, refused without enough
             rm.gold = 100;
@@ -304,7 +308,7 @@ namespace TreasureRun.Debugging
             if (target != null) target.bleedImmune = true;
             DevConsole.Execute("wave");
             int wave = Mathf.Max(1, GameHelpers.Level);
-            int hit = BloodRitualLogic.Damage(BloodAttack.Lance, wave) * BloodRitualLogic.Def(BloodAttack.Lance).Health;
+            int hit = Waves.CustomWaves.Scaled(BloodRitualLogic.Damage(BloodAttack.Lance, wave), wave) * BloodRitualLogic.Def(BloodAttack.Lance).Health;
             ClearOthers(r, target);
             float hits0 = r.Record.Get("hits");
             for (float t = 0f; t < 6f && r.Record.Get("hits") < hits0 + 2; t += 0.1f) { ClearOthers(r, target); yield return c.Wait(0.1f); }
@@ -323,7 +327,7 @@ namespace TreasureRun.Debugging
             if (bleeder != null) Object.Destroy(bleeder.gameObject);
             ClickRitual(r);
             yield return c.Wait(0.2f);
-            c.Expect(PopupText().Contains("entombed Ballista") && PopupText().Contains(BloodRitualLogic.Damage(BloodAttack.Lance, wave).ToString()), "the popup names its attack and hit");
+            c.Expect(PopupText().Contains("entombed Ballista") && PopupText().Contains(Waves.CustomWaves.Scaled(BloodRitualLogic.Damage(BloodAttack.Lance, wave), wave).ToString()), "the popup names its attack and hit");
             c.Expect(r.GetComponentsInChildren<LineRenderer>(true).Any(l => l.name == "TR_RitualReach" && l.enabled), "clicked, it shows its reach");
             Aim(r.Slot + Vector3.up * 1.2f, 3.4f);
             yield return c.Wait(0.2f);
@@ -373,7 +377,7 @@ namespace TreasureRun.Debugging
                 c.Expect(w.Attacks > 0 && took > 0, $"{d.Name}: {w.Attacks} attacks, the monster lost {took} ({r.Record.Get("hits") - h0:0} hits)");
                 if (d.Second != null)
                 {
-                    int strike = BloodRitualLogic.Damage(d.Second, Mathf.Max(1, GameHelpers.Level)) * d.Second.Health;
+                    int strike = Waves.CustomWaves.Scaled(BloodRitualLogic.Damage(d.Second, Mathf.Max(1, GameHelpers.Level)), Mathf.Max(1, GameHelpers.Level)) * d.Second.Health;
                     c.Expect(took >= strike * 0.9f && (!(w is MoonWeapon m) || m.Megas > 0),
                              $"{d.Name}: the {d.SecondName ?? "second part"} landed ({took} lost, one is {strike})");
                 }

@@ -130,7 +130,7 @@ namespace TreasureRun.Pois
             string state = rate == 0 ? "<b>Off</b>" : powered ? "<b>On</b>" : "<b>On</b> (not enough mana)";
             return $"Strikes everything in the centre {LightningTrapLogic.StrikesPerSecond:0} times a second during waves. More mana, more damage.\n" +
                    $"Mana: <b>{rate}</b>/{LightningTrapLogic.MaxManaPerSecond} per second\n" +
-                   $"Strike: {LightningTrapLogic.Damage(wave, rate)} damage (x{LightningTrapLogic.HealthMult} health, x{LightningTrapLogic.ArmorMult} armor, " +
+                   $"Strike: {Waves.CustomWaves.Scaled(LightningTrapLogic.Damage(wave, rate), wave)} damage (x{LightningTrapLogic.HealthMult} health, x{LightningTrapLogic.ArmorMult} armor, " +
                    $"x{LightningTrapLogic.ShieldMult} shield)\n" +
                    $"Status: {state}   Kills: {Record.Get("kills"):0}";
         }
@@ -209,7 +209,7 @@ namespace TreasureRun.Pois
         private void Strike(int rate)
         {
             int wave = Mathf.Max(1, GameHelpers.Level);
-            int damage = LightningTrapLogic.Damage(wave, rate);
+            int damage = Waves.CustomWaves.Scaled(LightningTrapLogic.Damage(wave, rate), wave);
             float intensity = LightningTrapLogic.Intensity(rate);
             var victims = new List<Enemy>();
             if (SpawnManager.instance != null)

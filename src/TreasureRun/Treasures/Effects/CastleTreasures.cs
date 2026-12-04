@@ -66,7 +66,7 @@ namespace TreasureRun.Treasures.Effects
             AddFor(Grove, Castles.CastleTreasures.SaplingSeeds, "Sapling Seeds", Rarity.Uncommon,
                 $"{DruidGroveBehaviour.SaplingSeedsTrees} more trees sprout after every wave.");
             AddFor(Grove, Castles.CastleTreasures.Ironbark, "Ironbark", Rarity.Rare,
-                $"Chopping a tree also raises the grove's maximum health by 1 (up to +{DruidGroveBehaviour.IronbarkCap}).");
+                $"Chopping a tree also raises the grove's maximum health by {DruidGroveBehaviour.IronbarkPerChop} (up to +{DruidGroveBehaviour.IronbarkCap}).");
             AddFor(Grove, Castles.CastleTreasures.GoldenSap, "Golden Sap", Rarity.Epic,
                 $"Chopping a tree gives double gold and heals {DruidGroveBehaviour.GoldenSapHeal} more health.");
         }

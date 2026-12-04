@@ -214,7 +214,6 @@ Three POIs share the code, each with its own omen icon, wagon and shop skin:
 - **One random offer is 40% off.** An offer that becomes unavailable (you got the treasure elsewhere, its tower was ascended) shows why and no longer counts towards "all bought".
 - **Selling:** every owned treasure is listed. Selling pays **half of what this merchant would ask** for it (undiscounted). These can't be sold, and the shop shows why:
   - one-time effects: Treasure Hoard and Loan Shark (gold), Sturdy Walls (health), Glass Cannon (its health cost);
-  - Legion (towers bought at its prices would refund more than they cost);
   - ascensions (bound to the towers that carry them: their models, planes, decks and grids). `TreasureInventory.RemoveOne` refuses them too, so no other path can take one away.
 - A sold copy is removed (`TreasureInventory.RemoveOne`). Treasures that changed the vanilla state undo it (`TreasureDef.OnSell`): Whetstone, Long Sight, Keen Eye, Thunderclap, Bounty Board, Lucky Coin, Four-Leaf Clover, Quick Study. Piggy Bank now pays per copy owned at the wave end, and the Siege Workshop takes a sold treasure's weapon off the castle.
 - Selling ends with the merchant, so buying the last offer is a trade-off.
@@ -334,15 +333,15 @@ An erratic wizard's crooked tower. Named with the possessive: someone lives ther
 
 | Spell | Weight | Target | Effect | Base damage (x Power), multipliers |
 |---|---|---|---|---|
-| **Fireball** | 1 (26%) | the largest group (monsters within 1.5 of each one; ties: furthest along), aimed where it will be when the ball lands | blast of radius 1.5, then a burn: half the blast again in 4 ticks over 2 s (his own burn, not vanilla's), flames on the burning | x1, 5/8/3 (fire bites armor) |
+| **Fireball** | 1 (26%) | the largest group (monsters within 1.5 of each one; ties: furthest along), aimed where it will be when the ball lands | blast of radius 1.5, then a vanilla burn of half the damage each monster took (like a tower's 50% burn: the flame icon, ticking as damage over time) | x1, 5/8/3 (fire bites armor) |
 | **Lightning** | 1 (26%) | the most shield; with no shields in range the most health and armor | one big hit: a bolt with forks from the orb, an X-ray flash | x4, 6/3/12 |
 | **Ice Spikes** | 1 (26%) | the fastest (ties: furthest along), three different monsters while there are enough | three spikes, each a hit and +25% slow (vanilla slow) | x1.2 each, 6/6/6 |
 | **Tornado** | 0.5 (13%) | the furthest along that isn't a boss | a funnel that drifts back up the path at 1 cell a second for 3.5 s; monsters it touches (not bosses) whirl inside it, are carried back, and are ground 4 times a second; released, they walk on from there | x0.5 per second, 5/5/5 |
 | **Necromancy** | 0.25 (6.5%) | none (his whole reach) | an aura for 4 s: monsters slain inside rise as the Necropolis's minions (`RisenMinion`: a fifth of their max health, walk back up the path, blow up on the first monster); a green circle at the reach, a sigil round the tower, wisps | none (the minions' blasts) |
-| **Goldify** | 0.1 (3%) | the toughest (shield + armor + health) that isn't a boss | the monster dies at once and stands for 1 s as a gold statue (a gilded copy), then bursts into coins: 25 times its kill gold in all | none |
+| **Goldify** | 0.025 (0.7%; was 0.1, playtest: 4,000 gold off one elite) | the toughest (shield + armor + health) that isn't a boss | the monster dies at once and stands for 1 s as a gold statue (a gilded copy), then bursts into coins: 13 times its kill gold in all (was 25) | none |
 
   - Mini-bosses count as bosses.
-  - Goldify: a monster turned to gold doesn't split or spawn anything, and the wizard counts as a tower type for its kill gold. The 24 extra kill golds are paid outside the kill, so gold multipliers count once (they are in the kill's own gold).
+  - Goldify: a monster turned to gold doesn't split or spawn anything, and the wizard counts as a tower type for its kill gold. The 12 extra kill golds are paid outside the kill, so gold multipliers count once (they are in the kill's own gold).
   - Spells in flight: glowing heads with trails. The fireball is the Magma Lobber's ball (`ascensions/flame/magma_ball` at 0.85, 0.6 across, a little wider than the chimney), tumbling and trailing embers and smoke; it lands as the wizard's blast, with no lava pool. An ice spike is a shard. Every cast flashes its gadget; impacts bloom (`Bloom`, `GroundFlash`).
   - **Sounds:** the fireball and the ice spikes reuse the Magma Lobber's lob and impact and the Icicle Cannon's launch and shatter. New (`tools/SfxTool/Recipes/WizardSounds.cs`, `pois/wizard_tower/…`):
     - `thunder`: a sizzle, the crack with crackles, a boom and rolling thunder (1.9 s, as loud as an explosion);
@@ -352,9 +351,10 @@ An erratic wizard's crooked tower. Named with the possessive: someone lives ther
 - **Fixed damage:** every hit goes through `Combat.FixedHit` (`Core/FixedDamageLogic.cs`):
   - base damage x the layer's multiplier, split over shield, armor and health like vanilla (the excess of a broken layer carries on as base damage);
   - **exact**: no crits, no treasure or card modifiers (First Strike, Executioner, Hex of Frailty, Master of Elements…), no damage-over-time or mark bonuses, and nothing procs on it;
-  - the burn is his own and the minions' blasts are fixed too. Only fortify (a monster's own trait) lowers it, as for every hit.
+  - the minions' blasts are fixed too; the fireball's burn is vanilla burn (damage over time, which cards on burn change). Only fortify (a monster's own trait) lowers it, as for every hit.
   - Treasures that act on a monster's *death* (Volatile Corpses, Overkill) still fire on the monsters he kills.
   - **The Lightning Trap now uses it too:** its strikes used to take treasure modifiers (First Strike, Executioner, Static Arc procs).
+- **Tracking (for balancing):** his record counts, per spell, `cast_`, `hits_`, `damage_` and `kills_` + the spell name, the burn the fireball set (`burn_Fireball`), the minions' blasts (`damage_Necromancy`), and for Goldify what the monster had left (shield + armor + health, `damage_Goldify`) and the gold it paid (`gold_Goldify`). Run recordings carry every POI's counters at each wave end (`pois`, docs/run-recording.md).
 - **Damage by wave:** `WizardTowerLogic.Power(w)`, about 6 at wave 5, 35 at 10, 190 at 20, 450 at 30 and 795 at 40; a lightning bolt is four times that.
 - **Texts keep the details hidden.** The omen: an erratic wizard lives here and lends you a hand against nearby monsters with whatever spell comes to his mind, from the everyday to the very rare; his land can't be built on. The popup says the same, then the ley link (below), then his spells cast, monsters slain and gold. While it is open his reach shows as a circle of 10, like a tower's range (`PoiReach`, shared with the Soul Urn).
 - **Ley link:** with the Ley Line Network, siphons may be built on his land.
@@ -384,8 +384,9 @@ A nest of giant lizards beside the path: a risk in the wave it is found, a treas
   - As the first one comes out the eggs break (the model swaps to the hatched nest). Each time, the nest shakes, twigs fly, the rustle sound plays, and the lizard rises out of the bowl.
   - If the wave ends before all are out, the rest stay in.
 - **Lizards** (`LizardNestLogic`):
-  - 1 at wave 1, rising to 5 at wave 40 (1 + 4 x (wave - 1) / 39, rounded): 2 from wave 6, 3 from 16, 4 from 26, 5 from 36.
-  - Each has **12 times the wave's average monster** as health (health, armor and shield together, from the wave model) and 1.2 times as armor, no shield. So a lizard is equally strong for its wave whenever the nest turns up: about 2,000 health at wave 3, 5,000 at 10, 18,500 at 20, 43,000 at 30 and 76,000 at 40.
+  - 1 at wave 1, rising to 5 at wave 40 (1 + 4 x (wave - 1) / 39, rounded down): 2 from wave 11, 3 from 21, 4 from 31, 5 from 40.
+  - Each has **12 times the wave's average monster** as health (health, armor and shield together, from the wave model) and 1.2 times as armor, no shield, at full size. **Early lizards are smaller** (`Growth`): half size up to wave 5, full size from wave 15. At full size about 18,500 health at wave 20, 43,000 at 30 and 76,000 at 40; about 1,000 at wave 3 and 1,500 at wave 6 at half size (before the custom waves' stat factor).
+  - **First playtest (2026-11-30):** found at wave 5 on 1 lane, two full-size lizards (3,000 health each) doubled wave 6 for a board of nine level-1–4 Ballistas and ended the run. Hence one lizard until wave 11 (the count rounds down now) and the half size early.
   - Speed 1 (a Goblin walks at 2), 3 castle damage, kill gold 4 times the wave's average kill.
   - Monster cards (+% health and so on) apply as to every monster.
 - **The brood:** when a lizard dies it bursts (a splat of goo, the burst sound). **5 to 15 hatchlings** (5 at wave 1, 15 at wave 40) wriggle out where it fell and on along its way.

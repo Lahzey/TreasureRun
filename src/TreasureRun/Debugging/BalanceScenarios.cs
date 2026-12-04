@@ -91,7 +91,8 @@ namespace TreasureRun.Debugging
             c.Info($"Tesla range {range:0.0}: {hit.Count} of {dummies.Count} dummies hit = {measured:0.0} cells of path; model (median placement) {model:0.0}");
             c.Expect(hit.Count > 0, "the pulse hit dummies");
             c.Expect(measured > model * 0.4 && measured < model * 2.5, $"coverage within a factor 2.5 of the model ({measured / model:0.00})");
-            foreach (Enemy e in dummies) if (e != null) Object.Destroy(e.gameObject);
+            // Out of the wave's list too, or the wave would wait for them forever.
+            foreach (Enemy e in dummies) if (e != null) { SpawnManager.instance.currentEnemies.Remove(e); Object.Destroy(e.gameObject); }
             Object.Destroy(tesla);
             yield return null;
 

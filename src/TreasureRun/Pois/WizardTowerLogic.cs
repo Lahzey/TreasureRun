@@ -68,7 +68,7 @@ namespace TreasureRun.Pois
                 case WizardSpell.IceSpikes: return 1;
                 case WizardSpell.Tornado: return 0.5;
                 case WizardSpell.Necromancy: return 0.25;
-                default: return 0.1;
+                default: return 0.025; // Goldify: a quarter of its first weight (playtest: 4,000 gold off one elite)
             }
         }
 
@@ -138,10 +138,12 @@ namespace TreasureRun.Pois
         public const double FireballFactor = 1;
         public const int FireballHealth = 5, FireballArmor = 8, FireballShield = 3;
         public const float FireballRadius = 1.5f;
-        /// <summary>The burn after the blast: this share of the blast's base damage again, in <see cref="BurnTicks"/> ticks over <see cref="BurnSeconds"/>.</summary>
+        /// <summary>
+        /// The burn after the blast: vanilla burn (the flame icon, ticking as damage over time; cards on burn apply), this
+        /// share of the damage each monster took, like a tower with a 50% burn.
+        /// </summary>
         public const double BurnShare = 0.5;
-        public const int BurnTicks = 4;
-        public const float BurnSeconds = 2f;
+        public static int BurnOf(int dealt) => (int)(dealt * BurnShare);
 
         /// <summary>Lightning: a big single hit (Tesla-like multipliers, shields most).</summary>
         public const double LightningFactor = 4;
@@ -165,14 +167,15 @@ namespace TreasureRun.Pois
         /// <summary>Minion health (= its blast) as a share of the slain monster's: the Necropolis's.</summary>
         public const double MinionShare = 0.2;
 
-        /// <summary>Goldify: kill gold times this; the statue stands this long before it turns into coins.</summary>
-        public const int GoldifyFactor = 25;
+        /// <summary>
+        /// Goldify: kill gold times this (the bonus on top is factor − 1: 12×, half its first 24×); the statue stands this
+        /// long before it turns into coins.
+        /// </summary>
+        public const int GoldifyFactor = 13;
         public const float StatueSeconds = 1f;
 
         public static int Base(double factor, int wave) => Math.Max(1, (int)Math.Round(factor * Power(wave)));
         public static int FireballDamage(int wave) => Base(FireballFactor, wave);
-        /// <summary>Base damage of one burn tick.</summary>
-        public static int BurnTick(int wave) => Math.Max(1, (int)Math.Round(FireballFactor * BurnShare * Power(wave) / BurnTicks));
         public static int LightningDamage(int wave) => Base(LightningFactor, wave);
         public static int IceDamage(int wave) => Base(IceFactor, wave);
         /// <summary>Base damage of one tornado tick (4 a second).</summary>

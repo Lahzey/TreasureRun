@@ -154,7 +154,7 @@ namespace TreasureRun.Debugging
     internal sealed class SuperchargeScenario : Scenario
     {
         public override string Name => "supercharge";
-        public override string Description => "Supercharge: a Ballista next to the coil fires 30% faster for 1 s after each zap.";
+        public override string Description => "Supercharge: a Ballista next to the coil fires faster for a while after each zap (SuperchargeBuffs).";
 
         public override IEnumerator Run(ScenarioContext c)
         {
@@ -169,17 +169,20 @@ namespace TreasureRun.Debugging
             c.Ascend(Supercharge.Id);
             yield return null;
             c.Expect(Phase1Scenarios.MeshSwapped(coil, "ascensions/tesla/supercharge"), "model swapped");
-            c.Dummy(spot, 10_000_000);
-            bool sawBuff = false, sawExpire = false;
+            Enemy dummy = c.Dummy(spot, 10_000_000);
+            float fast = baseInterval / (1f + SuperchargeBuffs.BonusPerCoil);
+            bool sawBuff = false;
             float t0 = Time.time;
-            while (Time.time - t0 < 8f)
+            while (Time.time - t0 < 6f)
             {
-                if (Mathf.Abs(b.rps - baseInterval / 1.3f) < 0.02f) sawBuff = true;
-                else if (sawBuff && Mathf.Abs(b.rps - baseInterval) < 0.02f) sawExpire = true;
+                if (Mathf.Abs(b.rps - fast) < 0.02f) sawBuff = true;
                 yield return null;
             }
-            c.Expect(sawBuff, $"Ballista interval dropped to {baseInterval / 1.3f:0.00} s while buffed");
-            c.Expect(sawExpire, "and returned to the vanilla interval when the buff ran out");
+            c.Expect(sawBuff, $"Ballista interval dropped to {fast:0.00} s while buffed");
+            // The coil stops zapping without a target: the buff runs out.
+            if (dummy != null) Object.Destroy(dummy.gameObject);
+            yield return c.Wait(SuperchargeBuffs.Duration + 1f);
+            c.Expect(Mathf.Abs(b.rps - baseInterval) < 0.02f, $"and returned to the vanilla interval when the buff ran out ({b.rps:0.00} s)");
             yield return Phase1Scenarios.Picture(c, coil, "coil", 3f);
         }
     }

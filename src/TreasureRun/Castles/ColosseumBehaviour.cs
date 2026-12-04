@@ -55,6 +55,7 @@ namespace TreasureRun.Castles
             // The regular wave would have spawned level² points worth of monsters, each of these costing `points`.
             int points = Mathf.Max(1, Mathf.RoundToInt(prefabLevel / tierMultiplier));
             int replaced = Mathf.Max(1, level * level / points);
+            // In Treasure Run the custom waves' stat factor scales the champion like every monster of the wave (WaveSpawner).
             int multiplier = Mathf.Max(2, Mathf.CeilToInt(replaced * HealthFactor));
 
             Waypoint spawn = null;

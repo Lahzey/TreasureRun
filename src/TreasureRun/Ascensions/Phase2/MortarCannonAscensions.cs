@@ -15,7 +15,7 @@ namespace TreasureRun.Ascensions.Phase2
 {
     /// <summary>
     /// Cluster Munitions (Mortar, Rare): at 2/3 of its flight every shell splits into 5 bomblets (+1 per More Bomblets
-    /// card) with 50% damage and 50% blast radius each. They land on a small ring around the target point, so a monster
+    /// card) with 70% damage and 60% blast radius each. They land on a small ring around the target point, so a monster
     /// in the middle can be hit by all of them (<see cref="ClusterMunitionsLogic"/>).
     /// </summary>
     internal sealed class ClusterMunitions : AscendedTower
@@ -34,7 +34,7 @@ namespace TreasureRun.Ascensions.Phase2
                 Id = Id, Name = "Cluster Munitions", TowerName = "Cluster Mortar", Rarity = Rarity.Rare, Kind = AscensionKind.Augment,
                 Target = AscensionTarget.Mortar, Component = typeof(ClusterMunitions), CardModel = "ascensions/mortar/cluster_mortar",
                 Description = $"Shells split into {ClusterMunitionsLogic.BaseBomblets} bomblets in mid-air, each with " +
-                              $"{ClusterMunitionsLogic.DamageShare:P0} of the damage and blast radius. They land close together: " +
+                              $"{ClusterMunitionsLogic.DamageShare:P0} of the damage and {ClusterMunitionsLogic.RadiusShare:P0} of the blast radius. They land close together: " +
                               "a monster in the middle can be hit by all of them.",
             });
         }

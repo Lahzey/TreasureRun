@@ -20,8 +20,9 @@ namespace TreasureRun.Castles
         public const int BaseHealPerChop = 1;
         // Castle cards and treasures
         public const int HealPerHeartwood = 1;
-        public const int SaplingSeedsTrees = 2;
-        public const int IronbarkCap = 10;
+        public const int SaplingSeedsTrees = 4;
+        public const int IronbarkPerChop = 2;
+        public const int IronbarkCap = 24;
         public const int GoldenSapHeal = 2;
 
         private int treesGrown;
@@ -71,8 +72,9 @@ namespace TreasureRun.Castles
             if (!(CastleRuntime.Behaviour is DruidGroveBehaviour grove)) return;
             if (Treasures.TreasureInventory.Owns(CastleTreasures.Ironbark) && grove.ironbarkGained < IronbarkCap)
             {
-                grove.ironbarkGained++;
-                GameManager.instance.IncreaseTowerHealth(1);
+                int gain = Mathf.Min(IronbarkPerChop, IronbarkCap - grove.ironbarkGained);
+                grove.ironbarkGained += gain;
+                GameManager.instance.IncreaseTowerHealth(gain);
             }
             int heal = HealPerChop;
             GameManager.instance.RepairTower(heal * 10);

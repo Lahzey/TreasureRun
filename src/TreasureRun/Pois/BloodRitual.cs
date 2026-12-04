@@ -337,10 +337,10 @@ namespace TreasureRun.Pois
                 int wave = Mathf.Max(1, GameHelpers.Level);
                 string kind = Record.Get("kind") > 0f ? TowerName((TowerType)(Mathf.RoundToInt(Record.Get("kind")) - 1)) : "tower";
                 string second = d.Second != null
-                    ? $"\nGreat strike: {BloodRitualLogic.Damage(d.Second, wave)} damage (x{d.Second.Health} health, x{d.Second.Armor} armor, x{d.Second.Shield} shield)"
+                    ? $"\nGreat strike: {Waves.CustomWaves.Scaled(BloodRitualLogic.Damage(d.Second, wave), wave)} damage (x{d.Second.Health} health, x{d.Second.Armor} armor, x{d.Second.Shield} shield)"
                     : "";
                 return $"The entombed {kind}. {d.Description}\n" +
-                       $"Hit: {BloodRitualLogic.Damage(Attack, wave)} damage (x{d.Health} health, x{d.Armor} armor, x{d.Shield} shield){second}\n" +
+                       $"Hit: {Waves.CustomWaves.Scaled(BloodRitualLogic.Damage(Attack, wave), wave)} damage (x{d.Health} health, x{d.Armor} armor, x{d.Shield} shield){second}\n" +
                        $"Every hit bleeds for {BloodRitualLogic.BleedShare:P0} of its damage.\n" +
                        $"Reach: {d.Range:0.#} tiles   Slain: {Record.Get("slain"):0}";
             }

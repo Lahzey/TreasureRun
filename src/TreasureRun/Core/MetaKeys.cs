@@ -7,7 +7,8 @@ namespace TreasureRun.Core
     /// <summary>
     /// Replacement for PlayerPrefs reads/writes inside selected GameScene methods (see MetaKeyPatches).
     /// During a Treasure Run:
-    ///  - skill-tree (meta) keys read as their default (0), so the skill tree has no effect,
+    ///  - skill-tree (meta) keys read as the starting kit's value (<see cref="StartingKitLogic"/>), else 0: the player's
+    ///    own skill tree has no effect,
     ///  - records ("Record*", "Class*") go to separate "TR_" keys,
     ///  - everything listed in <see cref="PassThrough"/> behaves as vanilla.
     /// Outside a Treasure Run every call is forwarded unchanged.
@@ -34,7 +35,7 @@ namespace TreasureRun.Core
             if (!TreasureRunMode.Active || key == null) return PlayerPrefs.GetInt(key, defaultValue);
             if (IsRecordKey(key)) return PlayerPrefs.GetInt(RecordPrefix + key, defaultValue);
             if (PassesThrough(key)) return PlayerPrefs.GetInt(key, defaultValue);
-            return defaultValue; // skill-tree key: ignored in Treasure Run
+            return StartingKitLogic.Keys.ContainsKey(key) ? StartingKitLogic.Value(key) : defaultValue; // the skill tree: the kit's, not the player's
         }
 
         public static int GetInt(string key) => GetInt(key, 0);

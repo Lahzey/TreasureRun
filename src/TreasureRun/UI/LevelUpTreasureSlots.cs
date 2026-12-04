@@ -37,9 +37,14 @@ namespace TreasureRun.UI
             int level = GameHelpers.Level;
             float chance = Chance(level);
 
+            // The level-up's unlock (tower or building) stays a card (Cards/UnlockBoostLogic).
+            var isUnlock = new bool[count];
+            for (int i = 0; i < count && i < cm.cards.Length; i++) isUnlock[i] = CardRules.IsUnlock(cm.cards[i]);
+            int keep = UnlockBoostLogic.ProtectedSlot(isUnlock);
+
             var hitSlots = new List<int>();
             for (int i = 0; i < count && i < slots.Length; i++)
-                if (Luck.Check(LuckCategory.TreasureSlot, chance)) hitSlots.Add(i);
+                if (i != keep && Luck.Check(LuckCategory.TreasureSlot, chance)) hitSlots.Add(i);
             if (hitSlots.Count == 0) return;
 
             // One draft for all hit slots: distinct treasures, pity counted once per level-up.

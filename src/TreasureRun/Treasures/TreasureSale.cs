@@ -7,7 +7,7 @@ namespace TreasureRun.Treasures
     /// <summary>
     /// Selling owned treasures (Wandering Merchant, docs/poi-plan.md §5). A sold copy is removed: effects that check
     /// ownership stop at once, <see cref="TreasureDef.OnSell"/> undoes lasting vanilla changes, and every tower recomputes
-    /// its stats. Not sellable: treasures with <see cref="TreasureDef.NoSale"/> (gold, health, a paid cost, locked prices)
+    /// its stats. Not sellable: treasures with <see cref="TreasureDef.NoSale"/> (gold, health, a paid cost)
     /// and ascensions (bound to the towers that carry them).
     /// </summary>
     public static class TreasureSale

@@ -132,13 +132,14 @@ namespace TreasureRun.Tests
             {
                 buffs.Apply(coilA, new[] { tower }, t);
                 buffs.Expire(t + 0.25f);
-                Assert.That(buffs.Bonus(tower, t + 0.25f), Is.EqualTo(0.3f).Within(1e-5f));
+                Assert.That(buffs.Bonus(tower, t + 0.25f), Is.EqualTo(SuperchargeBuffs.BonusPerCoil).Within(1e-5f));
             }
             buffs.Apply(coilB, new[] { tower }, 3f);
             buffs.Apply(coilA, new[] { tower }, 3f);
-            Assert.That(buffs.Bonus(tower, 3.5f), Is.EqualTo(0.6f).Within(1e-5f));
-            Assert.That(buffs.Expire(4.1f), Is.EquivalentTo(new[] { tower }));
-            Assert.That(buffs.Stacks(tower, 4.1f), Is.EqualTo(0));
+            Assert.That(buffs.Bonus(tower, 3.5f), Is.EqualTo(2 * SuperchargeBuffs.BonusPerCoil).Within(1e-5f));
+            float gone = 3f + SuperchargeBuffs.Duration + 0.1f;
+            Assert.That(buffs.Expire(gone), Is.EquivalentTo(new[] { tower }));
+            Assert.That(buffs.Stacks(tower, gone), Is.EqualTo(0));
         }
 
         [Test]

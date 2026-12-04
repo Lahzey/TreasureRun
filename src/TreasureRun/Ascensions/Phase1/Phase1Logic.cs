@@ -120,13 +120,13 @@ namespace TreasureRun.Ascensions.Phase1
     }
 
     /// <summary>
-    /// Supercharge buffs: each coil attack gives the towers in its range +30% attack speed for 1 s. A coil only
+    /// Supercharge buffs: each coil attack gives the towers in its range +50% attack speed for 2.5 s. A coil only
     /// refreshes its own buff; buffs of different coils stack. Ids are arbitrary ints (instance ids in game).
     /// </summary>
     public sealed class SuperchargeBuffs
     {
-        public const float Duration = 1f;
-        public const float BonusPerCoil = 0.3f;
+        public const float Duration = 2.5f;
+        public const float BonusPerCoil = 0.5f;
 
         // tower → (coil → expiry)
         private readonly Dictionary<int, Dictionary<int, float>> buffs = new Dictionary<int, Dictionary<int, float>>();
@@ -166,7 +166,7 @@ namespace TreasureRun.Ascensions.Phase1
 
         public int Stacks(int tower, float now) => buffs.TryGetValue(tower, out var byCoil) ? Count(byCoil, now) : 0;
 
-        /// <summary>Attack-speed bonus as an additive percent (0.3 per active coil).</summary>
+        /// <summary>Attack-speed bonus as an additive percent (0.5 per active coil).</summary>
         public float Bonus(int tower, float now) => BonusPerCoil * Stacks(tower, now);
 
         public void Clear() => buffs.Clear();

@@ -6,84 +6,99 @@ How to read it (docs/balance-framework.md): **points** ≈ % tougher monsters th
 
 Budgets: cards 2–6, Common 12, Uncommon 18, Rare 24, Epic 30, Legendary 36, Mythical 54; ascensions 25% more than their rarity; Points of Interest 15. All constants are uncalibrated until M8. The treasures are mostly placeholders: no balance changes until M9.
 
-**Summary:** 654 items, 36 over budget, 470 under, 1 unrated, 0 missing specs.
+**Summary:** 669 items, 38 over budget, 423 under, 1 unrated, 0 missing specs.
 
 ## Treasures
 
 | Item | Rarity | Points | Budget | Flag | Early / late / peak | b · b_t | Situation | Split (off/ctl/eco/surv/meta) | Source | Note |
 |---|---|---|---|---|---|---|---|---|---|---|
-| **Trophy Hunter** (`trophy_hunter`) | Common | 35.6 | 12.0 | **over** | 4.6 / 15.2 / w17 | 1.00 · 0.64 |  | 0/0/0/0/100 | formula |  |
-| **First Strike** (`first_strike`) | Common | 21.3 | 12.0 | **over** | 26.6 / 9.6 / w3 | 1.00 · 0.62 |  | 100/0/0/0/0 | formula |  |
+| **Field Rations** (`field_rations`) | Common | 15.4 | 12.0 | **over** | 23.6 / 14.4 / w2 | 1.00 · 0.95 |  | 0/0/0/100/0 | formula |  |
+| **Oiled Gears** (`oiled_gears`) | Common | 14.8 | 12.0 |  | 15.8 / 13.7 / w1 | 1.00 · 0.95 |  | 100/0/0/0/0 | formula |  |
+| **Shieldbreaker** (`shieldbreaker`) | Common | 14.3 | 12.0 |  | 3.0 / 12.6 / w16 | 1.00 · 0.79 |  | 100/0/0/0/0 | formula |  |
+| **Permafrost** (`permafrost`) | Common | 14.1 | 12.0 |  | 16.5 / 18.1 / w45 | 1.00 · 0.67 |  | 0/100/0/0/0 | formula | 3% slow per 100 damage on every hit; the freeze part only matters with a freeze source |
+| **First Strike** (`first_strike`) | Common | 13.8 | 12.0 |  | 21.9 / 4.9 / w3 | 1.00 · 0.53 |  | 100/0/0/0/0 | formula |  |
+| **Cryo Conductor** (`cryo_conductor`) | Common | 13.2 | 12.0 |  | 3.3 / 14.3 / w20 | 0.60 · 0.81 | Mixed | 100/0/0/0/0 | formula |  |
+| **Whetstone** (`whetstone`) | Common | 13.2 | 12.0 |  | 19.8 / 8.6 / w3 | 1.00 · 0.80 |  | 100/0/0/0/0 | formula |  |
+| **Spyglass** (`spyglass`) | Common | 13.2 | 12.0 |  | 14.1 / 10.7 / w10 | 1.00 · 0.87 |  | 100/0/0/0/0 | formula |  |
+| **Seeker Rounds** (`seeker_rounds`) | Common | 13.1 | 12.0 |  | 26.2 / 14.3 / w25 | 0.25 · 0.81 | Mixed, needs a Radar (not required to be offered) | 100/0/0/0/0 | formula |  |
+| **Scavenger** (`scavenger`) | Common | 12.9 | 12.0 |  | 8.4 / 5.9 / w12 | 1.00 · 0.71 |  | 0/0/100/0/0 | formula |  |
+| **Lucky Coin** (`lucky_coin`) | Common | 12.6 | 12.0 |  | 13.4 / 10.6 / w4 | 1.00 · 0.93 |  | 74/0/0/0/26 | formula | best of two rarity rolls: about half a rarity step per offer |
+| **Armor Piercers** (`armor_piercers`) | Common | 12.6 | 12.0 |  | 6.5 / 12.4 / w32 | 1.00 · 0.90 |  | 100/0/0/0/0 | formula |  |
+| **Sturdy Walls** (`sturdy_walls`) | Common | 12.5 | 12.0 |  | 17.4 / 11.9 / w2 | 1.00 · 0.96 |  | 0/0/0/100/0 | formula |  |
+| **Tithe Box** (`tithe_box`) | Common | 12.2 | 12.0 |  | 19.2 / 2.0 / w1 | 1.00 · 0.55 |  | 0/0/100/0/0 | formula |  |
+| **Mana Well** (`mana_well`) | Common | 11.9 | 12.0 |  | 7.1 / 2.8 / w13 | 1.00 · 0.60 |  | 100/0/0/0/0 | formula |  |
+| **Piggy Bank** (`piggy_bank`) | Common | 11.8 | 12.0 |  | 10.4 / 2.2 / w10 | 1.00 · 0.63 |  | 0/0/100/0/0 | formula |  |
 | **Woodcutter's Luck** (`woodcutters_luck`) | Common | 11.7 | 12.0 |  | 12.0 / 4.6 / w17 | 1.00 · 0.79 |  | 0/0/0/0/100 | formula |  |
-| **Tithe Box** (`tithe_box`) | Common | 8.9 | 12.0 | under | 14.3 / 1.4 / w1 | 1.00 · 0.54 |  | 0/0/100/0/0 | formula |  |
-| **Cryo Conductor** (`cryo_conductor`) | Common | 6.8 | 12.0 | under | 1.7 / 7.3 / w22 | 0.60 · 0.80 | Mixed | 100/0/0/0/0 | formula |  |
-| **Sturdy Walls** (`sturdy_walls`) | Common | 4.4 | 12.0 | under | 7.5 / 3.5 / w4 | 1.00 · 0.85 |  | 0/0/0/100/0 | formula |  |
-| **Scavenger** (`scavenger`) | Common | 3.5 | 12.0 | under | 2.3 / 1.5 / w12 | 1.00 · 0.70 |  | 0/0/100/0/0 | formula |  |
-| **Whetstone** (`whetstone`) | Common | 3.4 | 12.0 | under | 7.2 / 2.3 / w4 | 1.00 · 0.84 |  | 100/0/0/0/0 | formula |  |
-| **Lucky Coin** (`lucky_coin`) | Common | 3.4 | 12.0 | under | 3.6 / 1.2 / w1 | 1.00 · 0.77 |  | 0/0/0/0/100 | formula | best of two rarity rolls: about half a rarity step per offer |
-| **Piggy Bank** (`piggy_bank`) | Common | 1.1 | 12.0 | under | 1.1 / 0.5 / w15 | 1.00 · 0.78 |  | 0/0/100/0/0 | formula |  |
-| **Permafrost** (`permafrost`) | Common | 0.2 | 12.0 | under | 1.8 / 0.3 / w1 | 0.20 · 0.81 | Mixed | 0/100/0/0/0 | formula |  |
-| **Hoarder** (`hoarder`) | Uncommon | 39.2 | 18.0 | **over** | 14.2 / 45.1 / w45 | 1.00 · 0.74 |  | 100/0/0/0/0 | formula |  |
-| **High Ground** (`high_ground`) | Uncommon | 25.7 | 18.0 | **over** | 21.8 / 27.3 / w43 | 1.00 · 0.95 |  | 100/0/0/0/0 | formula |  |
-| **Long Sight** (`long_sight`) | Uncommon | 17.4 | 18.0 |  | 18.7 / 13.9 / w10 | 1.00 · 0.85 |  | 100/0/0/0/0 | formula |  |
+| **Witch's Brew** (`witchs_brew`) | Common | 11.3 | 12.0 |  | 23.8 / 0.0 / w3 | 0.35 · 0.36 | DamageOverTime | 100/0/0/0/0 | formula |  |
+| **War Chest** (`war_chest`) | Common | 11.1 | 12.0 |  | 13.5 / 3.4 / w4 | 1.00 · 0.65 |  | 0/0/100/0/0 | formula |  |
+| **Prodigy** (`prodigy`) | Common | 11.0 | 12.0 |  | 11.7 / 1.9 / w7 | 1.00 · 0.49 |  | 100/0/0/0/0 | formula |  |
+| **Sharpened Bolts** (`sharpened_bolts`) | Common | 6.7 | 12.0 | under | 17.8 / 1.1 / w3 | 1.00 · 0.47 |  | 100/0/0/0/0 | formula |  |
+| **Hoarder** (`hoarder`) | Uncommon | 21.1 | 18.0 |  | 4.1 / 24.8 / w45 | 1.00 · 0.70 |  | 100/0/0/0/0 | formula |  |
+| **Keen Eye** (`keen_eye`) | Uncommon | 21.0 | 18.0 |  | 22.9 / 20.7 / w3 | 1.00 · 0.98 |  | 100/0/0/0/0 | formula |  |
+| **Bloodletter** (`bloodletter`) | Uncommon | 20.6 | 18.0 |  | 24.7 / 14.3 / w3 | 1.00 · 0.77 |  | 100/0/0/0/0 | formula |  |
+| **Bounty Board** (`bounty_board`) | Uncommon | 20.2 | 18.0 |  | 13.1 / 9.5 / w12 | 1.00 · 0.72 |  | 0/0/100/0/0 | formula |  |
+| **Quickdraw** (`quickdraw`) | Uncommon | 19.8 | 18.0 |  | 21.2 / 18.4 / w1 | 1.00 · 0.95 |  | 100/0/0/0/0 | formula |  |
+| **Loan Shark** (`loan_shark`) | Uncommon | 19.6 | 18.0 |  | 32.1 / 4.5 / w1 | 1.00 · 0.57 |  | 0/0/100/0/0 | formula |  |
+| **Tempered Steel** (`tempered_steel`) | Uncommon | 19.5 | 18.0 |  | 21.6 / 19.7 / w3 | 1.00 · 0.97 |  | 100/0/0/0/0 | formula |  |
+| **Hemorrhage** (`hemorrhage`) | Uncommon | 19.5 | 18.0 |  | 26.3 / 14.0 / w4 | 1.00 · 0.82 |  | 100/0/0/0/0 | formula | 175% bleed on crits, at about 15% crit |
+| **Moat** (`moat`) | Uncommon | 19.1 | 18.0 |  | 21.4 / 19.2 / w3 | 1.00 · 0.96 |  | 100/0/0/0/0 | formula | about a third of the damage lands within 6 of the castle |
+| **Bloodthirst** (`bloodthirst`) | Uncommon | 18.6 | 18.0 |  | 21.9 / 18.2 / w3 | 1.00 · 0.98 |  | 100/0/0/0/0 | formula | +2% crit per kill this wave, max 30% (from the 15th kill): about +20% on average |
+| **Iron Gate** (`iron_gate`) | Uncommon | 17.6 | 18.0 |  | 25.2 / 16.6 / w2 | 1.00 · 0.96 |  | 0/0/0/100/0 | formula |  |
+| **Long Sight** (`long_sight`) | Uncommon | 17.5 | 18.0 |  | 18.8 / 13.9 / w10 | 1.00 · 0.85 |  | 100/0/0/0/0 | formula |  |
 | **Diverse Portfolio** (`diverse_portfolio`) | Uncommon | 14.2 | 18.0 |  | 9.2 / 6.5 / w12 | 1.00 · 0.71 |  | 0/0/100/0/0 | formula | doubles the vanilla gold per tower type |
-| **Bloodthirst** (`bloodthirst`) | Uncommon | 14.0 | 18.0 |  | 18.3 / 13.9 / w3 | 1.00 · 0.98 |  | 100/0/0/0/0 | formula | +1% crit per kill this wave, max 30%: about +15% on average |
-| **Bulwark** (`bulwark`) | Uncommon | 13.3 | 18.0 | under | 27.4 / 9.7 / w4 | 1.00 · 0.81 |  | 0/0/0/100/0 | formula |  |
-| **Seeker Rounds** (`seeker_rounds`) | Uncommon | 13.1 | 18.0 | under | 26.2 / 14.3 / w25 | 0.25 · 0.81 | Mixed, needs a Radar (not required to be offered) | 100/0/0/0/0 | formula |  |
-| **Hemorrhage** (`hemorrhage`) | Uncommon | 8.6 | 18.0 | under | 13.8 / 5.8 / w4 | 1.00 · 0.82 |  | 100/0/0/0/0 | formula | 50% bleed on crits, at about 15% crit |
-| **Bounty Board** (`bounty_board`) | Uncommon | 7.5 | 18.0 | under | 4.9 / 3.3 / w12 | 1.00 · 0.71 |  | 0/0/100/0/0 | formula |  |
-| **Loan Shark** (`loan_shark`) | Uncommon | 5.0 | 18.0 | under | 6.6 / 2.0 / w3 | 1.00 · 0.67 |  | 0/0/100/0/0 | formula |  |
-| **Keen Eye** (`keen_eye`) | Uncommon | 4.8 | 18.0 | under | 2.3 / 4.8 / w45 | 1.00 · 0.92 |  | 100/0/0/0/0 | formula |  |
-| **Witch's Brew** (`witchs_brew`) | Uncommon | 3.3 | 18.0 | under | 6.6 / 0.0 / w2 | 0.35 · 0.43 | DamageOverTime | 100/0/0/0/0 | formula |  |
-| **Prodigy** (`prodigy`) | Uncommon | 0.8 | 18.0 | under | 0.8 / 0.1 / w10 | 1.00 · 0.50 |  | 100/0/0/0/0 | formula |  |
-| **Moat** (`moat`) | Uncommon | 0.7 | 18.0 | under | 6.1 / 0.0 / w1 | 1.00 · 0.26 |  | 0/100/0/0/0 | formula |  |
-| **Jackpot** (`jackpot`) | Rare | 46.8 | 24.0 | **over** | 16.4 / 38.4 / w19 | 1.00 · 0.79 |  | 0/0/100/0/0 | formula |  |
-| **Golden Goblin** (`golden_goblin`) | Rare | 46.4 | 24.0 | **over** | 47.6 / 18.3 / w17 | 1.00 · 0.79 |  | 0/0/0/0/100 | formula |  |
-| **Static Arc** (`static_arc`) | Rare | 25.3 | 24.0 |  | 21.2 / 25.6 / w36 | 1.00 · 0.95 |  | 100/0/0/0/0 | formula |  |
-| **Arcane Overflow** (`arcane_overflow`) | Rare | 17.1 | 24.0 | under | 6.7 / 26.5 / w45 | 0.30 · 0.82 | Mana | 100/0/0/0/0 | formula |  |
-| **Ricochet Bolts** (`ricochet_bolts`) | Rare | 15.1 | 24.0 | under | 37.9 / 1.8 / w1 | 1.00 · 0.42 |  | 100/0/0/0/0 | formula |  |
-| **Overkill** (`overkill`) | Rare | 14.6 | 24.0 | under | 30.3 / 5.1 / w2 | 1.00 · 0.53 |  | 100/0/0/0/0 | formula |  |
-| **Treasure Hoard** (`treasure_hoard`) | Rare | 14.5 | 24.0 | under | 0.1 / 14.1 / w25 | 1.00 · 0.75 |  | 0/0/100/0/0 | formula |  |
-| **Executioner** (`executioner`) | Rare | 11.1 | 24.0 | under | 18.1 / 10.7 / w3 | 1.00 · 0.93 |  | 100/0/0/0/0 | formula |  |
-| **Supercapacitor** (`supercapacitor`) | Rare | 7.9 | 24.0 | under | 8.4 / 8.2 / w6 | 1.00 · 0.97 | needs Tesla Coil | 100/0/0/0/0 | formula |  |
-| **Lightning Rod** (`lightning_rod`) | Rare | 6.4 | 24.0 | under | 6.6 / 6.0 / w7 | 1.00 · 0.96 | needs Tesla Coil | 100/0/0/0/0 | formula | about 30% of the towers stand near a coil |
-| **Alchemist's Furnace** (`alchemists_furnace`) | Rare | 6.3 | 24.0 | under | 7.8 / 2.5 / w11 | 0.35 · 0.61 | DamageOverTime | 0/0/100/0/0 | formula |  |
-| **Veteran Training** (`veteran_training`) | Rare | 6.1 | 24.0 | under | 6.2 / 1.6 / w9 | 1.00 · 0.69 |  | 100/0/0/0/0 | formula |  |
-| **Frost Nova** (`frost_nova`) | Rare | 4.0 | 24.0 | under | 6.4 / 6.8 / w45 | 0.20 · 0.97 | Mixed | 0/100/0/0/0 | formula | 25% slow around each freeze (about 8% overall) |
-| **Bigger Bombs** (`bigger_bombs`) | Rare | 3.6 | 24.0 | under | 11.1 / 1.6 / w7 | 1.00 · 0.63 | needs Mortar | 100/0/0/0/0 | formula |  |
-| **Shatter** (`shatter`) | Rare | 1.2 | 24.0 | under | 0.8 / 2.0 / w45 | 0.20 · 0.83 | Mixed | 100/0/0/0/0 | formula |  |
-| **Thunderclap** (`thunderclap`) | Rare | 0.4 | 24.0 | under | 2.6 / 0.4 / w1 | 1.00 · 0.97 |  | 0/100/0/0/0 | formula |  |
-| **Retribution** (`retribution`) | Epic | 25.1 | 30.0 |  | 47.1 / 17.6 / w4 | 1.00 · 0.78 |  | 0/0/0/100/0 | formula | leaks hit nearby monsters for 15% of their health (estimated as 6 absorbed per wave) |
-| **Triple Threat** (`triple_threat`) | Epic | 24.5 | 30.0 |  | 3.4 / 41.5 / w45 | 0.35 · 0.66 | DamageOverTime | 100/0/0/0/0 | formula |  |
-| **Hivemind** (`hivemind`) | Epic | 22.1 | 30.0 | under | 19.1 / 25.0 / w45 | 1.00 · 0.81 |  | 100/0/0/0/0 | formula |  |
-| **Glass Cannon** (`glass_cannon`) | Epic | 21.0 | 30.0 | under | -16.3 / 23.3 / w45 | 1.00 · 0.74 |  | 66/0/0/-34/0 | formula |  |
-| **Four-Leaf Clover** (`four_leaf_clover`) | Epic | 14.9 | 30.0 | under | 5.2 / 16.1 / w45 | 1.00 · 0.80 |  | 92/0/0/0/8 | formula |  |
-| **Contagion** (`contagion`) | Epic | 11.8 | 30.0 | under | 8.5 / 12.0 / w16 | 0.35 · 0.82 | DamageOverTime | 100/0/0/0/0 | formula |  |
-| **Volatile Corpses** (`volatile_corpses`) | Epic | 10.4 | 30.0 | under | 6.9 / 11.3 / w11 | 1.00 · 0.89 |  | 100/0/0/0/0 | formula |  |
-| **Hex of Frailty** (`hex_of_frailty`) | Epic | 9.2 | 30.0 | under | 10.0 / 7.7 / w4 | 1.00 · 0.92 |  | 100/0/0/0/0 | formula |  |
-| **Wingman** (`wingman`) | Epic | 8.1 | 30.0 | under | 9.9 / 6.0 / w25 | 1.00 · 0.84 | needs Radar | 100/0/0/0/0 | formula |  |
-| **Fragmentation** (`fragmentation`) | Epic | 7.9 | 30.0 | under | 10.8 / 3.4 / w8 | 1.00 · 0.61 | needs Mortar | 100/0/0/0/0 | formula | 3 extra blasts at half damage |
-| **Quick Study** (`quick_study`) | Epic | 5.6 | 30.0 | under | 6.0 / 2.0 / w1 | 1.00 · 0.77 |  | 0/0/0/0/100 | formula |  |
-| **Monolith** (`monolith`) | Legendary | 61.6 | 36.0 | **over** | 77.0 / 98.3 / w30 | 0.20 · 0.92 | Tall | 100/0/0/0/0 | formula |  |
-| **Master of Elements** (`master_of_elements`) | Legendary | 21.6 | 36.0 | under | 26.8 / 14.8 / w4 | 1.00 · 0.81 |  | 100/0/0/0/0 | formula |  |
-| **Second Wind** (`second_wind`) | Legendary | 14.2 | 36.0 | under | 14.2 / 14.2 / w30 | 1.00 · 1.00 |  | 0/0/0/100/0 | formula | survives once at half health: the safety net x1.5 |
-| **Domino Effect** (`domino_effect`) | Legendary | 5.8 | 36.0 | under | 6.0 / 9.5 / w11 | 0.25 · 0.90 | Mixed | 100/0/0/0/0 | formula |  |
-| **Prism of Ascendance** (`prism_of_ascendance`) | Legendary | 4.5 | 36.0 | under | 4.8 / 1.6 / w1 | 1.00 · 0.77 |  | 0/0/0/0/100 | formula |  |
-| **Legion** (`legion`) | Legendary | -3.4 | 36.0 | under | 0.9 / -4.1 / w7 | 1.00 · 1.00 |  | -56/0/44/0/0 | formula | about 4 towers within 3 range |
-| **Infinity Engine** (`infinity_engine`) | Mythical | 88.2 | 54.0 | **over** | 73.6 / 87.3 / w24 | 1.00 · 0.96 |  | 100/0/0/0/0 | formula |  |
+| **Bigger Bombs** (`bigger_bombs`) | Uncommon | 13.8 | 18.0 |  | 16.8 / 6.3 / w9 | 1.00 · 0.63 | needs Mortar | 100/0/0/0/0 | formula |  |
+| **Static Arc** (`static_arc`) | Rare | 29.0 | 24.0 |  | 24.4 / 29.4 / w36 | 1.00 · 0.95 |  | 100/0/0/0/0 | formula |  |
+| **Overkill** (`overkill`) | Rare | 28.1 | 24.0 |  | 42.1 / 19.3 / w2 | 1.00 · 0.76 |  | 100/0/0/0/0 | formula |  |
+| **Eagle Eye** (`eagle_eye`) | Rare | 28.0 | 24.0 |  | 28.8 / 22.9 / w10 | 1.00 · 0.86 |  | 100/0/0/0/0 | formula |  |
+| **Bulwark** (`bulwark`) | Rare | 26.8 | 24.0 |  | 47.2 / 24.6 / w2 | 1.00 · 0.94 |  | 0/0/0/100/0 | formula |  |
+| **Executioner** (`executioner`) | Rare | 26.6 | 24.0 |  | 27.2 / 25.1 / w3 | 1.00 · 0.92 |  | 100/0/0/0/0 | formula |  |
+| **Shatter** (`shatter`) | Rare | 26.4 | 24.0 |  | 26.4 / 31.3 / w3 | 0.60 · 0.96 | Mixed | 100/0/0/0/0 | formula |  |
+| **Arsenal** (`arsenal`) | Rare | 26.2 | 24.0 |  | 24.2 / 26.6 / w3 | 1.00 · 0.96 |  | 100/0/0/0/0 | formula |  |
+| **High Ground** (`high_ground`) | Rare | 25.7 | 24.0 |  | 21.8 / 27.3 / w43 | 1.00 · 0.95 |  | 100/0/0/0/0 | formula |  |
+| **Frost Nova** (`frost_nova`) | Rare | 24.4 | 24.0 |  | 25.1 / 31.5 / w45 | 1.00 · 0.74 |  | 0/100/0/0/0 | formula | 6.5% slow per 100 damage on every hit; the slow around freezes adds little (needs a freeze source) |
+| **Arcane Overflow** (`arcane_overflow`) | Rare | 24.2 | 24.0 |  | 9.5 / 37.8 / w45 | 0.30 · 0.82 | Mana | 100/0/0/0/0 | formula |  |
+| **Supercapacitor** (`supercapacitor`) | Rare | 24.2 | 24.0 |  | 27.2 / 23.8 / w9 | 1.00 · 0.91 | needs Tesla Coil | 100/0/0/0/0 | formula |  |
+| **Alchemist's Furnace** (`alchemists_furnace`) | Rare | 24.0 | 24.0 |  | 29.3 / 11.1 / w11 | 0.35 · 0.63 | DamageOverTime | 0/0/100/0/0 | formula |  |
+| **Golden Goblin** (`golden_goblin`) | Rare | 23.9 | 24.0 |  | 24.5 / 9.4 / w17 | 1.00 · 0.79 |  | 0/0/0/0/100 | formula |  |
+| **Jackpot** (`jackpot`) | Rare | 23.0 | 24.0 |  | 7.8 / 18.4 / w19 | 1.00 · 0.78 |  | 0/0/100/0/0 | formula |  |
+| **Treasure Hoard** (`treasure_hoard`) | Rare | 22.8 | 24.0 |  | 0.2 / 22.2 / w25 | 1.00 · 0.76 |  | 0/0/100/0/0 | formula |  |
+| **Lightning Rod** (`lightning_rod`) | Rare | 22.8 | 24.0 |  | 23.7 / 21.5 / w7 | 1.00 · 0.96 | needs Tesla Coil | 100/0/0/0/0 | formula | about 30% of the towers stand near a coil |
+| **Wingman** (`wingman`) | Rare | 20.5 | 24.0 |  | 25.7 / 15.3 / w25 | 1.00 · 0.83 | needs Radar | 100/0/0/0/0 | formula |  |
+| **Thunderclap** (`thunderclap`) | Rare | 20.3 | 24.0 |  | 24.4 / 18.8 / w1 | 1.00 · 0.95 |  | 98/2/0/0/0 | formula |  |
+| **Ricochet Bolts** (`ricochet_bolts`) | Rare | 19.4 | 24.0 |  | 47.6 / 2.4 / w1 | 1.00 · 0.42 |  | 100/0/0/0/0 | formula |  |
+| **Veteran Training** (`veteran_training`) | Rare | 19.2 | 24.0 |  | 26.3 / 5.1 / w2 | 1.00 · 0.70 |  | 100/0/0/0/0 | formula |  |
+| **Fragmentation** (`fragmentation`) | Rare | 18.1 | 24.0 |  | 18.8 / 8.3 / w10 | 1.00 · 0.67 | needs Mortar | 100/0/0/0/0 | formula | 3 extra blasts as large and strong as the shell's own, around the impact |
+| **Quick Study** (`quick_study`) | Rare | 16.8 | 24.0 | under | 18.1 / 6.1 / w1 | 1.00 · 0.77 |  | 0/0/0/0/100 | formula | a level-up every wave instead of every 2 (the starting kit's) |
+| **Glass Cannon** (`glass_cannon`) | Epic | 36.1 | 30.0 |  | 3.1 / 37.9 / w45 | 1.00 · 0.85 |  | 72/0/0/-28/0 | formula |  |
+| **Trophy Hunter** (`trophy_hunter`) | Epic | 35.6 | 30.0 |  | 4.6 / 15.2 / w17 | 1.00 · 0.64 |  | 0/0/0/0/100 | formula |  |
+| **Triple Threat** (`triple_threat`) | Epic | 33.3 | 30.0 |  | 4.8 / 55.8 / w45 | 0.35 · 0.67 | DamageOverTime | 100/0/0/0/0 | formula |  |
+| **Warlord's Banner** (`warlords_banner`) | Epic | 33.0 | 30.0 |  | 37.7 / 30.6 / w3 | 1.00 · 0.94 |  | 100/0/0/0/0 | formula |  |
+| **Hex of Frailty** (`hex_of_frailty`) | Epic | 32.8 | 30.0 |  | 29.0 / 28.1 / w3 | 1.00 · 0.93 |  | 100/0/0/0/0 | formula |  |
+| **Volatile Corpses** (`volatile_corpses`) | Epic | 31.7 | 30.0 |  | 21.6 / 34.3 / w11 | 1.00 · 0.90 |  | 100/0/0/0/0 | formula |  |
+| **Retribution** (`retribution`) | Epic | 31.5 | 30.0 |  | 55.9 / 28.8 / w2 | 1.00 · 0.94 |  | 0/0/0/100/0 | formula | leaks hit monsters within 6 of the castle for 10% of their maximum health (estimated as 2.5 absorbed per wave) |
+| **Hivemind** (`hivemind`) | Epic | 30.4 | 30.0 |  | 24.8 / 34.3 / w45 | 1.00 · 0.86 |  | 100/0/0/0/0 | formula |  |
+| **Contagion** (`contagion`) | Epic | 29.7 | 30.0 |  | 21.9 / 31.2 / w16 | 0.35 · 0.83 | DamageOverTime | 100/0/0/0/0 | formula |  |
+| **Legion** (`legion`) | Legendary | 40.9 | 36.0 |  | 29.7 / 45.4 / w45 | 1.00 · 0.86 |  | 100/0/0/0/0 | formula | about 4 towers within 3 range |
+| **Domino Effect** (`domino_effect`) | Legendary | 40.0 | 36.0 |  | 45.0 / 63.0 / w16 | 0.25 · 0.90 | Mixed | 100/0/0/0/0 | formula |  |
+| **Master of Elements** (`master_of_elements`) | Legendary | 39.5 | 36.0 |  | 45.8 / 23.1 / w4 | 1.00 · 0.79 |  | 100/0/0/0/0 | formula |  |
+| **Second Wind** (`second_wind`) | Legendary | 38.5 | 36.0 |  | 38.5 / 38.5 / w30 | 1.00 · 1.00 |  | 0/0/0/100/0 | formula | survives twice at full health: the safety net x3 |
+| **Monolith** (`monolith`) | Legendary | 37.2 | 36.0 |  | 45.2 / 61.3 / w45 | 0.20 · 0.91 | Tall | 100/0/0/0/0 | formula |  |
+| **Four-Leaf Clover** (`four_leaf_clover`) | Legendary | 14.9 | 36.0 | under | 5.2 / 16.1 / w45 | 1.00 · 0.80 |  | 92/0/0/0/8 | formula |  |
+| **Prism of Ascendance** (`prism_of_ascendance`) | Legendary | 7.4 | 36.0 | under | 8.1 / 2.7 / w1 | 1.00 · 0.77 |  | 0/0/0/0/100 | formula |  |
 | **Midas Touch** (`midas_touch`) | Mythical | 64.6 | 54.0 |  | 30.0 / 43.8 / w19 | 1.00 · 0.79 |  | 0/0/100/0/0 | formula |  |
-| **Time Dilation** (`time_dilation`) | Mythical | 28.6 | 54.0 | under | 28.6 / 29.9 / w45 | 1.00 · 0.98 |  | 0/100/0/0/0 | formula |  |
+| **Time Dilation** (`time_dilation`) | Mythical | 58.4 | 54.0 |  | 58.6 / 60.2 / w45 | 1.00 · 0.99 |  | 0/100/0/0/0 | formula |  |
+| **Infinity Engine** (`infinity_engine`) | Mythical | 54.4 | 54.0 |  | 38.4 / 55.5 / w35 | 1.00 · 0.93 |  | 100/0/0/0/0 | formula |  |
 
 ## Treasures (castle)
 
 | Item | Rarity | Points | Budget | Flag | Early / late / peak | b · b_t | Situation | Split (off/ctl/eco/surv/meta) | Source | Note |
 |---|---|---|---|---|---|---|---|---|---|---|
-| **Sapling Seeds** (`sapling_seeds`) | Uncommon | 10.3 | 18.0 | under | 4.6 / 3.8 / w17 | 1.00 · 0.71 | needs Druid Grove | 0/0/100/0/0 | formula | more trees to chop (estimated +60% chops) |
+| **Sapling Seeds** (`sapling_seeds`) | Uncommon | 19.1 | 18.0 |  | 8.6 / 7.4 / w17 | 1.00 · 0.72 | needs Druid Grove | 0/0/100/0/0 | formula | more trees to chop (estimated +120% chops) |
 | **Wall Cannons** (`wall_cannons`) | Uncommon | 10.0 | 18.0 | under | 10.0 / 10.0 / w1 | 1.00 · 1.00 | needs Siege Workshop | 100/0/0/0/0 | estimated | four small castle cannons at 40% damage |
+| **Ironbark** (`ironbark`) | Rare | 19.5 | 24.0 |  | 25.7 / 18.7 / w2 | 1.00 · 0.97 | needs Druid Grove | 0/0/0/100/0 | formula | +2 per chop: about +14 by mid-run (cap 24) |
 | **Catapult** (`catapult`) | Rare | 14.0 | 24.0 | under | 14.0 / 14.0 / w1 | 1.00 · 1.00 | needs Siege Workshop | 100/0/0/0/0 | estimated | a castle catapult, 2x cannon damage in a large area |
 | **Grapeshot** (`grapeshot`) | Rare | 12.0 | 24.0 | under | 12.0 / 12.0 / w1 | 1.00 · 1.00 | needs Siege Workshop | 100/0/0/0/0 | estimated | 3 extra pellets per castle shot |
-| **Ironbark** (`ironbark`) | Rare | 2.1 | 24.0 | under | 3.1 / 1.8 / w4 | 1.00 · 0.89 | needs Druid Grove | 0/0/0/100/0 | formula | about +5 by mid-run |
-| **Golden Sap** (`golden_sap`) | Epic | 18.6 | 30.0 | under | 11.7 / 8.0 / w17 | 1.00 · 0.76 | needs Druid Grove | 0/0/89/11/0 | formula |  |
+| **Golden Sap** (`golden_sap`) | Epic | 24.7 | 30.0 |  | 19.6 / 14.1 / w17 | 1.00 · 0.81 | needs Druid Grove | 0/0/68/32/0 | formula |  |
 | **Siege Engineer** (`siege_engineer`) | Epic | 16.0 | 30.0 | under | 16.0 / 16.0 / w1 | 1.00 · 1.00 | needs Siege Workshop | 100/0/0/0/0 | estimated | castle cannon +1 damage per tower |
 | **Incendiary Shells** (`incendiary_shells`) | Epic | 14.0 | 30.0 | under | 14.0 / 14.0 / w1 | 1.00 · 1.00 | needs Siege Workshop | 100/0/0/0/0 | estimated | castle cannon burn |
 | **Grand Bombard** (`grand_bombard`) | Legendary | 18.0 | 36.0 | under | 18.0 / 18.0 / w1 | 1.00 · 1.00 | needs Siege Workshop | 100/0/0/0/0 | estimated | castle cannon x3 damage, 30% slower |
@@ -94,38 +109,40 @@ Budgets: cards 2–6, Common 12, Uncommon 18, Rare 24, Epic 30, Legendary 36, My
 | Item | Rarity | Points | Budget | Flag | Early / late / peak | b · b_t | Situation | Split (off/ctl/eco/surv/meta) | Source | Note |
 |---|---|---|---|---|---|---|---|---|---|---|
 | **Repeater** (`repeater`) | Common | 9.2 | 15.0 | under | 26.3 / 1.1 / w1 | 1.00 · 0.42 | needs Ballista | 100/0/0/0/0 | formula (simulate: repeater) | +50% damage per second; bolts in the air are lost on kills (-8%) |
-| **Icicle Cannon** (`icicle_cannon`) | Uncommon | 59.5 | 22.5 | **over** | 63.2 / 55.2 / w20 | 1.00 · 0.94 | needs Frost Keep | 100/0/0/0/0 | formula (simulate: icicle-cannon) | 3x damage, pierces a line (proxy) |
-| **Firing Line** (`firing_line`) | Uncommon | 37.0 | 22.5 | **over** | 43.5 / 43.8 / w16 | 0.60 · 0.95 | CannonLine, needs Cannon | 100/0/0/0/0 | formula (simulate: firing-line) |  |
+| **Icicle Cannon** (`icicle_cannon`) | Uncommon | 59.5 | 22.5 | **over** | 63.2 / 55.1 / w20 | 1.00 · 0.94 | needs Frost Keep | 100/0/0/0/0 | formula (simulate: icicle-cannon) | 3x damage, pierces a line (proxy) |
+| **Firing Line** (`firing_line`) | Uncommon | 37.1 | 22.5 | **over** | 43.7 / 43.8 / w16 | 0.60 · 0.95 | CannonLine, needs Cannon | 100/0/0/0/0 | formula (simulate: firing-line) |  |
 | **Lone Scout** (`lone_scout`) | Uncommon | 10.0 | 22.5 | under | 10.0 / 10.0 / w34 | 1.00 · 1.00 | needs Lookout | 100/0/0/0/0 | estimated (simulate: lone-scout) | scout shots carry the mark's damage; depends on the Lookout's level |
-| **Chain Lightning** (`chain_lightning`) | Uncommon | 3.4 | 22.5 | under | 3.8 / 3.0 / w7 | 1.00 · 0.87 | needs Tesla Coil | 100/0/0/0/0 | formula (simulate: chain-lightning) | 20 chains reach further than the coil's pulse in dense waves (proxy) |
-| **Springald** (`springald`) | Rare | 27.0 | 30.0 |  | 67.0 / 3.5 / w1 | 1.00 · 0.43 | needs Ballista | 100/0/0/0/0 | formula (simulate: springald) | pierces up to 5 monsters, -20% each (proxy) |
+| **Chain Lightning** (`chain_lightning`) | Uncommon | 3.4 | 22.5 | under | 3.9 / 3.1 / w7 | 1.00 · 0.87 | needs Tesla Coil | 100/0/0/0/0 | formula (simulate: chain-lightning) | 20 chains reach further than the coil's pulse in dense waves (proxy) |
+| **Springald** (`springald`) | Rare | 27.1 | 30.0 |  | 67.1 / 3.5 / w1 | 1.00 · 0.43 | needs Ballista | 100/0/0/0/0 | formula (simulate: springald) | pierces up to 5 monsters, -20% each (proxy) |
 | **Strike Fighter** (`strike_fighter`) | Rare | 20.0 | 30.0 | under | 26.3 / 14.3 / w25 | 1.00 · 0.81 | needs Radar | 100/0/0/0/0 | formula (simulate: strike-fighter) | faster fire, tighter turns (proxy) |
-| **Nest of Bats** (`nest_of_bats`) | Rare | 16.9 | 30.0 | under | 16.6 / 17.6 / w40 | 1.00 · 0.92 | needs Vampire Lair | 100/0/0/0/0 | formula (simulate: nest-of-bats) | 10 bats biting once a second (proxy) |
-| **Supercharge** (`supercharge`) | Rare | 7.6 | 30.0 | under | 7.9 / 7.2 / w7 | 1.00 · 0.96 | needs Tesla Coil | 100/0/0/0/0 | formula (simulate: supercharge) | +30% speed near each coil (about 30% of the towers) |
-| **Cluster Munitions** (`cluster_munitions`) | Rare | 4.3 | 30.0 | under | 5.7 / 1.6 / w7 | 1.00 · 0.58 | needs Mortar | 100/0/0/0/0 | formula (simulate: cluster-munitions) | 5 bomblets at half damage and radius |
+| **Nest of Bats** (`nest_of_bats`) | Rare | 17.0 | 30.0 | under | 16.6 / 17.7 / w40 | 1.00 · 0.92 | needs Vampire Lair | 100/0/0/0/0 | formula (simulate: nest-of-bats) | 10 bats biting once a second (proxy) |
+| **Supercharge** (`supercharge`) | Rare | 12.3 | 30.0 | under | 12.7 / 11.6 / w7 | 1.00 · 0.96 | needs Tesla Coil | 100/0/0/0/0 | formula (simulate: supercharge) | +50% speed for 2.5 s after each zap, longer than the coil's 2 s attack interval: always on near a coil (about 30% of the towers) |
+| **Cluster Munitions** (`cluster_munitions`) | Rare | 7.5 | 30.0 | under | 7.9 / 3.3 / w9 | 1.00 · 0.65 | needs Mortar | 100/0/0/0/0 | formula (simulate: cluster-munitions) | 5 bomblets at 70% damage and 60% radius |
 | **Proving Ground** (`test_ascension`) | Rare | – | 30.0 | unrated |  |  |  |  | unrated | development test ascension |
-| **Magma Lobber** (`magma_lobber`) | Epic | 33.2 | 37.5 |  | 48.1 / 28.2 / w9 | 1.00 · 0.89 | needs Flame Thrower | 100/0/0/0/0 | formula (simulate: magma-lobber) | 4x damage in a large blast plus pools (proxy) |
-| **Carpet Bomber** (`carpet_bomber`) | Epic | 11.0 | 37.5 | under | 13.1 / 8.4 / w25 | 1.00 · 0.85 | needs Radar | 100/0/0/0/0 | formula (simulate: carpet-bomber) | 3x damage bombs in a line (proxy) |
+| **Magma Lobber** (`magma_lobber`) | Epic | 33.3 | 37.5 |  | 48.2 / 28.2 / w9 | 1.00 · 0.89 | needs Flame Thrower | 100/0/0/0/0 | formula (simulate: magma-lobber) | 4x damage in a large blast plus pools (proxy) |
+| **Hwacha** (`hwacha`) | Epic | 17.9 | 37.5 | under | 30.2 / 13.1 / w12 | 1.00 · 0.72 | needs Cannon | 100/0/0/0/0 | formula (simulate: hwacha) | 20 rockets at 55% landing within 1.5 of the target: about 2.2x a Cannon on one monster, up to 5.5x on a crowd |
+| **Carpet Bomber** (`carpet_bomber`) | Epic | 14.5 | 37.5 | under | 22.2 / 11.5 / w25 | 1.00 · 0.87 | needs Radar | 100/0/0/0/0 | formula (simulate: carpet-bomber) | 4x damage bombs in a line (proxy) |
 | **Bladestorm** (`bladestorm`) | Epic | 9.9 | 37.5 | under | 12.3 / 7.9 / w19 | 1.00 · 0.86 | needs Shredder | 100/0/0/0/0 | formula (simulate: bladestorm) | blades circling the Shredder (proxy) |
-| **Hwacha** (`hwacha`) | Epic | 5.3 | 37.5 | under | 9.3 / 3.6 / w12 | 1.00 · 0.69 | needs Cannon | 100/0/0/0/0 | formula (simulate: hwacha) | 20 rockets with small blasts (proxy) |
 | **Dead Man's Land** (`dead_mans_land`) | Epic | 1.1 | 37.5 | under | 1.0 / 1.1 / w39 | 1.00 · 0.93 | needs Encampment | 100/0/0/0/0 | formula (simulate: dead-mans-land) | mines stay and stack charges (proxy) |
-| **Sealed Fate** (`sealed_fate`) | Epic | 0.9 | 37.5 | under | 0.4 / 0.6 / w45 | 1.00 · 0.66 | needs Monument | 100/0/0/0/0 | formula (simulate: sealed-fate) | stabs grow to 3x instead of falling (proxy) |
-| **Beam Cannon** (`beam_cannon`) | Epic | -0.4 | 37.5 | under | -0.6 / -0.6 / w45 | 1.00 · 1.00 | needs Particle Cannon | -100/0/0/0/0 | formula (simulate: beam-cannon) |  |
-| **The Saw Dimension** (`saw_dimension`) | Legendary | 31.1 | 45.0 | under | 39.7 / 23.4 / w19 | 1.00 · 0.83 | needs Shredder | 100/0/0/0/0 | formula (simulate: saw-dimension) | saws over the whole path (proxy) |
+| **Sealed Fate** (`sealed_fate`) | Epic | 0.8 | 37.5 | under | 0.4 / 0.6 / w45 | 1.00 · 0.67 | needs Monument | 100/0/0/0/0 | formula (simulate: sealed-fate) | stabs grow to 3x instead of falling (proxy) |
+| **Beam Cannon** (`beam_cannon`) | Epic | 0.6 | 37.5 | under | 0.5 / 0.5 / w45 | 1.00 · 0.82 | needs Particle Cannon | 100/0/0/0/0 | formula (simulate: beam-cannon) |  |
+| **The Saw Dimension** (`saw_dimension`) | Legendary | 31.2 | 45.0 | under | 39.8 / 23.4 / w19 | 1.00 · 0.83 | needs Shredder | 100/0/0/0/0 | formula (simulate: saw-dimension) | saws over the whole path (proxy) |
 | **Particle Accelerator** (`particle_accelerator`) | Legendary | 26.0 | 45.0 | under | 26.0 / 26.0 / w29 | 1.00 · 1.00 | needs Particle Cannon | 100/0/0/0/0 | estimated (simulate: particle-accelerator) | black holes: hold and burst every monster near the target |
-| **Mega Mortar** (`mega_mortar`) | Legendary | 14.8 | 45.0 | under | 28.1 / 6.5 / w7 | 1.00 · 0.60 | needs Mortar | 100/0/0/0/0 | formula (simulate: mega-mortar) | fused modules: bigger blasts (proxy) |
+| **Mega Mortar** (`mega_mortar`) | Legendary | 14.9 | 45.0 | under | 28.2 / 6.5 / w7 | 1.00 · 0.59 | needs Mortar | 100/0/0/0/0 | formula (simulate: mega-mortar) | fused modules: bigger blasts (proxy) |
 | **Ley Line Network** (`ley_line_network`) | Legendary | 11.9 | 45.0 | under | 7.1 / 2.8 / w13 | 1.00 · 0.60 | needs Mana Siphons | 100/0/0/0/0 | formula (simulate: ley-lines) | about 6 mana/s more from a network (proxy) |
-| **Ritual of the Sun** (`ritual_of_the_sun`) | Mythical | 45.8 | 67.5 | under | 58.6 / 37.7 / w20 | 1.00 · 0.90 | needs Obelisk | 100/0/0/0/0 | formula (simulate: ritual-sun) | rings: the average damage on a large area (proxy) |
+| **Ritual of the Sun** (`ritual_of_the_sun`) | Mythical | 45.8 | 67.5 | under | 58.7 / 37.7 / w20 | 1.00 · 0.90 | needs Obelisk | 100/0/0/0/0 | formula (simulate: ritual-sun) | rings: the average damage on a large area (proxy) |
 | **War Blimp** (`war_blimp`) | Mythical | 33.1 | 67.5 | under | 43.4 / 25.8 / w25 | 1.00 · 0.86 | needs Radar | 100/0/0/0/0 | formula (simulate: war-blimp) | gatling and bombs over the thickest crowd, plus a deck slot (proxy) |
 
 ## Custom cards
 
 | Item | Rarity | Points | Budget | Flag | Early / late / peak | b · b_t | Situation | Split (off/ctl/eco/surv/meta) | Source | Note |
 |---|---|---|---|---|---|---|---|---|---|---|
-| **Blood Pact** (`blood_pact`) | card | 29.4 | 2–6 | **over** | 27.3 / 29.7 / w45 | 1.00 · 0.98 |  | 0/0/0/-6/94 | formula |  |
 | **Lucky Find I** (`lucky_find`) | card | 22.1 | 2–6 | **over** | 19.3 / 22.7 / w45 | 1.00 · 0.95 |  | 0/0/0/0/100 | formula |  |
 | **Lucky Find II** (`lucky_find`) | card | 22.1 | 2–6 | **over** | 19.3 / 22.7 / w45 | 1.00 · 0.95 |  | 0/0/0/0/100 | formula |  |
 | **Lucky Find III** (`lucky_find`) | card | 22.1 | 2–6 | **over** | 19.3 / 22.7 / w45 | 1.00 · 0.95 |  | 0/0/0/0/100 | formula |  |
+| **Blood Pact** (`blood_pact`) | card | 21.2 | 2–6 | **over** | 18.1 / 21.4 / w45 | 1.00 · 0.97 |  | 0/0/0/-24/76 | formula |  |
+| **Field Repairs I** (`field_repairs`) | card | 15.4 | 2–6 | **over** | 23.6 / 14.4 / w2 | 1.00 · 0.95 |  | 0/0/0/100/0 | formula |  |
+| **Field Repairs II** (`field_repairs`) | card | 15.4 | 2–6 | **over** | 23.6 / 14.4 / w2 | 1.00 · 0.95 |  | 0/0/0/100/0 | formula |  |
 | **War Bonds** (`war_bonds`) | card | 14.0 | 2–6 | **over** | 12.3 / 2.6 / w10 | 1.00 · 0.64 |  | 0/0/100/0/0 | formula |  |
 | **Royal Grant** (`royal_grant`) | card | 10.5 | 2–6 | **over** | 19.8 / 1.6 / w1 | 1.00 · 0.52 |  | 0/0/100/0/0 | formula |  |
 | **Lumber Mill** (`lumber_mill`) | card | 8.7 | 2–6 | **over** | 3.9 / 3.2 / w17 | 1.00 · 0.71 |  | 0/0/100/0/0 | formula |  |
@@ -139,8 +156,6 @@ Budgets: cards 2–6, Common 12, Uncommon 18, Rare 24, Epic 30, Legendary 36, My
 | **Trade Route I** (`trade_route`) | card | 5.4 | 2–6 |  | 4.8 / 0.9 / w10 | 1.00 · 0.63 |  | 0/0/100/0/0 | formula |  |
 | **Trade Route II** (`trade_route`) | card | 5.4 | 2–6 |  | 4.8 / 0.9 / w10 | 1.00 · 0.63 |  | 0/0/100/0/0 | formula |  |
 | **Trade Route III** (`trade_route`) | card | 5.4 | 2–6 |  | 4.8 / 0.9 / w10 | 1.00 · 0.63 |  | 0/0/100/0/0 | formula |  |
-| **Field Repairs I** (`field_repairs`) | card | 4.7 | 2–6 |  | 8.8 / 3.5 / w4 | 1.00 · 0.82 |  | 0/0/0/100/0 | formula |  |
-| **Field Repairs II** (`field_repairs`) | card | 4.7 | 2–6 |  | 8.8 / 3.5 / w4 | 1.00 · 0.82 |  | 0/0/0/100/0 | formula |  |
 | **Cartographer I** (`cartographer`) | card | 4.7 | 2–6 |  | 4.8 / 1.8 / w17 | 1.00 · 0.79 |  | 0/0/0/0/100 | formula |  |
 | **Cartographer II** (`cartographer`) | card | 4.7 | 2–6 |  | 4.8 / 1.8 / w17 | 1.00 · 0.79 |  | 0/0/0/0/100 | formula |  |
 | **Old Growth I** (`old_growth`) | card | 4.5 | 2–6 |  | 2.0 / 1.6 / w17 | 1.00 · 0.70 |  | 0/0/100/0/0 | formula | more trees, more chops (estimated) |
@@ -165,6 +180,9 @@ Budgets: cards 2–6, Common 12, Uncommon 18, Rare 24, Epic 30, Legendary 36, My
 
 | Item | Rarity | Points | Budget | Flag | Early / late / peak | b · b_t | Situation | Split (off/ctl/eco/surv/meta) | Source | Note |
 |---|---|---|---|---|---|---|---|---|---|---|
+| **Heartwood I** (`heartwood`) | card | 8.4 | 2–6 | **over** | 12.2 / 7.9 / w2 | 1.00 · 0.96 | needs Druid Grove | 0/0/0/100/0 | formula |  |
+| **Heartwood II** (`heartwood`) | card | 8.4 | 2–6 | **over** | 12.2 / 7.9 / w2 | 1.00 · 0.96 | needs Druid Grove | 0/0/0/100/0 | formula |  |
+| **Heartwood III** (`heartwood`) | card | 8.4 | 2–6 | **over** | 12.2 / 7.9 / w2 | 1.00 · 0.96 | needs Druid Grove | 0/0/0/100/0 | formula |  |
 | **Heavier Shot I** (`heavier_shot`) | card | 4.0 | 2–6 |  | 4.0 / 4.0 / w1 | 1.00 · 1.00 | needs Siege Workshop | 100/0/0/0/0 | estimated | +4 castle cannon damage |
 | **Heavier Shot II** (`heavier_shot`) | card | 4.0 | 2–6 |  | 4.0 / 4.0 / w1 | 1.00 · 1.00 | needs Siege Workshop | 100/0/0/0/0 | estimated | +4 castle cannon damage |
 | **Heavier Shot III** (`heavier_shot`) | card | 4.0 | 2–6 |  | 4.0 / 4.0 / w1 | 1.00 · 1.00 | needs Siege Workshop | 100/0/0/0/0 | estimated | +4 castle cannon damage |
@@ -173,9 +191,6 @@ Budgets: cards 2–6, Common 12, Uncommon 18, Rare 24, Epic 30, Legendary 36, My
 | **Quick Reload III** (`quick_reload`) | card | 3.5 | 2–6 |  | 3.5 / 3.5 / w1 | 1.00 · 1.00 | needs Siege Workshop | 100/0/0/0/0 | estimated | castle cannon fires 12% faster |
 | **Long Barrel I** (`long_barrel`) | card | 3.0 | 2–6 |  | 3.0 / 3.0 / w1 | 1.00 · 1.00 | needs Siege Workshop | 100/0/0/0/0 | estimated | +1.5 castle cannon range |
 | **Long Barrel II** (`long_barrel`) | card | 3.0 | 2–6 |  | 3.0 / 3.0 / w1 | 1.00 · 1.00 | needs Siege Workshop | 100/0/0/0/0 | estimated | +1.5 castle cannon range |
-| **Heartwood I** (`heartwood`) | card | 2.4 | 2–6 |  | 4.3 / 1.8 / w4 | 1.00 · 0.83 | needs Druid Grove | 0/0/0/100/0 | formula |  |
-| **Heartwood II** (`heartwood`) | card | 2.4 | 2–6 |  | 4.3 / 1.8 / w4 | 1.00 · 0.83 | needs Druid Grove | 0/0/0/100/0 | formula |  |
-| **Heartwood III** (`heartwood`) | card | 2.4 | 2–6 |  | 4.3 / 1.8 / w4 | 1.00 · 0.83 | needs Druid Grove | 0/0/0/100/0 | formula |  |
 | **Royal Charter I** (`royal_charter`) | card | 1.4 | 2–6 | under | 1.2 / 0.2 / w10 | 1.00 · 0.62 | needs Gilded Vault | 0/0/100/0/0 | formula |  |
 | **Royal Charter II** (`royal_charter`) | card | 1.4 | 2–6 | under | 1.2 / 0.2 / w10 | 1.00 · 0.62 | needs Gilded Vault | 0/0/100/0/0 | formula |  |
 | **Royal Charter III** (`royal_charter`) | card | 1.4 | 2–6 | under | 1.2 / 0.2 / w10 | 1.00 · 0.62 | needs Gilded Vault | 0/0/100/0/0 | formula |  |
@@ -200,22 +215,22 @@ Budgets: cards 2–6, Common 12, Uncommon 18, Rare 24, Epic 30, Legendary 36, My
 | **More Bomblets III** (`more_bomblets`) | card | 1.0 | 2–6 | under | 6.8 / 0.5 / w7 | 1.00 · 0.73 | needs Cluster Munitions | 100/0/0/0/0 | formula |  |
 | **More Bomblets IV** (`more_bomblets`) | card | 1.0 | 2–6 | under | 6.8 / 0.5 / w7 | 1.00 · 0.73 | needs Cluster Munitions | 100/0/0/0/0 | formula |  |
 | **More Bomblets V** (`more_bomblets`) | card | 1.0 | 2–6 | under | 6.8 / 0.5 / w7 | 1.00 · 0.73 | needs Cluster Munitions | 100/0/0/0/0 | formula |  |
-| **More Chains I** (`more_chains`) | card | 0.7 | 2–6 | under | 0.8 / 0.6 / w7 | 1.00 · 0.86 | needs Chain Lightning | 100/0/0/0/0 | formula |  |
-| **More Chains II** (`more_chains`) | card | 0.7 | 2–6 | under | 0.8 / 0.6 / w7 | 1.00 · 0.86 | needs Chain Lightning | 100/0/0/0/0 | formula |  |
-| **More Chains III** (`more_chains`) | card | 0.7 | 2–6 | under | 0.8 / 0.6 / w7 | 1.00 · 0.86 | needs Chain Lightning | 100/0/0/0/0 | formula |  |
-| **More Chains IV** (`more_chains`) | card | 0.7 | 2–6 | under | 0.8 / 0.6 / w7 | 1.00 · 0.86 | needs Chain Lightning | 100/0/0/0/0 | formula |  |
+| **More Chains I** (`more_chains`) | card | 0.7 | 2–6 | under | 0.8 / 0.6 / w11 | 1.00 · 0.86 | needs Chain Lightning | 100/0/0/0/0 | formula |  |
+| **More Chains II** (`more_chains`) | card | 0.7 | 2–6 | under | 0.8 / 0.6 / w11 | 1.00 · 0.86 | needs Chain Lightning | 100/0/0/0/0 | formula |  |
+| **More Chains III** (`more_chains`) | card | 0.7 | 2–6 | under | 0.8 / 0.6 / w11 | 1.00 · 0.86 | needs Chain Lightning | 100/0/0/0/0 | formula |  |
+| **More Chains IV** (`more_chains`) | card | 0.7 | 2–6 | under | 0.8 / 0.6 / w11 | 1.00 · 0.86 | needs Chain Lightning | 100/0/0/0/0 | formula |  |
 
 ## Points of Interest
 
 | Item | Rarity | Points | Budget | Flag | Early / late / peak | b · b_t | Situation | Split (off/ctl/eco/surv/meta) | Source | Note |
 |---|---|---|---|---|---|---|---|---|---|---|
 | **Legendary Merchant** (`legendary_merchant`) | POI | 20.3 | 15.0 | **over** | 16.6 / 12.0 / w13 | 1.00 · 0.79 |  | 0/0/-41/0/59 | formula | the discounted offer and one more bought, rated at their budgets; price from MerchantLogic |
-| **Lizard Nest** (`lizard_nest`) | POI | 17.1 | 15.0 |  | 10.5 / 16.1 / w25 | 1.00 · 0.87 |  | 0/0/11/-15/75 | formula | 1-5 lizards (12x the wave's average monster in health, 1.2x in armor), each releasing 5-15 hatchlings (0.12x), counted as more health and armor on its one wave; then a chest |
-| **Wizard's Tower** (`wizard_tower`) | POI | 17.0 | 15.0 |  | 19.3 / 6.5 / w8 | 1.00 · 0.70 |  | 62/5/33/0/0 | formula | a random spell every 5 s at monsters within 10 cells (weights fireball, lightning and ice spikes 1, tornado 0.5, necromancy 0.25, goldify 0.1; luck keeps the rarer); damage fixed by wave, solved for 15 points per wave (probe BalanceProbe.WizardTowerPower). The ley link (10 mana/s for a spell every 4 s) needs the Ley Line Network and isn't rated |
-| **Blood Ritual** (`blood_ritual`) | POI | 16.4 | 15.0 |  | 27.9 / 3.1 / w8 | 1.00 · 0.59 |  | 53/0/-39/0/-7 | formula | complete 4 waves after the omen: 1500 mana (0.1 gold each), 1500 gold, a treasure (9 points) and the tower entombed; then any of its attacks, equally likely, fixed damage by wave with 50 % bleed (the attacks tuned in play to hold waves alone a few waves after an early completion) |
-| **Wandering Merchant** (`merchant`) | POI | 16.3 | 15.0 |  | 15.5 / 14.6 / w13 | 1.00 · 0.95 |  | 0/0/-35/0/65 | formula | the discounted offer and one more bought, rated at their budgets; price from MerchantLogic |
+| **Lizard Nest** (`lizard_nest`) | POI | 17.4 | 15.0 |  | 13.9 / 16.1 / w25 | 1.00 · 0.90 |  | 0/0/8/-13/79 | formula | 1-5 lizards (12x the wave's average monster in health, 1.2x in armor), each releasing 5-15 hatchlings (0.12x), counted as more health and armor on its one wave; then a chest |
+| **Blood Ritual** (`blood_ritual`) | POI | 16.3 | 15.0 |  | 27.8 / 3.1 / w8 | 1.00 · 0.58 |  | 53/0/-39/0/-7 | formula | complete 4 waves after the omen: 1500 mana (0.1 gold each), 1500 gold, a treasure (9 points) and the tower entombed; then any of its attacks, equally likely, fixed damage by wave with 50 % bleed (the attacks tuned in play to hold waves alone a few waves after an early completion) |
+| **Wandering Merchant** (`merchant`) | POI | 16.3 | 15.0 |  | 15.5 / 14.6 / w13 | 1.00 · 0.95 |  | 0/0/-34/0/66 | formula | the discounted offer and one more bought, rated at their budgets; price from MerchantLogic |
 | **Ascension Merchant** (`ascension_merchant`) | POI | 15.7 | 15.0 |  | 14.6 / 14.7 / w15 | 1.00 · 0.97 |  | 0/0/-30/0/70 | formula | one ascension bought (the discounted one half the time), rated at its budget; price from MerchantLogic |
-| **Lightning Trap** (`lightning_trap`) | POI | 14.1 | 15.0 |  | 8.9 / 13.4 / w8 | 1.00 · 0.84 |  | 100/0/0/0/0 | formula | strikes everything in the centre cell 4 times a second; 0-15 mana/s (rated at the best rate per wave), damage in proportion, mana paid in mana buildings; solved for 15 points per wave |
+| **Lightning Trap** (`lightning_trap`) | POI | 14.2 | 15.0 |  | 8.9 / 13.4 / w8 | 1.00 · 0.84 |  | 100/0/0/0/0 | formula | strikes everything in the centre cell 4 times a second; 0-15 mana/s (rated at the best rate per wave), damage in proportion, mana paid in mana buildings; solved for 15 points per wave |
+| **Wizard's Tower** (`wizard_tower`) | POI | 12.0 | 15.0 |  | 14.1 / 5.1 / w8 | 1.00 · 0.68 |  | 88/5/7/0/0 | formula | a random spell every 5 s at monsters within 10 cells (weights fireball, lightning and ice spikes 1, tornado 0.5, necromancy 0.25, goldify 0.1; luck keeps the rarer); damage fixed by wave, solved for 15 points per wave (probe BalanceProbe.WizardTowerPower). The ley link (10 mana/s for a spell every 4 s) needs the Ley Line Network and isn't rated |
 | **Soul Urn** (`soul_urn`) | POI | 11.9 | 15.0 |  | 13.1 / 5.1 / w3 | 1.00 · 0.88 |  | 28/0/37/0/36 | formula | fills after about 4 waves of kills in its reach (all its lane's monsters over 3 waves), then a chest, gold worth 1.5 chests at the wave it appeared, or a rune: +100% attack speed for the strongest tower (counted as three average towers), a third each |
 | **Laboratory** (`laboratory`) | POI | 8.3 | 15.0 | under | 5.2 / 3.8 / w21 | 0.80 · 0.63 | CannonLine | 76/0/-24/0/0 | formula | the main tower kind without mana costs studied from the next wave: 5% more attack speed per wave for the rest of the run, one copy of it bought for the chamber and idle (refunded when sold, not counted) |
 
@@ -224,19 +239,23 @@ Budgets: cards 2–6, Common 12, Uncommon 18, Rare 24, Epic 30, Legendary 36, My
 | Item | Rarity | Points | Budget | Flag | Early / late / peak | b · b_t | Situation | Split (off/ctl/eco/surv/meta) | Source | Note |
 |---|---|---|---|---|---|---|---|---|---|---|
 | **Tower - Frost Keep** (`Tower - Frost Keep`) | card | 53.5 | 2–6 | **over** | 42.6 / 54.9 / w45 | 1.00 · 0.92 |  | 100/0/0/0/0 | formula | an option: a board without the tower against one that moves 12% of its tower gold to it, if that is better |
-| **Tower - Flame Thrower** (`Tower - Flame Thrower`) | card | 17.3 | 2–6 | **over** | 28.0 / 14.6 / w9 | 1.00 · 0.79 |  | 100/0/0/0/0 | formula | an option: a board without the tower against one that moves 12% of its tower gold to it, if that is better |
-| **Tower - Poison Sprayer** (`Tower - Poison Sprayer`) | card | 13.2 | 2–6 | **over** | 14.2 / 13.7 / w16 | 1.00 · 0.93 |  | 100/0/0/0/0 | formula | an option: a board without the tower against one that moves 12% of its tower gold to it, if that is better |
+| **Tower - Flame Thrower** (`Tower - Flame Thrower`) | card | 17.5 | 2–6 | **over** | 28.2 / 14.6 / w9 | 1.00 · 0.78 |  | 100/0/0/0/0 | formula | an option: a board without the tower against one that moves 12% of its tower gold to it, if that is better |
+| **Tower - Poison Sprayer** (`Tower - Poison Sprayer`) | card | 13.2 | 2–6 | **over** | 14.4 / 13.7 / w16 | 1.00 · 0.93 |  | 100/0/0/0/0 | formula | an option: a board without the tower against one that moves 12% of its tower gold to it, if that is better |
 | **Quality over Quantity** (`Quality over Quantity`) | card | 12.4 | 2–6 | **over** | 0.3 / 15.4 / w45 | 1.00 · 0.61 |  | 100/0/0/0/0 | formula |  |
-| **Gold Rush!** (`Gold Rush!`) | card | 11.2 | 2–6 | **over** | 3.9 / 0.9 / w16 | 1.00 · 0.57 |  | 0/-29/71/0/0 | formula |  |
+| **Gold Rush!** (`Gold Rush!`) | card | 11.2 | 2–6 | **over** | 3.9 / 0.9 / w12 | 1.00 · 0.57 |  | 0/-29/71/0/0 | formula |  |
+| **Fortification I** (`Fortification I`) | card | 9.8 | 2–6 | **over** | 13.3 / 9.3 / w2 | 1.00 · 0.96 |  | 0/0/0/100/0 | formula |  |
+| **Fortification II** (`Fortification II`) | card | 9.8 | 2–6 | **over** | 13.3 / 9.3 / w2 | 1.00 · 0.96 |  | 0/0/0/100/0 | formula |  |
+| **Fortification III** (`Fortification III`) | card | 9.8 | 2–6 | **over** | 13.3 / 9.3 / w2 | 1.00 · 0.96 |  | 0/0/0/100/0 | formula |  |
+| **Fortification IV** (`Fortification IV`) | card | 9.8 | 2–6 | **over** | 13.3 / 9.3 / w2 | 1.00 · 0.96 |  | 0/0/0/100/0 | formula |  |
 | **Sorcery III** (`Sorcery III`) | card | 9.4 | 2–6 | **over** | 9.2 / 4.1 / w8 | 0.50 · 0.71 | Mana | 100/0/0/0/0 | formula |  |
 | **Make them Suffer** (`Make them Suffer`) | card | 6.9 | 2–6 | **over** | 0.0 / 14.8 / w42 | 0.35 · 0.43 | DamageOverTime | 100/0/0/0/0 | formula |  |
 | **Sorcery II** (`Sorcery II`) | card | 6.5 | 2–6 | **over** | 7.3 / 2.8 / w6 | 0.50 · 0.71 | Mana | 100/0/0/0/0 | formula |  |
-| **Focus Fire** (`Focus Fire`) | card | 5.9 | 2–6 |  | 7.2 / 4.7 / w45 | 1.00 · 0.90 | needs Obelisk | 100/0/0/0/0 | formula | Focus Fire: +1 damage per second on the same target, up to double (estimated +40%) |
+| **Focus Fire** (`Focus Fire`) | card | 5.8 | 2–6 |  | 7.2 / 4.7 / w45 | 1.00 · 0.90 | needs Obelisk | 100/0/0/0/0 | formula | Focus Fire: +1 damage per second on the same target, up to double (estimated +40%) |
 | **Mana Cycling I** (`Mana Cycling I`) | card | 5.0 | 2–6 |  | 5.6 / 5.0 / w20 | 1.00 · 0.98 | needs Obelisk | 100/0/0/0/0 | formula |  |
 | **Research Breakthrough!** (`Research Breakthrough!`) | card | 4.8 | 2–6 |  | 2.3 / 4.8 / w45 | 1.00 · 0.92 |  | 100/0/0/0/0 | formula |  |
 | **Creeping Cough** (`Creeping Cough`) | card | 4.5 | 2–6 |  | 0.1 / 6.9 / w45 | 1.00 · 0.52 |  | 0/100/0/0/0 | formula |  |
 | **Scholarships I** (`Scholarships I`) | card | 3.9 | 2–6 |  | 1.2 / 2.0 / w20 | 1.00 · 0.71 | needs University | 100/0/0/0/0 | formula |  |
-| **Everything Burns** (`Everything Burns`) | card | 3.8 | 2–6 |  | 0.0 / 8.1 / w42 | 0.35 · 0.43 | DamageOverTime | 100/0/0/0/0 | formula |  |
+| **Everything Burns** (`Everything Burns`) | card | 3.8 | 2–6 |  | 0.0 / 8.1 / w42 | 0.35 · 0.44 | DamageOverTime | 100/0/0/0/0 | formula |  |
 | **Seance I** (`Seance I`) | card | 3.7 | 2–6 |  | 8.0 / 0.2 / w1 | 1.00 · 0.46 | needs Haunted House | 0/0/100/0/0 | formula |  |
 | **Sorcery I** (`Sorcery I`) | card | 3.5 | 2–6 |  | 4.8 / 1.4 / w5 | 0.50 · 0.69 | Mana | 100/0/0/0/0 | formula |  |
 | **Pandemic** (`Pandemic`) | card | 3.4 | 2–6 |  | 0.0 / 7.4 / w42 | 0.35 · 0.43 | DamageOverTime | 100/0/0/0/0 | formula |  |
@@ -246,26 +265,23 @@ Budgets: cards 2–6, Common 12, Uncommon 18, Rare 24, Epic 30, Legendary 36, My
 | **Building - Mana Siphon** (`Building - Mana Siphon`) | card | 3.0 | 2–6 |  | 3.0 / 3.0 / w1 | 1.00 · 1.00 | needs map object | 100/0/0/0/0 | estimated | building unlock: value depends on map objects |
 | **Building - Mine** (`Building - Mine`) | card | 3.0 | 2–6 |  | 3.0 / 3.0 / w1 | 1.00 · 1.00 | needs map object | 100/0/0/0/0 | estimated | building unlock: value depends on map objects |
 | **Building - University** (`Building - University`) | card | 3.0 | 2–6 |  | 3.0 / 3.0 / w1 | 1.00 · 1.00 | needs map object | 100/0/0/0/0 | estimated | building unlock: value depends on map objects |
-| **Fortification I** (`Fortification I`) | card | 2.7 | 2–6 |  | 4.5 / 2.1 / w4 | 1.00 · 0.85 |  | 0/0/0/100/0 | formula |  |
-| **Fortification II** (`Fortification II`) | card | 2.7 | 2–6 |  | 4.5 / 2.1 / w4 | 1.00 · 0.85 |  | 0/0/0/100/0 | formula |  |
-| **Fortification III** (`Fortification III`) | card | 2.7 | 2–6 |  | 4.5 / 2.1 / w4 | 1.00 · 0.85 |  | 0/0/0/100/0 | formula |  |
-| **Fortification IV** (`Fortification IV`) | card | 2.7 | 2–6 |  | 4.5 / 2.1 / w4 | 1.00 · 0.85 |  | 0/0/0/100/0 | formula |  |
 | **Scholarships II** (`Scholarships II`) | card | 2.6 | 2–6 |  | 0.8 / 1.3 / w20 | 1.00 · 0.71 | needs University | 100/0/0/0/0 | formula |  |
 | **Seance II** (`Seance II`) | card | 2.5 | 2–6 |  | 5.4 / 0.2 / w1 | 1.00 · 0.46 | needs Haunted House | 0/0/100/0/0 | formula |  |
+| **Tower of Blood** (`Tower of Blood`) | card | 2.4 | 2–6 |  | 1.5 / 2.3 / w45 | 1.00 · 0.80 | needs Vampire Lair | 6/0/0/94/0 | formula |  |
 | **Ignite I** (`Ignite I`) | card | 2.1 | 2–6 |  | 0.0 / 4.6 / w43 | 0.35 · 0.41 | DamageOverTime | 100/0/0/0/0 | formula |  |
 | **Ignite II** (`Ignite II`) | card | 2.1 | 2–6 |  | 0.0 / 4.6 / w43 | 0.35 · 0.41 | DamageOverTime | 100/0/0/0/0 | formula |  |
 | **Expunge I** (`Expunge I`) | card | 1.9 | 2–6 | under | 0.0 / 4.2 / w43 | 0.35 · 0.40 | DamageOverTime | 100/0/0/0/0 | formula |  |
 | **Expunge II** (`Expunge II`) | card | 1.9 | 2–6 | under | 0.0 / 4.2 / w43 | 0.35 · 0.40 | DamageOverTime | 100/0/0/0/0 | formula |  |
-| **Tower - Radar** (`Tower - Radar`) | card | 1.8 | 2–6 | under | 2.1 / 1.1 / w45 | 1.00 · 0.63 |  | 100/0/0/0/0 | formula | an option: a board without the tower against one that moves 12% of its tower gold to it, if that is better |
-| **Area of Effect I** (`Area of Effect I`) | card | 1.7 | 2–6 | under | 2.9 / 0.8 / w6 | 1.00 · 0.63 | needs Mortar | 100/0/0/0/0 | formula |  |
+| **Area of Effect I** (`Area of Effect I`) | card | 1.8 | 2–6 | under | 2.9 / 0.8 / w6 | 1.00 · 0.62 | needs Mortar | 100/0/0/0/0 | formula |  |
+| **Tower - Radar** (`Tower - Radar`) | card | 1.7 | 2–6 | under | 1.9 / 1.0 / w45 | 1.00 · 0.65 |  | 100/0/0/0/0 | formula | an option: a board without the tower against one that moves 12% of its tower gold to it, if that is better |
 | **Tower - Shredder** (`Tower - Shredder`) | card | 1.6 | 2–6 | under | 0.1 / 2.6 / w42 | 1.00 · 0.44 |  | 100/0/0/0/0 | formula | an option: a board without the tower against one that moves 12% of its tower gold to it, if that is better |
-| **Longbow I** (`Longbow I`) | card | 1.6 | 2–6 | under | 6.5 / 0.0 / w1 | 1.00 · 0.31 | needs Ballista | 100/0/0/0/0 | formula |  |
-| **Longbow II** (`Longbow II`) | card | 1.6 | 2–6 | under | 6.5 / 0.0 / w1 | 1.00 · 0.31 | needs Ballista | 100/0/0/0/0 | formula |  |
-| **Longbow III** (`Longbow III`) | card | 1.6 | 2–6 | under | 6.5 / 0.0 / w1 | 1.00 · 0.31 | needs Ballista | 100/0/0/0/0 | formula |  |
+| **Longbow I** (`Longbow I`) | card | 1.5 | 2–6 | under | 6.5 / 0.0 / w1 | 1.00 · 0.31 | needs Ballista | 100/0/0/0/0 | formula |  |
+| **Longbow II** (`Longbow II`) | card | 1.5 | 2–6 | under | 6.5 / 0.0 / w1 | 1.00 · 0.31 | needs Ballista | 100/0/0/0/0 | formula |  |
+| **Longbow III** (`Longbow III`) | card | 1.5 | 2–6 | under | 6.5 / 0.0 / w1 | 1.00 · 0.31 | needs Ballista | 100/0/0/0/0 | formula |  |
 | **Eviscerate** (`Eviscerate`) | card | 1.4 | 2–6 | under | 0.2 / 2.4 / w45 | 0.35 · 0.69 | DamageOverTime | 100/0/0/0/0 | formula |  |
 | **Scholarships III** (`Scholarships III`) | card | 1.3 | 2–6 | under | 0.4 / 0.7 / w20 | 1.00 · 0.71 | needs University | 100/0/0/0/0 | formula |  |
-| **Vile Consumption I** (`Vile Consumption I`) | card | 1.2 | 2–6 | under | 0.4 / 1.4 / w16 | 0.35 · 0.74 | DamageOverTime | 100/0/0/0/0 | formula |  |
 | **Seance III** (`Seance III`) | card | 1.2 | 2–6 | under | 2.8 / 0.1 / w1 | 1.00 · 0.46 | needs Haunted House | 0/0/100/0/0 | formula |  |
+| **Vile Consumption I** (`Vile Consumption I`) | card | 1.2 | 2–6 | under | 0.4 / 1.4 / w16 | 0.35 · 0.74 | DamageOverTime | 100/0/0/0/0 | formula |  |
 | **Watch your step!** (`Watch your step!`) | card | 1.2 | 2–6 | under | 0.2 / 1.6 / w40 | 1.00 · 0.71 |  | 0/100/0/0/0 | formula |  |
 | **Fire and Flames I** (`Fire and Flames I`) | card | 1.2 | 2–6 | under | 0.9 / 1.6 / w45 | 0.35 · 0.90 | DamageOverTime | 100/0/0/0/0 | formula |  |
 | **Golden Forest I** (`Golden Forest I`) | card | 1.0 | 2–6 | under | 1.1 / 0.4 / w1 | 1.00 · 0.77 |  | 0/0/0/0/100 | formula | tree card chance: estimated 3% per chop |
@@ -274,15 +290,16 @@ Budgets: cards 2–6, Common 12, Uncommon 18, Rare 24, Epic 30, Legendary 36, My
 | **Collateral I** (`Collateral I`) | card | 0.8 | 2–6 | under | 4.3 / 0.5 / w12 | 1.00 · 0.67 | needs Cannon | 100/0/0/0/0 | formula |  |
 | **Collateral II** (`Collateral II`) | card | 0.8 | 2–6 | under | 4.3 / 0.5 / w12 | 1.00 · 0.67 | needs Cannon | 100/0/0/0/0 | formula |  |
 | **Collateral III** (`Collateral III`) | card | 0.8 | 2–6 | under | 4.3 / 0.5 / w12 | 1.00 · 0.67 | needs Cannon | 100/0/0/0/0 | formula |  |
-| **Tower of Blood** (`Tower of Blood`) | card | 0.6 | 2–6 | under | 0.4 / 0.6 / w44 | 1.00 · 0.83 | needs Vampire Lair | 23/0/0/77/0 | formula |  |
+| **Banditry I** (`Banditry I`) | card | 0.6 | 2–6 | under | -17.6 / -7.8 / w12 | 1.00 · 0.24 |  | 0/0/51/-49/0 | formula |  |
+| **Banditry II** (`Banditry II`) | card | 0.6 | 2–6 | under | -17.6 / -7.8 / w12 | 1.00 · 0.24 |  | 0/0/51/-49/0 | formula |  |
+| **Banditry III** (`Banditry III`) | card | 0.6 | 2–6 | under | -17.6 / -7.8 / w12 | 1.00 · 0.24 |  | 0/0/51/-49/0 | formula |  |
 | **Absolute Zero** (`Absolute Zero`) | card | 0.6 | 2–6 | under | 0.1 / 0.0 / w20 | 1.00 · 0.61 |  | 0/100/0/0/0 | formula |  |
 | **Deep Freeze I** (`Deep Freeze I`) | card | 0.1 | 2–6 | under | 0.1 / 0.0 / w20 | 1.00 · 0.77 | needs Frost Keep | 0/100/0/0/0 | formula |  |
 | **Freezing Bolts** (`Freezing Bolts`) | card | 0.0 | 2–6 | under | 1.3 / 0.0 / w1 | 1.00 · 0.39 | needs Ballista | 0/100/0/0/0 | formula |  |
 | **Ice Breaker I** (`Ice Breaker I`) | card | 0.0 | 2–6 | under | 0.0 / 0.0 / w20 | 0.20 · 0.86 | Mixed | 100/0/0/0/0 | formula |  |
-| **Desecrate I** (`Desecrate I`) | card | 0.0 | 2–6 | under | 0.0 / 0.0 / w45 | 1.00 · 0.46 | needs Monument | 100/0/0/0/0 | formula |  |
-| **Dismantle I** (`Dismantle I`) | card | 0.0 | 2–6 | under | 0.0 / 0.0 / w45 | 1.00 · 0.46 | needs Monument | 100/0/0/0/0 | formula |  |
-| **Slaughter I** (`Slaughter I`) | card | 0.0 | 2–6 | under | 0.0 / 0.0 / w45 | 1.00 · 0.46 | needs Monument | 100/0/0/0/0 | formula |  |
-| **Tower - Obelisk** (`Tower - Obelisk`) | card | 0.0 | 2–6 | under | -0.4 / 0.0 / w35 | 1.00 · 0.34 |  | 100/0/0/0/0 | formula | an option: a board without the tower against one that moves 12% of its tower gold to it, if that is better |
+| **Desecrate I** (`Desecrate I`) | card | 0.0 | 2–6 | under | 0.0 / 0.0 / w45 | 1.00 · 0.45 | needs Monument | 100/0/0/0/0 | formula |  |
+| **Dismantle I** (`Dismantle I`) | card | 0.0 | 2–6 | under | 0.0 / 0.0 / w45 | 1.00 · 0.45 | needs Monument | 100/0/0/0/0 | formula |  |
+| **Slaughter I** (`Slaughter I`) | card | 0.0 | 2–6 | under | 0.0 / 0.0 / w45 | 1.00 · 0.45 | needs Monument | 100/0/0/0/0 | formula |  |
 | **Everything Bleeds** (`Everything Bleeds`) | card | 0.0 | 2–6 | under | 0.0 / 0.0 / w1 | 0.35 · 1.00 | DamageOverTime | 0/0/0/0/0 | formula |  |
 | **Exsanguinate I** (`Exsanguinate I`) | card | 0.0 | 2–6 | under | 0.0 / 0.0 / w1 | 0.35 · 1.00 | DamageOverTime | 0/0/0/0/0 | formula |  |
 | **Exsanguinate II** (`Exsanguinate II`) | card | 0.0 | 2–6 | under | 0.0 / 0.0 / w1 | 0.35 · 1.00 | DamageOverTime | 0/0/0/0/0 | formula |  |
@@ -302,11 +319,9 @@ Budgets: cards 2–6, Common 12, Uncommon 18, Rare 24, Epic 30, Legendary 36, My
 | **Tower - Particle Cannon** (`Tower - Particle Cannon`) | card | 0.0 | 2–6 | under | 0.0 / 0.0 / w29 | 1.00 · 1.00 |  | 0/0/0/0/0 | formula | an option: a board without the tower against one that moves 12% of its tower gold to it, if that is better |
 | **Tower - Tesla Coil** (`Tower - Tesla Coil`) | card | 0.0 | 2–6 | under | 0.0 / 0.0 / w11 | 1.00 · 1.00 |  | 0/0/0/0/0 | formula | an option: a board without the tower against one that moves 12% of its tower gold to it, if that is better |
 | **Tower - Vampire Lair** (`Tower - Vampire Lair`) | card | 0.0 | 2–6 | under | 0.0 / 0.0 / w28 | 1.00 · 1.00 |  | 0/0/0/0/0 | formula | an option: a board without the tower against one that moves 12% of its tower gold to it, if that is better |
+| **Tower - Obelisk** (`Tower - Obelisk`) | card | -0.2 | 2–6 | under | -0.5 / 0.0 / w36 | 1.00 · 1.00 |  | -100/0/0/0/0 | formula | an option: a board without the tower against one that moves 12% of its tower gold to it, if that is better |
 | **Tower - Mortar** (`Tower - Mortar`) | card | -0.2 | 2–6 | under | -0.7 / 0.0 / w15 | 1.00 · 1.00 |  | 0/0/0/0/0 | formula | an option: a board without the tower against one that moves 12% of its tower gold to it, if that is better |
 | **Mana Bombs I** (`Mana Bombs I`) | card | -0.6 | 2–6 | under | 0.7 / -0.6 / w7 | 1.00 · 1.00 | needs Mortar | -100/0/0/0/0 | formula |  |
-| **Banditry I** (`Banditry I`) | card | -1.0 | 2–6 | under | -28.8 / -8.2 / w15 | 1.00 · 1.00 |  | 0/0/48/-52/0 | formula |  |
-| **Banditry II** (`Banditry II`) | card | -1.0 | 2–6 | under | -28.8 / -8.2 / w15 | 1.00 · 1.00 |  | 0/0/48/-52/0 | formula |  |
-| **Banditry III** (`Banditry III`) | card | -1.0 | 2–6 | under | -28.8 / -8.2 / w15 | 1.00 · 1.00 |  | 0/0/48/-52/0 | formula |  |
 | **Mana Bolts I** (`Mana Bolts I`) | card | -2.0 | 2–6 | under | -3.5 / -2.0 / w3 | 1.00 · 1.00 | needs Ballista | -100/0/0/0/0 | formula |  |
 | **Mana Bolts II** (`Mana Bolts II`) | card | -2.0 | 2–6 | under | -3.5 / -2.0 / w3 | 1.00 · 1.00 | needs Ballista | -100/0/0/0/0 | formula |  |
 
@@ -316,10 +331,10 @@ Budgets: cards 2–6, Common 12, Uncommon 18, Rare 24, Epic 30, Legendary 36, My
 |---|---|---|---|---|---|---|---|---|---|---|
 | **Quality over Quantity II** (`Quality over Quantity II`) | card | 12.4 | 2–6 | **over** | 0.3 / 15.4 / w45 | 1.00 · 0.61 |  | 100/0/0/0/0 | formula |  |
 | **Quality over Quantity III** (`Quality over Quantity III`) | card | 12.4 | 2–6 | **over** | 0.3 / 15.4 / w45 | 1.00 · 0.61 |  | 100/0/0/0/0 | formula |  |
-| **Jagged Heads I** (`Jagged Heads I`) | card | 6.8 | 2–6 | **over** | 20.1 / 1.1 / w2 | 1.00 · 0.47 | needs Ballista | 100/0/0/0/0 | formula |  |
-| **Jagged Heads II** (`Jagged Heads II`) | card | 6.8 | 2–6 | **over** | 20.1 / 1.1 / w2 | 1.00 · 0.47 | needs Ballista | 100/0/0/0/0 | formula |  |
-| **Math I** (`Math I`) | card | 5.2 | 2–6 |  | 10.3 / 3.2 / w12 | 1.00 · 0.66 | needs Cannon | 100/0/0/0/0 | formula |  |
-| **Math II** (`Math II`) | card | 5.2 | 2–6 |  | 10.3 / 3.2 / w12 | 1.00 · 0.66 | needs Cannon | 100/0/0/0/0 | formula |  |
+| **Jagged Heads I** (`Jagged Heads I`) | card | 6.9 | 2–6 | **over** | 20.1 / 1.1 / w2 | 1.00 · 0.47 | needs Ballista | 100/0/0/0/0 | formula |  |
+| **Jagged Heads II** (`Jagged Heads II`) | card | 6.9 | 2–6 | **over** | 20.1 / 1.1 / w2 | 1.00 · 0.47 | needs Ballista | 100/0/0/0/0 | formula |  |
+| **Math I** (`Math I`) | card | 5.2 | 2–6 |  | 10.4 / 3.2 / w12 | 1.00 · 0.66 | needs Cannon | 100/0/0/0/0 | formula |  |
+| **Math II** (`Math II`) | card | 5.2 | 2–6 |  | 10.4 / 3.2 / w12 | 1.00 · 0.66 | needs Cannon | 100/0/0/0/0 | formula |  |
 | **Mana Cycling II** (`Mana Cycling II`) | card | 5.0 | 2–6 |  | 5.6 / 5.0 / w20 | 1.00 · 0.98 | needs Obelisk | 100/0/0/0/0 | formula |  |
 | **Mana Cycling III** (`Mana Cycling III`) | card | 5.0 | 2–6 |  | 5.6 / 5.0 / w20 | 1.00 · 0.98 | needs Obelisk | 100/0/0/0/0 | formula |  |
 | **Pyrochemistry I** (`Pyrochemistry I`) | card | 5.0 | 2–6 |  | 6.7 / 4.0 / w9 | 1.00 · 0.83 | needs Flame Thrower | 100/0/0/0/0 | formula |  |
@@ -328,12 +343,12 @@ Budgets: cards 2–6, Common 12, Uncommon 18, Rare 24, Epic 30, Legendary 36, My
 | **Pyrochemistry IV** (`Pyrochemistry IV`) | card | 5.0 | 2–6 |  | 6.7 / 4.0 / w9 | 1.00 · 0.83 | needs Flame Thrower | 100/0/0/0/0 | formula |  |
 | **Death Ray I** (`Death Ray I`) | card | 4.9 | 2–6 |  | 6.7 / 3.6 / w20 | 1.00 · 0.82 | needs Obelisk | 100/0/0/0/0 | formula |  |
 | **Death Ray II** (`Death Ray II`) | card | 4.9 | 2–6 |  | 6.7 / 3.6 / w20 | 1.00 · 0.82 | needs Obelisk | 100/0/0/0/0 | formula |  |
-| **Electro Hemorrhaging I** (`Electro Hemorrhaging I`) | card | 4.4 | 2–6 |  | 4.5 / 3.5 / w13 | 1.00 · 0.87 | needs Tesla Coil | 100/0/0/0/0 | formula |  |
-| **Electro Hemorrhaging II** (`Electro Hemorrhaging II`) | card | 4.4 | 2–6 |  | 4.5 / 3.5 / w13 | 1.00 · 0.87 | needs Tesla Coil | 100/0/0/0/0 | formula |  |
+| **Electro Hemorrhaging I** (`Electro Hemorrhaging I`) | card | 4.4 | 2–6 |  | 4.6 / 3.5 / w13 | 1.00 · 0.87 | needs Tesla Coil | 100/0/0/0/0 | formula |  |
+| **Electro Hemorrhaging II** (`Electro Hemorrhaging II`) | card | 4.4 | 2–6 |  | 4.6 / 3.5 / w13 | 1.00 · 0.87 | needs Tesla Coil | 100/0/0/0/0 | formula |  |
 | **Flaming Bolts I** (`Flaming Bolts I`) | card | 4.4 | 2–6 |  | 8.9 / 0.4 / w2 | 1.00 · 0.39 | needs Ballista | 100/0/0/0/0 | formula |  |
 | **Flaming Bolts II** (`Flaming Bolts II`) | card | 4.4 | 2–6 |  | 8.9 / 0.4 / w2 | 1.00 · 0.39 | needs Ballista | 100/0/0/0/0 | formula |  |
-| **Vampiric Snow I** (`Vampiric Snow I`) | card | 4.2 | 2–6 |  | 5.4 / 2.7 / w20 | 1.00 · 0.78 | needs Frost Keep | 100/0/0/0/0 | formula |  |
-| **Vampiric Snow II** (`Vampiric Snow II`) | card | 4.2 | 2–6 |  | 5.4 / 2.7 / w20 | 1.00 · 0.78 | needs Frost Keep | 100/0/0/0/0 | formula |  |
+| **Vampiric Snow I** (`Vampiric Snow I`) | card | 4.2 | 2–6 |  | 5.4 / 2.7 / w20 | 1.00 · 0.77 | needs Frost Keep | 100/0/0/0/0 | formula |  |
+| **Vampiric Snow II** (`Vampiric Snow II`) | card | 4.2 | 2–6 |  | 5.4 / 2.7 / w20 | 1.00 · 0.77 | needs Frost Keep | 100/0/0/0/0 | formula |  |
 | **Cooling Rods** (`Cooling Rods`) | card | 4.0 | 2–6 |  | 4.2 / 3.6 / w20 | 1.00 · 0.96 | needs Frost Keep | 100/0/0/0/0 | formula |  |
 | **Spores I** (`Spores I`) | card | 3.9 | 2–6 |  | 3.9 / 3.9 / w16 | 1.00 · 0.93 | needs Poison Sprayer | 100/0/0/0/0 | formula |  |
 | **Spores II** (`Spores II`) | card | 3.9 | 2–6 |  | 3.9 / 3.9 / w16 | 1.00 · 0.93 | needs Poison Sprayer | 100/0/0/0/0 | formula |  |
@@ -341,25 +356,25 @@ Budgets: cards 2–6, Common 12, Uncommon 18, Rare 24, Epic 30, Legendary 36, My
 | **Spores IV** (`Spores IV`) | card | 3.9 | 2–6 |  | 3.9 / 3.9 / w16 | 1.00 · 0.93 | needs Poison Sprayer | 100/0/0/0/0 | formula |  |
 | **Poison Bolts I** (`Poison Bolts I`) | card | 3.8 | 2–6 |  | 7.7 / 0.4 / w2 | 1.00 · 0.47 | needs Ballista | 100/0/0/0/0 | formula |  |
 | **Poison Bolts II** (`Poison Bolts II`) | card | 3.8 | 2–6 |  | 7.7 / 0.4 / w2 | 1.00 · 0.47 | needs Ballista | 100/0/0/0/0 | formula |  |
-| **Dismemberment I** (`Dismemberment I`) | card | 3.6 | 2–6 |  | 5.6 / 2.6 / w12 | 1.00 · 0.75 | needs Cannon | 100/0/0/0/0 | formula |  |
-| **Dismemberment II** (`Dismemberment II`) | card | 3.6 | 2–6 |  | 5.6 / 2.6 / w12 | 1.00 · 0.75 | needs Cannon | 100/0/0/0/0 | formula |  |
+| **Dismemberment I** (`Dismemberment I`) | card | 3.7 | 2–6 |  | 5.6 / 2.6 / w12 | 1.00 · 0.75 | needs Cannon | 100/0/0/0/0 | formula |  |
+| **Dismemberment II** (`Dismemberment II`) | card | 3.7 | 2–6 |  | 5.6 / 2.6 / w12 | 1.00 · 0.75 | needs Cannon | 100/0/0/0/0 | formula |  |
 | **Kill them with Fire II** (`Kill them with Fire II`) | card | 3.6 | 2–6 |  | 0.0 / 7.6 / w41 | 0.35 · 0.44 | DamageOverTime | 100/0/0/0/0 | formula |  |
 | **Immolation** (`Immolation`) | card | 3.4 | 2–6 |  | 4.2 / 2.8 / w9 | 1.00 · 0.86 | needs Flame Thrower | 100/0/0/0/0 | formula |  |
 | **Kill them with Fire I** (`Kill them with Fire I`) | card | 3.4 | 2–6 |  | 0.0 / 7.1 / w39 | 0.35 · 0.44 | DamageOverTime | 100/0/0/0/0 | formula |  |
-| **Slow but Sure II** (`Slow but Sure II`) | card | 3.3 | 2–6 |  | 0.0 / 7.1 / w41 | 0.35 · 0.43 | DamageOverTime | 100/0/0/0/0 | formula |  |
+| **Slow but Sure II** (`Slow but Sure II`) | card | 3.3 | 2–6 |  | 0.0 / 7.1 / w42 | 0.35 · 0.43 | DamageOverTime | 100/0/0/0/0 | formula |  |
 | **Napalm III** (`Napalm III`) | card | 3.2 | 2–6 |  | 6.3 / 2.2 / w9 | 1.00 · 0.75 | needs Flame Thrower | 100/0/0/0/0 | formula |  |
 | **Wounding I** (`Wounding I`) | card | 3.2 | 2–6 |  | 4.2 / 2.3 / w25 | 1.00 · 0.82 | needs Radar | 100/0/0/0/0 | formula |  |
 | **Wounding II** (`Wounding II`) | card | 3.2 | 2–6 |  | 4.2 / 2.3 / w25 | 1.00 · 0.82 | needs Radar | 100/0/0/0/0 | formula |  |
 | **Slow but Sure I** (`Slow but Sure I`) | card | 3.1 | 2–6 |  | 0.0 / 6.7 / w41 | 0.35 · 0.44 | DamageOverTime | 100/0/0/0/0 | formula |  |
-| **Biochemistry** (`Biochemistry`) | card | 2.7 | 2–6 |  | 2.6 / 2.7 / w16 | 1.00 · 0.96 | needs Poison Sprayer | 100/0/0/0/0 | formula |  |
+| **Biochemistry** (`Biochemistry`) | card | 2.7 | 2–6 |  | 2.7 / 2.7 / w16 | 1.00 · 0.96 | needs Poison Sprayer | 100/0/0/0/0 | formula |  |
 | **Feast I** (`Feast I`) | card | 2.6 | 2–6 |  | 2.8 / 2.7 / w28 | 1.00 · 0.95 | needs Vampire Lair | 100/0/0/0/0 | formula |  |
 | **Feast II** (`Feast II`) | card | 2.6 | 2–6 |  | 2.8 / 2.7 / w28 | 1.00 · 0.95 | needs Vampire Lair | 100/0/0/0/0 | formula |  |
 | **Advanced Balistics** (`Advanced Balistics`) | card | 2.6 | 2–6 |  | 13.6 / 0.3 / w3 | 1.00 · 0.44 | needs Ballista | 100/0/0/0/0 | formula |  |
-| **Monster Studies** (`Monster Studies`) | card | 2.6 | 2–6 |  | 1.5 / 2.4 / w9 | 1.00 · 0.93 |  | 100/0/0/0/0 | formula |  |
+| **Monster Studies** (`Monster Studies`) | card | 2.6 | 2–6 |  | 1.6 / 2.4 / w9 | 1.00 · 0.93 |  | 100/0/0/0/0 | formula |  |
 | **Electrogenesis I** (`Electrogenesis I`) | card | 2.6 | 2–6 |  | 2.3 / 1.7 / w16 | 1.00 · 0.74 | needs Tesla Coil | 100/0/0/0/0 | formula |  |
 | **Electrogenesis II** (`Electrogenesis II`) | card | 2.6 | 2–6 |  | 2.3 / 1.7 / w16 | 1.00 · 0.74 | needs Tesla Coil | 100/0/0/0/0 | formula |  |
-| **Gang Green I** (`Gang Green I`) | card | 2.6 | 2–6 |  | 3.6 / 1.2 / w16 | 1.00 · 0.58 | needs Cannon | 100/0/0/0/0 | formula |  |
-| **Gang Green II** (`Gang Green II`) | card | 2.6 | 2–6 |  | 3.6 / 1.2 / w16 | 1.00 · 0.58 | needs Cannon | 100/0/0/0/0 | formula |  |
+| **Gang Green I** (`Gang Green I`) | card | 2.6 | 2–6 |  | 3.6 / 1.2 / w12 | 1.00 · 0.58 | needs Cannon | 100/0/0/0/0 | formula |  |
+| **Gang Green II** (`Gang Green II`) | card | 2.6 | 2–6 |  | 3.6 / 1.2 / w12 | 1.00 · 0.58 | needs Cannon | 100/0/0/0/0 | formula |  |
 | **Disease Ray I** (`Disease Ray I`) | card | 2.5 | 2–6 |  | 4.7 / 1.7 / w20 | 1.00 · 0.77 | needs Obelisk | 100/0/0/0/0 | formula |  |
 | **Disease Ray II** (`Disease Ray II`) | card | 2.5 | 2–6 |  | 4.7 / 1.7 / w20 | 1.00 · 0.77 | needs Obelisk | 100/0/0/0/0 | formula |  |
 | **White Phosphorus III** (`White Phosphorus III`) | card | 2.5 | 2–6 |  | 1.6 / 1.7 / w16 | 1.00 · 0.78 | needs Flame Thrower | 100/0/0/0/0 | formula |  |
@@ -368,52 +383,52 @@ Budgets: cards 2–6, Common 12, Uncommon 18, Rare 24, Epic 30, Legendary 36, My
 | **Fragmentation II** (`Fragmentation II`) | card | 2.3 | 2–6 |  | 3.6 / 1.0 / w6 | 1.00 · 0.65 | needs Mortar | 100/0/0/0/0 | formula |  |
 | **Frost Bolts I** (`Frost Bolts I`) | card | 2.2 | 2–6 |  | 18.7 / 0.8 / w1 | 1.00 · 0.55 | needs Ballista | 0/100/0/0/0 | formula |  |
 | **Frost Bolts II** (`Frost Bolts II`) | card | 2.2 | 2–6 |  | 18.7 / 0.8 / w1 | 1.00 · 0.55 | needs Ballista | 0/100/0/0/0 | formula |  |
-| **Broadhead Bolts III** (`Broadhead Bolts III`) | card | 2.2 | 2–6 |  | 14.0 / 0.2 / w3 | 1.00 · 0.38 | needs Ballista | 100/0/0/0/0 | formula |  |
+| **Immolation I** (`Immolation I`) | card | 2.2 | 2–6 |  | 3.2 / 1.8 / w20 | 1.00 · 0.86 | needs Obelisk | 100/0/0/0/0 | formula |  |
+| **Immolation II** (`Immolation II`) | card | 2.2 | 2–6 |  | 3.2 / 1.8 / w20 | 1.00 · 0.86 | needs Obelisk | 100/0/0/0/0 | formula |  |
 | **Dehydration III** (`Dehydration III`) | card | 2.2 | 2–6 |  | 2.1 / 1.9 / w24 | 1.00 · 0.94 | needs Frost Keep | 100/0/0/0/0 | formula |  |
-| **Immolation I** (`Immolation I`) | card | 2.2 | 2–6 |  | 3.1 / 1.8 / w20 | 1.00 · 0.86 | needs Obelisk | 100/0/0/0/0 | formula |  |
-| **Immolation II** (`Immolation II`) | card | 2.2 | 2–6 |  | 3.1 / 1.8 / w20 | 1.00 · 0.86 | needs Obelisk | 100/0/0/0/0 | formula |  |
 | **Infection III** (`Infection III`) | card | 2.2 | 2–6 |  | 2.9 / 2.1 / w15 | 1.00 · 0.90 | needs Poison Sprayer | 100/0/0/0/0 | formula |  |
+| **Broadhead Bolts III** (`Broadhead Bolts III`) | card | 2.2 | 2–6 |  | 14.0 / 0.2 / w3 | 1.00 · 0.38 | needs Ballista | 100/0/0/0/0 | formula |  |
 | **Conductive Snow III** (`Conductive Snow III`) | card | 2.2 | 2–6 |  | 2.7 / 1.7 / w20 | 1.00 · 0.88 | needs Frost Keep | 100/0/0/0/0 | formula |  |
 | **Frostbite III** (`Frostbite III`) | card | 2.1 | 2–6 |  | 2.4 / 1.9 / w20 | 1.00 · 0.93 | needs Frost Keep | 100/0/0/0/0 | formula |  |
-| **Thermal Arcing I** (`Thermal Arcing I`) | card | 2.1 | 2–6 |  | 2.6 / 1.7 / w9 | 1.00 · 0.83 | needs Tesla Coil | 100/0/0/0/0 | formula |  |
-| **Thermal Arcing II** (`Thermal Arcing II`) | card | 2.1 | 2–6 |  | 2.6 / 1.7 / w9 | 1.00 · 0.83 | needs Tesla Coil | 100/0/0/0/0 | formula |  |
-| **Yellow Snow I** (`Yellow Snow I`) | card | 2.0 | 2–6 | under | 3.5 / 1.2 / w20 | 1.00 · 0.73 | needs Frost Keep | 100/0/0/0/0 | formula |  |
-| **Yellow Snow II** (`Yellow Snow II`) | card | 2.0 | 2–6 | under | 3.5 / 1.2 / w20 | 1.00 · 0.73 | needs Frost Keep | 100/0/0/0/0 | formula |  |
+| **Thermal Arcing I** (`Thermal Arcing I`) | card | 2.1 | 2–6 |  | 2.6 / 1.7 / w9 | 1.00 · 0.82 | needs Tesla Coil | 100/0/0/0/0 | formula |  |
+| **Thermal Arcing II** (`Thermal Arcing II`) | card | 2.1 | 2–6 |  | 2.6 / 1.7 / w9 | 1.00 · 0.82 | needs Tesla Coil | 100/0/0/0/0 | formula |  |
+| **Yellow Snow I** (`Yellow Snow I`) | card | 2.0 | 2–6 |  | 3.6 / 1.2 / w20 | 1.00 · 0.73 | needs Frost Keep | 100/0/0/0/0 | formula |  |
+| **Yellow Snow II** (`Yellow Snow II`) | card | 2.0 | 2–6 |  | 3.6 / 1.2 / w20 | 1.00 · 0.73 | needs Frost Keep | 100/0/0/0/0 | formula |  |
 | **Destruction** (`Destruction`) | card | 2.0 | 2–6 | under | 2.5 / 1.5 / w45 | 1.00 · 0.88 | needs Obelisk | 100/0/0/0/0 | formula |  |
 | **Corrosion III** (`Corrosion III`) | card | 1.9 | 2–6 | under | 1.8 / 1.8 / w30 | 1.00 · 0.95 | needs Poison Sprayer | 100/0/0/0/0 | formula |  |
-| **Unburnt Powder I** (`Unburnt Powder I`) | card | 1.9 | 2–6 | under | 3.5 / 1.3 / w12 | 1.00 · 0.70 | needs Cannon | 100/0/0/0/0 | formula |  |
-| **Unburnt Powder II** (`Unburnt Powder II`) | card | 1.9 | 2–6 | under | 3.5 / 1.3 / w12 | 1.00 · 0.70 | needs Cannon | 100/0/0/0/0 | formula |  |
+| **Unburnt Powder I** (`Unburnt Powder I`) | card | 1.9 | 2–6 | under | 3.6 / 1.3 / w12 | 1.00 · 0.70 | needs Cannon | 100/0/0/0/0 | formula |  |
+| **Unburnt Powder II** (`Unburnt Powder II`) | card | 1.9 | 2–6 | under | 3.6 / 1.3 / w12 | 1.00 · 0.70 | needs Cannon | 100/0/0/0/0 | formula |  |
 | **Hunting Grounds I** (`Hunting Grounds I`) | card | 1.9 | 2–6 | under | 1.9 / 1.9 / w28 | 1.00 · 0.94 | needs Vampire Lair | 100/0/0/0/0 | formula |  |
 | **Hunting Grounds II** (`Hunting Grounds II`) | card | 1.9 | 2–6 | under | 1.9 / 1.9 / w28 | 1.00 · 0.94 | needs Vampire Lair | 100/0/0/0/0 | formula |  |
 | **Hunting Grounds III** (`Hunting Grounds III`) | card | 1.9 | 2–6 | under | 1.9 / 1.9 / w28 | 1.00 · 0.94 | needs Vampire Lair | 100/0/0/0/0 | formula |  |
 | **Mustard Gas I** (`Mustard Gas I`) | card | 1.8 | 2–6 | under | 2.7 / 1.2 / w25 | 1.00 · 0.76 | needs Radar | 100/0/0/0/0 | formula |  |
 | **Mustard Gas II** (`Mustard Gas II`) | card | 1.8 | 2–6 | under | 2.7 / 1.2 / w25 | 1.00 · 0.76 | needs Radar | 100/0/0/0/0 | formula |  |
-| **Disintegration III** (`Disintegration III`) | card | 1.8 | 2–6 | under | 2.6 / 1.3 / w20 | 1.00 · 0.80 | needs Obelisk | 100/0/0/0/0 | formula |  |
+| **Disintegration III** (`Disintegration III`) | card | 1.8 | 2–6 | under | 2.6 / 1.2 / w20 | 1.00 · 0.80 | needs Obelisk | 100/0/0/0/0 | formula |  |
 | **Incendiary Bullets I** (`Incendiary Bullets I`) | card | 1.8 | 2–6 | under | 2.4 / 1.3 / w25 | 1.00 · 0.80 | needs Radar | 100/0/0/0/0 | formula |  |
 | **Incendiary Bullets II** (`Incendiary Bullets II`) | card | 1.8 | 2–6 | under | 2.4 / 1.3 / w25 | 1.00 · 0.80 | needs Radar | 100/0/0/0/0 | formula |  |
 | **Flammable Snow I** (`Flammable Snow I`) | card | 1.8 | 2–6 | under | 2.3 / 1.2 / w20 | 1.00 · 0.80 | needs Frost Keep | 100/0/0/0/0 | formula |  |
 | **Flammable Snow II** (`Flammable Snow II`) | card | 1.8 | 2–6 | under | 2.3 / 1.2 / w20 | 1.00 · 0.80 | needs Frost Keep | 100/0/0/0/0 | formula |  |
 | **Heavy Shafts III** (`Heavy Shafts III`) | card | 1.8 | 2–6 | under | 2.2 / 0.2 / w5 | 1.00 · 0.40 | needs Ballista | 100/0/0/0/0 | formula |  |
 | **White Phosphorus II** (`White Phosphorus II`) | card | 1.8 | 2–6 | under | 1.2 / 1.2 / w16 | 1.00 · 0.78 | needs Flame Thrower | 100/0/0/0/0 | formula |  |
+| **Area of Effect II** (`Area of Effect II`) | card | 1.8 | 2–6 | under | 2.9 / 0.8 / w6 | 1.00 · 0.62 | needs Mortar | 100/0/0/0/0 | formula |  |
+| **Area of Effect III** (`Area of Effect III`) | card | 1.8 | 2–6 | under | 2.9 / 0.8 / w6 | 1.00 · 0.62 | needs Mortar | 100/0/0/0/0 | formula |  |
 | **Thrashing I** (`Thrashing I`) | card | 1.8 | 2–6 | under | 2.7 / 1.3 / w19 | 1.00 · 0.82 | needs Shredder | 100/0/0/0/0 | formula |  |
 | **Thrashing II** (`Thrashing II`) | card | 1.8 | 2–6 | under | 2.7 / 1.3 / w19 | 1.00 · 0.82 | needs Shredder | 100/0/0/0/0 | formula |  |
 | **Thrashing III** (`Thrashing III`) | card | 1.8 | 2–6 | under | 2.7 / 1.3 / w19 | 1.00 · 0.82 | needs Shredder | 100/0/0/0/0 | formula |  |
 | **Thrashing IV** (`Thrashing IV`) | card | 1.8 | 2–6 | under | 2.7 / 1.3 / w19 | 1.00 · 0.82 | needs Shredder | 100/0/0/0/0 | formula |  |
-| **Anti-Magic Ray III** (`Anti-Magic Ray III`) | card | 1.8 | 2–6 | under | 2.6 / 1.1 / w20 | 1.00 · 0.80 | needs Obelisk | 100/0/0/0/0 | formula |  |
-| **Area of Effect II** (`Area of Effect II`) | card | 1.7 | 2–6 | under | 2.9 / 0.8 / w6 | 1.00 · 0.63 | needs Mortar | 100/0/0/0/0 | formula |  |
-| **Area of Effect III** (`Area of Effect III`) | card | 1.7 | 2–6 | under | 2.9 / 0.8 / w6 | 1.00 · 0.63 | needs Mortar | 100/0/0/0/0 | formula |  |
+| **Anti-Magic Ray III** (`Anti-Magic Ray III`) | card | 1.7 | 2–6 | under | 2.6 / 1.1 / w20 | 1.00 · 0.80 | needs Obelisk | 100/0/0/0/0 | formula |  |
 | **Dehydration II** (`Dehydration II`) | card | 1.6 | 2–6 | under | 1.5 / 1.3 / w24 | 1.00 · 0.94 | needs Frost Keep | 100/0/0/0/0 | formula |  |
-| **Broadhead Bolts II** (`Broadhead Bolts II`) | card | 1.6 | 2–6 | under | 13.0 / 0.1 / w3 | 1.00 · 0.38 | needs Ballista | 100/0/0/0/0 | formula |  |
 | **Conductive Snow II** (`Conductive Snow II`) | card | 1.6 | 2–6 | under | 1.9 / 1.2 / w20 | 1.00 · 0.88 | needs Frost Keep | 100/0/0/0/0 | formula |  |
 | **Infection II** (`Infection II`) | card | 1.6 | 2–6 | under | 2.0 / 1.4 / w15 | 1.00 · 0.90 | needs Poison Sprayer | 100/0/0/0/0 | formula |  |
+| **Broadhead Bolts II** (`Broadhead Bolts II`) | card | 1.6 | 2–6 | under | 13.0 / 0.1 / w3 | 1.00 · 0.38 | needs Ballista | 100/0/0/0/0 | formula |  |
 | **Power Surge III** (`Power Surge III`) | card | 1.5 | 2–6 | under | 2.2 / 0.9 / w6 | 1.00 · 0.71 | needs Tesla Coil | 100/0/0/0/0 | formula |  |
 | **Frostbite II** (`Frostbite II`) | card | 1.5 | 2–6 | under | 1.7 / 1.3 / w20 | 1.00 · 0.92 | needs Frost Keep | 100/0/0/0/0 | formula |  |
-| **Gas Shells I** (`Gas Shells I`) | card | 1.4 | 2–6 | under | 1.9 / 0.4 / w6 | 1.00 · 0.57 | needs Mortar | 100/0/0/0/0 | formula |  |
-| **Gas Shells II** (`Gas Shells II`) | card | 1.4 | 2–6 | under | 1.9 / 0.4 / w6 | 1.00 · 0.57 | needs Mortar | 100/0/0/0/0 | formula |  |
+| **Gas Shells I** (`Gas Shells I`) | card | 1.4 | 2–6 | under | 1.9 / 0.4 / w6 | 1.00 · 0.56 | needs Mortar | 100/0/0/0/0 | formula |  |
+| **Gas Shells II** (`Gas Shells II`) | card | 1.4 | 2–6 | under | 1.9 / 0.4 / w6 | 1.00 · 0.56 | needs Mortar | 100/0/0/0/0 | formula |  |
 | **Advanced Circuits** (`Advanced Circuits`) | card | 1.4 | 2–6 | under | 1.5 / 1.2 / w11 | 1.00 · 0.87 | needs Tesla Coil | 100/0/0/0/0 | formula |  |
-| **Corrosion II** (`Corrosion II`) | card | 1.3 | 2–6 | under | 1.3 / 1.3 / w30 | 1.00 · 0.95 | needs Poison Sprayer | 100/0/0/0/0 | formula |  |
-| **Disintegration II** (`Disintegration II`) | card | 1.3 | 2–6 | under | 1.8 / 0.9 / w20 | 1.00 · 0.80 | needs Obelisk | 100/0/0/0/0 | formula |  |
+| **Corrosion II** (`Corrosion II`) | card | 1.4 | 2–6 | under | 1.3 / 1.3 / w30 | 1.00 · 0.95 | needs Poison Sprayer | 100/0/0/0/0 | formula |  |
 | **Heavy Shafts II** (`Heavy Shafts II`) | card | 1.3 | 2–6 | under | 1.6 / 0.1 / w5 | 1.00 · 0.39 | needs Ballista | 100/0/0/0/0 | formula |  |
+| **Disintegration II** (`Disintegration II`) | card | 1.3 | 2–6 | under | 1.8 / 0.9 / w20 | 1.00 · 0.80 | needs Obelisk | 100/0/0/0/0 | formula |  |
 | **Barrage** (`Barrage`) | card | 1.3 | 2–6 | under | 4.6 / 0.9 / w12 | 1.00 · 0.74 | needs Cannon | 100/0/0/0/0 | formula |  |
 | **Anti-Magic Ray II** (`Anti-Magic Ray II`) | card | 1.3 | 2–6 | under | 1.9 / 0.8 / w20 | 1.00 · 0.79 | needs Obelisk | 100/0/0/0/0 | formula |  |
 | **Vile Consumption II** (`Vile Consumption II`) | card | 1.2 | 2–6 | under | 0.4 / 1.4 / w16 | 0.35 · 0.74 | DamageOverTime | 100/0/0/0/0 | formula |  |
@@ -428,50 +443,50 @@ Budgets: cards 2–6, Common 12, Uncommon 18, Rare 24, Epic 30, Legendary 36, My
 | **Incendiary Rounds I** (`Incendiary Rounds I`) | card | 1.1 | 2–6 | under | 2.3 / 0.4 / w6 | 1.00 · 0.58 | needs Mortar | 100/0/0/0/0 | formula |  |
 | **Incendiary Rounds II** (`Incendiary Rounds II`) | card | 1.1 | 2–6 | under | 2.3 / 0.4 / w6 | 1.00 · 0.58 | needs Mortar | 100/0/0/0/0 | formula |  |
 | **Power Surge II** (`Power Surge II`) | card | 1.0 | 2–6 | under | 1.6 / 0.7 / w6 | 1.00 · 0.71 | needs Tesla Coil | 100/0/0/0/0 | formula |  |
-| **Plasmatics III** (`Plasmatics III`) | card | 1.0 | 2–6 | under | 1.3 / 0.8 / w9 | 1.00 · 0.85 | needs Tesla Coil | 100/0/0/0/0 | formula |  |
+| **Plasmatics III** (`Plasmatics III`) | card | 1.0 | 2–6 | under | 1.4 / 0.8 / w9 | 1.00 · 0.84 | needs Tesla Coil | 100/0/0/0/0 | formula |  |
 | **Shredding** (`Shredding`) | card | 1.0 | 2–6 | under | 1.5 / 0.7 / w19 | 1.00 · 0.82 | needs Shredder | 100/0/0/0/0 | formula |  |
 | **White Phosphorus I** (`White Phosphorus I`) | card | 1.0 | 2–6 | under | 0.6 / 0.7 / w16 | 1.00 · 0.77 | needs Flame Thrower | 100/0/0/0/0 | formula |  |
 | **Trail of Blood II** (`Trail of Blood II`) | card | 0.9 | 2–6 | under | 0.3 / 1.6 / w45 | 0.35 · 0.79 | DamageOverTime | 100/0/0/0/0 | formula |  |
 | **Trail of Blood III** (`Trail of Blood III`) | card | 0.9 | 2–6 | under | 0.3 / 1.6 / w45 | 0.35 · 0.79 | DamageOverTime | 100/0/0/0/0 | formula |  |
 | **Ghosts in Shells III** (`Ghosts in Shells III`) | card | 0.9 | 2–6 | under | 0.9 / 0.5 / w16 | 1.00 · 0.69 | needs Cannon | 100/0/0/0/0 | formula |  |
-| **Grape Shot III** (`Grape Shot III`) | card | 0.9 | 2–6 | under | 4.9 / 0.6 / w12 | 1.00 · 0.68 | needs Cannon | 100/0/0/0/0 | formula |  |
+| **Grape Shot III** (`Grape Shot III`) | card | 0.9 | 2–6 | under | 5.0 / 0.6 / w12 | 1.00 · 0.68 | needs Cannon | 100/0/0/0/0 | formula |  |
 | **Dehydration I** (`Dehydration I`) | card | 0.8 | 2–6 | under | 0.8 / 0.7 / w24 | 1.00 · 0.94 | needs Frost Keep | 100/0/0/0/0 | formula |  |
+| **Nitric Acid III** (`Nitric Acid III`) | card | 0.8 | 2–6 | under | 1.3 / 0.8 / w9 | 1.00 · 0.96 | needs Flame Thrower | 100/0/0/0/0 | formula |  |
 | **Conductive Snow I** (`Conductive Snow I`) | card | 0.8 | 2–6 | under | 1.0 / 0.6 / w20 | 1.00 · 0.88 | needs Frost Keep | 100/0/0/0/0 | formula |  |
-| **Nitric Acid III** (`Nitric Acid III`) | card | 0.8 | 2–6 | under | 1.3 / 0.8 / w9 | 1.00 · 0.97 | needs Flame Thrower | 100/0/0/0/0 | formula |  |
 | **Broadhead Bolts I** (`Broadhead Bolts I`) | card | 0.8 | 2–6 | under | 6.3 / 0.1 / w4 | 1.00 · 0.38 | needs Ballista | 100/0/0/0/0 | formula |  |
 | **Infection I** (`Infection I`) | card | 0.8 | 2–6 | under | 1.1 / 0.8 / w15 | 1.00 · 0.90 | needs Poison Sprayer | 100/0/0/0/0 | formula |  |
 | **Gothic Horror** (`Gothic Horror`) | card | 0.8 | 2–6 | under | 0.8 / 0.8 / w40 | 1.00 · 0.94 | needs Vampire Lair | 100/0/0/0/0 | formula |  |
 | **Long Range Balistics I** (`Long Range Balistics I`) | card | 0.8 | 2–6 | under | 2.8 / 0.0 / w6 | 1.00 · 0.33 | needs Mortar | 100/0/0/0/0 | formula |  |
 | **Long Range Balistics II** (`Long Range Balistics II`) | card | 0.8 | 2–6 | under | 2.8 / 0.0 / w6 | 1.00 · 0.33 | needs Mortar | 100/0/0/0/0 | formula |  |
 | **Frostbite I** (`Frostbite I`) | card | 0.8 | 2–6 | under | 0.9 / 0.7 / w20 | 1.00 · 0.92 | needs Frost Keep | 100/0/0/0/0 | formula |  |
-| **Plasmatics II** (`Plasmatics II`) | card | 0.7 | 2–6 | under | 1.0 / 0.6 / w9 | 1.00 · 0.83 | needs Tesla Coil | 100/0/0/0/0 | formula |  |
+| **Plasmatics II** (`Plasmatics II`) | card | 0.8 | 2–6 | under | 1.0 / 0.6 / w9 | 1.00 · 0.83 | needs Tesla Coil | 100/0/0/0/0 | formula |  |
 | **Corrosion I** (`Corrosion I`) | card | 0.7 | 2–6 | under | 0.7 / 0.7 / w16 | 1.00 · 0.95 | needs Poison Sprayer | 100/0/0/0/0 | formula |  |
 | **Fumes III** (`Fumes III`) | card | 0.7 | 2–6 | under | 0.7 / 0.7 / w16 | 1.00 · 0.94 | needs Poison Sprayer | 100/0/0/0/0 | formula |  |
 | **Heavy Shafts I** (`Heavy Shafts I`) | card | 0.7 | 2–6 | under | 0.9 / 0.1 / w5 | 1.00 · 0.39 | needs Ballista | 100/0/0/0/0 | formula |  |
-| **Anti-Magic Ray I** (`Anti-Magic Ray I`) | card | 0.7 | 2–6 | under | 1.1 / 0.4 / w20 | 1.00 · 0.79 | needs Obelisk | 100/0/0/0/0 | formula |  |
+| **Anti-Magic Ray I** (`Anti-Magic Ray I`) | card | 0.7 | 2–6 | under | 1.0 / 0.4 / w20 | 1.00 · 0.79 | needs Obelisk | 100/0/0/0/0 | formula |  |
 | **Disintegration I** (`Disintegration I`) | card | 0.7 | 2–6 | under | 1.0 / 0.5 / w20 | 1.00 · 0.80 | needs Obelisk | 100/0/0/0/0 | formula |  |
 | **Advanced Explosives** (`Advanced Explosives`) | card | 0.7 | 2–6 | under | 3.3 / 0.3 / w7 | 1.00 · 0.70 | needs Mortar | 100/0/0/0/0 | formula |  |
 | **Ghosts in Shells II** (`Ghosts in Shells II`) | card | 0.6 | 2–6 | under | 0.6 / 0.4 / w16 | 1.00 · 0.68 | needs Cannon | 100/0/0/0/0 | formula |  |
-| **Grape Shot II** (`Grape Shot II`) | card | 0.6 | 2–6 | under | 4.2 / 0.4 / w12 | 1.00 · 0.68 | needs Cannon | 100/0/0/0/0 | formula |  |
+| **Grape Shot II** (`Grape Shot II`) | card | 0.6 | 2–6 | under | 4.1 / 0.4 / w12 | 1.00 · 0.68 | needs Cannon | 100/0/0/0/0 | formula |  |
 | **Enchanted Bolts III** (`Enchanted Bolts III`) | card | 0.6 | 2–6 | under | 0.2 / 0.2 / w16 | 1.00 · 0.61 | needs Ballista | 100/0/0/0/0 | formula |  |
 | **Nitric Acid II** (`Nitric Acid II`) | card | 0.6 | 2–6 | under | 0.9 / 0.6 / w9 | 1.00 · 0.96 | needs Flame Thrower | 100/0/0/0/0 | formula |  |
-| **Power Surge I** (`Power Surge I`) | card | 0.5 | 2–6 | under | 0.8 / 0.3 / w6 | 1.00 · 0.71 | needs Tesla Coil | 100/0/0/0/0 | formula |  |
-| **HE Shells III** (`HE Shells III`) | card | 0.5 | 2–6 | under | 6.6 / 0.2 / w7 | 1.00 · 0.57 | needs Mortar | 100/0/0/0/0 | formula |  |
+| **Power Surge I** (`Power Surge I`) | card | 0.6 | 2–6 | under | 0.8 / 0.3 / w6 | 1.00 · 0.70 | needs Tesla Coil | 100/0/0/0/0 | formula |  |
+| **HE Shells III** (`HE Shells III`) | card | 0.5 | 2–6 | under | 6.6 / 0.2 / w7 | 1.00 · 0.58 | needs Mortar | 100/0/0/0/0 | formula |  |
 | **Full Metal Jacket III** (`Full Metal Jacket III`) | card | 0.5 | 2–6 | under | 0.7 / 0.4 / w25 | 1.00 · 0.80 | needs Radar | 100/0/0/0/0 | formula |  |
 | **Tracers III** (`Tracers III`) | card | 0.5 | 2–6 | under | 0.7 / 0.3 / w25 | 1.00 · 0.76 | needs Radar | 100/0/0/0/0 | formula |  |
 | **Fumes II** (`Fumes II`) | card | 0.5 | 2–6 | under | 0.5 / 0.5 / w16 | 1.00 · 0.94 | needs Poison Sprayer | 100/0/0/0/0 | formula |  |
-| **Thermal Detonation III** (`Thermal Detonation III`) | card | 0.4 | 2–6 | under | 0.4 / 0.4 / w45 | 1.00 · 0.92 | needs Obelisk | 100/0/0/0/0 | formula |  |
 | **Hardened Blades III** (`Hardened Blades III`) | card | 0.4 | 2–6 | under | 0.5 / 0.3 / w19 | 1.00 · 0.82 | needs Shredder | 100/0/0/0/0 | formula |  |
+| **Thermal Detonation III** (`Thermal Detonation III`) | card | 0.4 | 2–6 | under | 0.4 / 0.4 / w45 | 1.00 · 0.92 | needs Obelisk | 100/0/0/0/0 | formula |  |
 | **Toccata and Fugue III** (`Toccata and Fugue III`) | card | 0.4 | 2–6 | under | 0.5 / 0.4 / w28 | 1.00 · 0.95 | needs Vampire Lair | 100/0/0/0/0 | formula |  |
-| **Magnetic Blades III** (`Magnetic Blades III`) | card | 0.4 | 2–6 | under | 0.7 / 0.3 / w19 | 1.00 · 0.79 | needs Shredder | 100/0/0/0/0 | formula |  |
+| **Magnetic Blades III** (`Magnetic Blades III`) | card | 0.4 | 2–6 | under | 0.7 / 0.3 / w19 | 1.00 · 0.78 | needs Shredder | 100/0/0/0/0 | formula |  |
 | **Enchanted Bolts II** (`Enchanted Bolts II`) | card | 0.4 | 2–6 | under | 0.2 / 0.1 / w16 | 1.00 · 0.60 | needs Ballista | 100/0/0/0/0 | formula |  |
-| **Plasmatics I** (`Plasmatics I`) | card | 0.4 | 2–6 | under | 0.6 / 0.3 / w9 | 1.00 · 0.82 | needs Tesla Coil | 100/0/0/0/0 | formula |  |
+| **Plasmatics I** (`Plasmatics I`) | card | 0.4 | 2–6 | under | 0.6 / 0.3 / w9 | 1.00 · 0.81 | needs Tesla Coil | 100/0/0/0/0 | formula |  |
 | **Dark Night III** (`Dark Night III`) | card | 0.4 | 2–6 | under | 0.4 / 0.4 / w42 | 1.00 · 0.92 | needs Vampire Lair | 100/0/0/0/0 | formula |  |
-| **Supernatural Smell III** (`Supernatural Smell III`) | card | 0.4 | 2–6 | under | 0.4 / 0.4 / w28 | 1.00 · 0.93 | needs Vampire Lair | 100/0/0/0/0 | formula |  |
+| **Supernatural Smell III** (`Supernatural Smell III`) | card | 0.4 | 2–6 | under | 0.4 / 0.4 / w28 | 1.00 · 0.94 | needs Vampire Lair | 100/0/0/0/0 | formula |  |
 | **EMP III** (`EMP III`) | card | 0.4 | 2–6 | under | 0.2 / 0.2 / w16 | 1.00 · 0.70 | needs Mortar | 100/0/0/0/0 | formula |  |
-| **HE Shells II** (`HE Shells II`) | card | 0.4 | 2–6 | under | 3.2 / 0.1 / w7 | 1.00 · 0.57 | needs Mortar | 100/0/0/0/0 | formula |  |
 | **Electron Scattering I** (`Electron Scattering I`) | card | 0.4 | 2–6 | under | 0.5 / 0.3 / w29 | 1.00 · 0.90 | needs Particle Cannon | 100/0/0/0/0 | formula |  |
 | **Electron Scattering II** (`Electron Scattering II`) | card | 0.4 | 2–6 | under | 0.5 / 0.3 / w29 | 1.00 · 0.90 | needs Particle Cannon | 100/0/0/0/0 | formula |  |
+| **HE Shells II** (`HE Shells II`) | card | 0.4 | 2–6 | under | 3.2 / 0.1 / w7 | 1.00 · 0.58 | needs Mortar | 100/0/0/0/0 | formula |  |
 | **Full Metal Jacket II** (`Full Metal Jacket II`) | card | 0.4 | 2–6 | under | 0.5 / 0.2 / w25 | 1.00 · 0.80 | needs Radar | 100/0/0/0/0 | formula |  |
 | **Bouncing Betty I** (`Bouncing Betty I`) | card | 0.4 | 2–6 | under | 0.4 / 0.4 / w42 | 1.00 · 0.96 | needs Encampment | 100/0/0/0/0 | formula |  |
 | **Bouncing Betty II** (`Bouncing Betty II`) | card | 0.4 | 2–6 | under | 0.4 / 0.4 / w42 | 1.00 · 0.96 | needs Encampment | 100/0/0/0/0 | formula |  |
@@ -500,39 +515,39 @@ Budgets: cards 2–6, Common 12, Uncommon 18, Rare 24, Epic 30, Legendary 36, My
 | **Gamma Rays I** (`Gamma Rays I`) | card | 0.2 | 2–6 | under | 0.3 / 0.2 / w29 | 1.00 · 0.86 | needs Particle Cannon | 100/0/0/0/0 | formula |  |
 | **Gamma Rays II** (`Gamma Rays II`) | card | 0.2 | 2–6 | under | 0.3 / 0.2 / w29 | 1.00 · 0.86 | needs Particle Cannon | 100/0/0/0/0 | formula |  |
 | **Vampiric Curse II** (`Vampiric Curse II`) | card | 0.2 | 2–6 | under | 0.3 / 0.2 / w29 | 1.00 · 0.86 | needs Particle Cannon | 100/0/0/0/0 | formula |  |
-| **HE Shells I** (`HE Shells I`) | card | 0.2 | 2–6 | under | 1.2 / 0.1 / w8 | 1.00 · 0.58 | needs Mortar | 100/0/0/0/0 | formula |  |
 | **Full Metal Jacket I** (`Full Metal Jacket I`) | card | 0.2 | 2–6 | under | 0.3 / 0.1 / w25 | 1.00 · 0.80 | needs Radar | 100/0/0/0/0 | formula |  |
+| **HE Shells I** (`HE Shells I`) | card | 0.2 | 2–6 | under | 1.2 / 0.1 / w8 | 1.00 · 0.58 | needs Mortar | 100/0/0/0/0 | formula |  |
 | **Tracers I** (`Tracers I`) | card | 0.2 | 2–6 | under | 0.3 / 0.1 / w25 | 1.00 · 0.76 | needs Radar | 100/0/0/0/0 | formula |  |
 | **Thermal Detonation I** (`Thermal Detonation I`) | card | 0.2 | 2–6 | under | 0.2 / 0.1 / w45 | 1.00 · 0.92 | needs Obelisk | 100/0/0/0/0 | formula |  |
 | **Toccata and Fugue I** (`Toccata and Fugue I`) | card | 0.2 | 2–6 | under | 0.2 / 0.2 / w28 | 1.00 · 0.95 | needs Vampire Lair | 100/0/0/0/0 | formula |  |
 | **Hardened Blades I** (`Hardened Blades I`) | card | 0.2 | 2–6 | under | 0.2 / 0.1 / w19 | 1.00 · 0.81 | needs Shredder | 100/0/0/0/0 | formula |  |
-| **Punji Sticks I** (`Punji Sticks I`) | card | 0.2 | 2–6 | under | 0.2 / 0.2 / w21 | 1.00 · 0.93 | needs Encampment | 100/0/0/0/0 | formula |  |
-| **Punji Sticks II** (`Punji Sticks II`) | card | 0.2 | 2–6 | under | 0.2 / 0.2 / w21 | 1.00 · 0.93 | needs Encampment | 100/0/0/0/0 | formula |  |
+| **Punji Sticks I** (`Punji Sticks I`) | card | 0.2 | 2–6 | under | 0.2 / 0.2 / w21 | 1.00 · 0.92 | needs Encampment | 100/0/0/0/0 | formula |  |
+| **Punji Sticks II** (`Punji Sticks II`) | card | 0.2 | 2–6 | under | 0.2 / 0.2 / w21 | 1.00 · 0.92 | needs Encampment | 100/0/0/0/0 | formula |  |
 | **Magnetic Blades I** (`Magnetic Blades I`) | card | 0.2 | 2–6 | under | 0.3 / 0.1 / w19 | 1.00 · 0.78 | needs Shredder | 100/0/0/0/0 | formula |  |
 | **Fire Storm I** (`Fire Storm I`) | card | 0.2 | 2–6 | under | 0.2 / 0.2 / w21 | 1.00 · 0.94 | needs Encampment | 100/0/0/0/0 | formula |  |
 | **Fire Storm II** (`Fire Storm II`) | card | 0.2 | 2–6 | under | 0.2 / 0.2 / w21 | 1.00 · 0.94 | needs Encampment | 100/0/0/0/0 | formula |  |
 | **Supernatural Smell I** (`Supernatural Smell I`) | card | 0.1 | 2–6 | under | 0.2 / 0.1 / w28 | 1.00 · 0.93 | needs Vampire Lair | 100/0/0/0/0 | formula |  |
 | **EMP I** (`EMP I`) | card | 0.1 | 2–6 | under | 0.1 / 0.1 / w16 | 1.00 · 0.69 | needs Mortar | 100/0/0/0/0 | formula |  |
-| **Dark Night I** (`Dark Night I`) | card | 0.1 | 2–6 | under | 0.1 / 0.1 / w42 | 1.00 · 0.92 | needs Vampire Lair | 100/0/0/0/0 | formula |  |
+| **Dark Night I** (`Dark Night I`) | card | 0.1 | 2–6 | under | 0.1 / 0.2 / w42 | 1.00 · 0.92 | needs Vampire Lair | 100/0/0/0/0 | formula |  |
 | **Round Shot III** (`Round Shot III`) | card | 0.1 | 2–6 | under | 3.5 / 0.1 / w12 | 1.00 · 0.90 | needs Cannon | 100/0/0/0/0 | formula |  |
 | **Hollow Point I** (`Hollow Point I`) | card | 0.1 | 2–6 | under | 0.2 / 0.1 / w25 | 1.00 · 0.81 | needs Radar | 100/0/0/0/0 | formula |  |
-| **Martial Prowess** (`Martial Prowess`) | card | 0.1 | 2–6 | under | 0.1 / 0.1 / w45 | 1.00 · 0.66 | needs Monument | 100/0/0/0/0 | formula |  |
+| **Martial Prowess** (`Martial Prowess`) | card | 0.1 | 2–6 | under | 0.0 / 0.1 / w45 | 1.00 · 0.67 | needs Monument | 100/0/0/0/0 | formula |  |
 | **Static Permeation I** (`Static Permeation I`) | card | 0.1 | 2–6 | under | 0.0 / 0.1 / w16 | 1.00 · 0.88 | needs Tesla Coil | 100/0/0/0/0 | formula |  |
 | **Sharpened Blades I** (`Sharpened Blades I`) | card | 0.1 | 2–6 | under | 0.2 / 0.1 / w19 | 1.00 · 0.82 | needs Shredder | 100/0/0/0/0 | formula |  |
 | **Concealment** (`Concealment`) | card | 0.1 | 2–6 | under | 0.1 / 0.1 / w21 | 1.00 · 0.96 | needs Encampment | 100/0/0/0/0 | formula |  |
 | **Concussive Shells III** (`Concussive Shells III`) | card | 0.1 | 2–6 | under | 0.1 / 0.1 / w10 | 1.00 · 0.83 | needs Mortar | 100/0/0/0/0 | formula |  |
 | **Excitation III** (`Excitation III`) | card | 0.1 | 2–6 | under | 0.1 / 0.1 / w45 | 1.00 · 0.90 | needs Particle Cannon | 100/0/0/0/0 | formula |  |
-| **Heavy Particles III** (`Heavy Particles III`) | card | 0.1 | 2–6 | under | 0.1 / 0.1 / w45 | 1.00 · 0.89 | needs Particle Cannon | 100/0/0/0/0 | formula |  |
 | **Round Shot II** (`Round Shot II`) | card | 0.1 | 2–6 | under | 0.1 / 0.1 / w16 | 1.00 · 0.90 | needs Cannon | 100/0/0/0/0 | formula |  |
+| **Heavy Particles III** (`Heavy Particles III`) | card | 0.1 | 2–6 | under | 0.1 / 0.1 / w45 | 1.00 · 0.89 | needs Particle Cannon | 100/0/0/0/0 | formula |  |
 | **Concussive Shells II** (`Concussive Shells II`) | card | 0.1 | 2–6 | under | 0.1 / 0.0 / w10 | 1.00 · 0.83 | needs Mortar | 100/0/0/0/0 | formula |  |
 | **Honor III** (`Honor III`) | card | 0.1 | 2–6 | under | 0.0 / 0.1 / w45 | 1.00 · 0.64 | needs Monument | 100/0/0/0/0 | formula |  |
 | **Excitation II** (`Excitation II`) | card | 0.1 | 2–6 | under | 0.1 / 0.1 / w45 | 1.00 · 0.90 | needs Particle Cannon | 100/0/0/0/0 | formula |  |
 | **Heavy Particles II** (`Heavy Particles II`) | card | 0.1 | 2–6 | under | 0.1 / 0.1 / w45 | 1.00 · 0.89 | needs Particle Cannon | 100/0/0/0/0 | formula |  |
 | **Proximity Fuses III** (`Proximity Fuses III`) | card | 0.1 | 2–6 | under | 0.1 / 0.1 / w21 | 1.00 · 0.94 | needs Encampment | 100/0/0/0/0 | formula |  |
-| **Attenuation I** (`Attenuation I`) | card | 0.1 | 2–6 | under | -0.2 / -0.1 / w45 | 1.00 · 0.26 | needs Particle Cannon | 100/0/0/0/0 | formula |  |
-| **Attenuation II** (`Attenuation II`) | card | 0.1 | 2–6 | under | -0.2 / -0.1 / w45 | 1.00 · 0.26 | needs Particle Cannon | 100/0/0/0/0 | formula |  |
-| **Revenge III** (`Revenge III`) | card | 0.1 | 2–6 | under | 0.0 / 0.0 / w45 | 1.00 · 0.66 | needs Monument | 100/0/0/0/0 | formula |  |
 | **Barbed Wire III** (`Barbed Wire III`) | card | 0.1 | 2–6 | under | 0.1 / 0.1 / w21 | 1.00 · 0.96 | needs Encampment | 100/0/0/0/0 | formula |  |
+| **Revenge III** (`Revenge III`) | card | 0.1 | 2–6 | under | 0.0 / 0.0 / w45 | 1.00 · 0.66 | needs Monument | 100/0/0/0/0 | formula |  |
+| **Attenuation I** (`Attenuation I`) | card | 0.1 | 2–6 | under | -0.2 / -0.1 / w45 | 1.00 · 0.25 | needs Particle Cannon | 100/0/0/0/0 | formula |  |
+| **Attenuation II** (`Attenuation II`) | card | 0.1 | 2–6 | under | -0.2 / -0.1 / w45 | 1.00 · 0.25 | needs Particle Cannon | 100/0/0/0/0 | formula |  |
 | **Monster Watch III** (`Monster Watch III`) | card | 0.1 | 2–6 | under | 0.1 / 0.1 / w34 | 1.00 · 0.92 | needs Lookout | 100/0/0/0/0 | formula |  |
 | **Round Shot I** (`Round Shot I`) | card | 0.0 | 2–6 | under | 0.1 / 0.0 / w16 | 1.00 · 0.90 | needs Cannon | 100/0/0/0/0 | formula |  |
 | **Honor II** (`Honor II`) | card | 0.0 | 2–6 | under | 0.0 / 0.0 / w45 | 1.00 · 0.64 | needs Monument | 100/0/0/0/0 | formula |  |
@@ -542,35 +557,35 @@ Budgets: cards 2–6, Common 12, Uncommon 18, Rare 24, Epic 30, Legendary 36, My
 | **Revenge II** (`Revenge II`) | card | 0.0 | 2–6 | under | 0.0 / 0.0 / w45 | 1.00 · 0.66 | needs Monument | 100/0/0/0/0 | formula |  |
 | **Barbed Wire II** (`Barbed Wire II`) | card | 0.0 | 2–6 | under | 0.0 / 0.0 / w21 | 1.00 · 0.96 | needs Encampment | 100/0/0/0/0 | formula |  |
 | **Forward Observers III** (`Forward Observers III`) | card | 0.0 | 2–6 | under | 0.1 / 0.0 / w34 | 1.00 · 0.88 | needs Lookout | 100/0/0/0/0 | formula |  |
-| **Power Projection I** (`Power Projection I`) | card | 0.0 | 2–6 | under | -0.3 / 0.0 / w45 | 1.00 · 0.26 | needs Obelisk | 100/0/0/0/0 | formula |  |
-| **Power Projection II** (`Power Projection II`) | card | 0.0 | 2–6 | under | -0.3 / 0.0 / w45 | 1.00 · 0.26 | needs Obelisk | 100/0/0/0/0 | formula |  |
-| **Power Projection III** (`Power Projection III`) | card | 0.0 | 2–6 | under | -0.3 / 0.0 / w45 | 1.00 · 0.26 | needs Obelisk | 100/0/0/0/0 | formula |  |
 | **Monster Watch II** (`Monster Watch II`) | card | 0.0 | 2–6 | under | 0.1 / 0.0 / w34 | 1.00 · 0.92 | needs Lookout | 100/0/0/0/0 | formula |  |
 | **Deep Freeze II** (`Deep Freeze II`) | card | 0.0 | 2–6 | under | 0.0 / 0.0 / w20 | 1.00 · 0.83 | needs Frost Keep | 0/100/0/0/0 | formula |  |
 | **Deep Freeze III** (`Deep Freeze III`) | card | 0.0 | 2–6 | under | 0.0 / 0.0 / w20 | 1.00 · 0.83 | needs Frost Keep | 0/100/0/0/0 | formula |  |
 | **Concussive Shells I** (`Concussive Shells I`) | card | 0.0 | 2–6 | under | 0.0 / 0.0 / w10 | 1.00 · 0.83 | needs Mortar | 100/0/0/0/0 | formula |  |
 | **Excitation I** (`Excitation I`) | card | 0.0 | 2–6 | under | 0.0 / 0.0 / w45 | 1.00 · 0.90 | needs Particle Cannon | 100/0/0/0/0 | formula |  |
-| **Heavy Particles I** (`Heavy Particles I`) | card | 0.0 | 2–6 | under | 0.0 / 0.0 / w45 | 1.00 · 0.89 | needs Particle Cannon | 100/0/0/0/0 | formula |  |
+| **Heavy Particles I** (`Heavy Particles I`) | card | 0.0 | 2–6 | under | 0.0 / 0.0 / w45 | 1.00 · 0.90 | needs Particle Cannon | 100/0/0/0/0 | formula |  |
 | **Revenant III** (`Revenant III`) | card | 0.0 | 2–6 | under | 0.0 / 0.0 / w45 | 1.00 · 0.63 | needs Monument | 100/0/0/0/0 | formula |  |
-| **Antimatter II** (`Antimatter II`) | card | 0.0 | 2–6 | under | 0.0 / 0.0 / w45 | 1.00 · 0.83 | needs Particle Cannon | 100/0/0/0/0 | formula |  |
+| **Power Projection I** (`Power Projection I`) | card | 0.0 | 2–6 | under | -0.3 / 0.0 / w45 | 1.00 · 0.27 | needs Obelisk | 100/0/0/0/0 | formula |  |
+| **Power Projection II** (`Power Projection II`) | card | 0.0 | 2–6 | under | -0.3 / 0.0 / w45 | 1.00 · 0.27 | needs Obelisk | 100/0/0/0/0 | formula |  |
+| **Power Projection III** (`Power Projection III`) | card | 0.0 | 2–6 | under | -0.3 / 0.0 / w45 | 1.00 · 0.27 | needs Obelisk | 100/0/0/0/0 | formula |  |
+| **Antimatter II** (`Antimatter II`) | card | 0.0 | 2–6 | under | 0.0 / 0.0 / w45 | 1.00 · 0.84 | needs Particle Cannon | 100/0/0/0/0 | formula |  |
 | **Night Watch II** (`Night Watch II`) | card | 0.0 | 2–6 | under | 0.1 / 0.0 / w34 | 1.00 · 0.85 | needs Lookout | 100/0/0/0/0 | formula |  |
 | **Forward Observers II** (`Forward Observers II`) | card | 0.0 | 2–6 | under | 0.0 / 0.0 / w34 | 1.00 · 0.88 | needs Lookout | 100/0/0/0/0 | formula |  |
 | **Honor I** (`Honor I`) | card | 0.0 | 2–6 | under | 0.0 / 0.0 / w45 | 1.00 · 0.64 | needs Monument | 100/0/0/0/0 | formula |  |
 | **Proximity Fuses I** (`Proximity Fuses I`) | card | 0.0 | 2–6 | under | 0.0 / 0.0 / w21 | 1.00 · 0.93 | needs Encampment | 100/0/0/0/0 | formula |  |
 | **Revenge I** (`Revenge I`) | card | 0.0 | 2–6 | under | 0.0 / 0.0 / w45 | 1.00 · 0.66 | needs Monument | 100/0/0/0/0 | formula |  |
-| **Revenant II** (`Revenant II`) | card | 0.0 | 2–6 | under | 0.0 / 0.0 / w45 | 1.00 · 0.63 | needs Monument | 100/0/0/0/0 | formula |  |
 | **Barbed Wire I** (`Barbed Wire I`) | card | 0.0 | 2–6 | under | 0.0 / 0.0 / w21 | 1.00 · 0.96 | needs Encampment | 100/0/0/0/0 | formula |  |
+| **Revenant II** (`Revenant II`) | card | 0.0 | 2–6 | under | 0.0 / 0.0 / w45 | 1.00 · 0.63 | needs Monument | 100/0/0/0/0 | formula |  |
 | **High Explosives III** (`High Explosives III`) | card | 0.0 | 2–6 | under | 0.0 / 0.0 / w38 | 1.00 · 0.95 | needs Encampment | 100/0/0/0/0 | formula |  |
 | **Monster Watch I** (`Monster Watch I`) | card | 0.0 | 2–6 | under | 0.0 / 0.0 / w34 | 1.00 · 0.92 | needs Lookout | 100/0/0/0/0 | formula |  |
 | **Ice Breaker II** (`Ice Breaker II`) | card | 0.0 | 2–6 | under | 0.0 / 0.0 / w20 | 0.20 · 0.86 | Mixed | 100/0/0/0/0 | formula |  |
 | **Ice Breaker III** (`Ice Breaker III`) | card | 0.0 | 2–6 | under | 0.0 / 0.0 / w20 | 0.20 · 0.86 | Mixed | 100/0/0/0/0 | formula |  |
-| **Antimatter I** (`Antimatter I`) | card | 0.0 | 2–6 | under | 0.0 / 0.0 / w45 | 1.00 · 0.83 | needs Particle Cannon | 100/0/0/0/0 | formula |  |
+| **Antimatter I** (`Antimatter I`) | card | 0.0 | 2–6 | under | 0.0 / 0.0 / w45 | 1.00 · 0.84 | needs Particle Cannon | 100/0/0/0/0 | formula |  |
 | **Night Watch I** (`Night Watch I`) | card | 0.0 | 2–6 | under | 0.0 / 0.0 / w34 | 1.00 · 0.85 | needs Lookout | 100/0/0/0/0 | formula |  |
 | **High Explosives II** (`High Explosives II`) | card | 0.0 | 2–6 | under | 0.0 / 0.0 / w38 | 1.00 · 0.95 | needs Encampment | 100/0/0/0/0 | formula |  |
 | **Forward Observers I** (`Forward Observers I`) | card | 0.0 | 2–6 | under | 0.0 / 0.0 / w34 | 1.00 · 0.88 | needs Lookout | 100/0/0/0/0 | formula |  |
-| **Desecrate II** (`Desecrate II`) | card | 0.0 | 2–6 | under | 0.0 / 0.0 / w45 | 1.00 · 0.46 | needs Monument | 100/0/0/0/0 | formula |  |
-| **Dismantle II** (`Dismantle II`) | card | 0.0 | 2–6 | under | 0.0 / 0.0 / w45 | 1.00 · 0.46 | needs Monument | 100/0/0/0/0 | formula |  |
-| **Slaughter II** (`Slaughter II`) | card | 0.0 | 2–6 | under | 0.0 / 0.0 / w45 | 1.00 · 0.46 | needs Monument | 100/0/0/0/0 | formula |  |
+| **Desecrate II** (`Desecrate II`) | card | 0.0 | 2–6 | under | 0.0 / 0.0 / w45 | 1.00 · 0.45 | needs Monument | 100/0/0/0/0 | formula |  |
+| **Dismantle II** (`Dismantle II`) | card | 0.0 | 2–6 | under | 0.0 / 0.0 / w45 | 1.00 · 0.45 | needs Monument | 100/0/0/0/0 | formula |  |
+| **Slaughter II** (`Slaughter II`) | card | 0.0 | 2–6 | under | 0.0 / 0.0 / w45 | 1.00 · 0.45 | needs Monument | 100/0/0/0/0 | formula |  |
 | **Revenant I** (`Revenant I`) | card | 0.0 | 2–6 | under | 0.0 / 0.0 / w45 | 1.00 · 0.63 | needs Monument | 100/0/0/0/0 | formula |  |
 | **High Explosives I** (`High Explosives I`) | card | 0.0 | 2–6 | under | 0.0 / 0.0 / w38 | 1.00 · 0.95 | needs Encampment | 100/0/0/0/0 | formula |  |
 | **Binoculars** (`Binoculars`) | card | 0.0 | 2–6 | under | 0.0 / 0.0 / w34 | 1.00 · 1.00 | needs Lookout | 0/0/0/0/0 | formula |  |
@@ -584,7 +599,7 @@ Budgets: cards 2–6, Common 12, Uncommon 18, Rare 24, Epic 30, Legendary 36, My
 | **No Man's Land I** (`No Man's Land I`) | card | 0.0 | 2–6 | under | 0.0 / 0.0 / w21 | 1.00 · 1.00 | needs Encampment | 0/0/0/0/0 | formula |  |
 | **No Man's Land II** (`No Man's Land II`) | card | 0.0 | 2–6 | under | 0.0 / 0.0 / w21 | 1.00 · 1.00 | needs Encampment | 0/0/0/0/0 | formula |  |
 | **No Man's Land III** (`No Man's Land III`) | card | 0.0 | 2–6 | under | 0.0 / 0.0 / w21 | 1.00 · 1.00 | needs Encampment | 0/0/0/0/0 | formula |  |
-| **Mana Bombs III** (`Mana Bombs III`) | card | -0.1 | 2–6 | under | 2.0 / -0.2 / w7 | 1.00 · 1.00 | needs Mortar | -100/0/0/0/0 | formula |  |
+| **Mana Bombs III** (`Mana Bombs III`) | card | -0.2 | 2–6 | under | 2.0 / -0.2 / w7 | 1.00 · 1.00 | needs Mortar | -100/0/0/0/0 | formula |  |
 | **Mana Bolts III** (`Mana Bolts III`) | card | -0.3 | 2–6 | under | 5.5 / -0.8 / w3 | 1.00 · 1.00 | needs Ballista | -100/0/0/0/0 | formula |  |
 | **Quickness I** (`Quickness I`) | card | -0.5 | 2–6 | under | -0.1 / -0.8 / w1 | 1.00 · 1.00 |  | 0/-100/0/0/0 | formula |  |
 | **Quickness II** (`Quickness II`) | card | -0.5 | 2–6 | under | -0.1 / -0.8 / w1 | 1.00 · 1.00 |  | 0/-100/0/0/0 | formula |  |
@@ -647,16 +662,16 @@ Budgets: cards 2–6, Common 12, Uncommon 18, Rare 24, Epic 30, Legendary 36, My
 | **Monster Shields XIV** (`Monster Shields XIV`) | card | -5.6 | 2–6 | under | -1.2 / -6.3 / w1 | 1.00 · 1.00 |  | -100/0/0/0/0 | formula |  |
 | **Speed V** (`Speed V`) | card | -5.7 | 2–6 | under | -5.7 / -5.4 / w36 | 1.00 · 1.00 |  | 0/-100/0/0/0 | formula |  |
 | **Speed VI** (`Speed VI`) | card | -5.7 | 2–6 | under | -5.7 / -5.4 / w36 | 1.00 · 1.00 |  | 0/-100/0/0/0 | formula |  |
-| **Monster Health IX** (`Monster Health IX`) | card | -6.1 | 2–6 | under | -4.7 / -6.1 / w1 | 1.00 · 1.00 |  | -100/0/0/0/0 | formula |  |
-| **Monster Health VII** (`Monster Health VII`) | card | -6.1 | 2–6 | under | -4.7 / -6.1 / w1 | 1.00 · 1.00 |  | -100/0/0/0/0 | formula |  |
-| **Monster Health VIII** (`Monster Health VIII`) | card | -6.1 | 2–6 | under | -4.7 / -6.1 / w1 | 1.00 · 1.00 |  | -100/0/0/0/0 | formula |  |
+| **Monster Health IX** (`Monster Health IX`) | card | -6.0 | 2–6 | under | -4.7 / -6.1 / w1 | 1.00 · 1.00 |  | -100/0/0/0/0 | formula |  |
+| **Monster Health VII** (`Monster Health VII`) | card | -6.0 | 2–6 | under | -4.7 / -6.1 / w1 | 1.00 · 1.00 |  | -100/0/0/0/0 | formula |  |
+| **Monster Health VIII** (`Monster Health VIII`) | card | -6.0 | 2–6 | under | -4.7 / -6.1 / w1 | 1.00 · 1.00 |  | -100/0/0/0/0 | formula |  |
 | **Frugal I** (`Frugal I`) | card | -7.0 | 2–6 | under | -5.9 / -3.6 / w45 | 1.00 · 1.00 |  | 0/0/-100/0/0 | formula |  |
 | **Frugal II** (`Frugal II`) | card | -7.0 | 2–6 | under | -5.9 / -3.6 / w45 | 1.00 · 1.00 |  | 0/0/-100/0/0 | formula |  |
-| **Speed VII** (`Speed VII`) | card | -7.5 | 2–6 | under | -7.5 / -7.2 / w36 | 1.00 · 1.00 |  | 0/-100/0/0/0 | formula |  |
-| **Speed VIII** (`Speed VIII`) | card | -7.5 | 2–6 | under | -7.5 / -7.2 / w36 | 1.00 · 1.00 |  | 0/-100/0/0/0 | formula |  |
-| **Monster Health X** (`Monster Health X`) | card | -8.1 | 2–6 | under | -6.9 / -8.1 / w1 | 1.00 · 1.00 |  | -100/0/0/0/0 | formula |  |
-| **Monster Health XI** (`Monster Health XI`) | card | -8.1 | 2–6 | under | -6.9 / -8.1 / w1 | 1.00 · 1.00 |  | -100/0/0/0/0 | formula |  |
-| **Monster Health XII** (`Monster Health XII`) | card | -8.1 | 2–6 | under | -6.9 / -8.1 / w1 | 1.00 · 1.00 |  | -100/0/0/0/0 | formula |  |
+| **Speed VII** (`Speed VII`) | card | -7.4 | 2–6 | under | -7.5 / -7.2 / w36 | 1.00 · 1.00 |  | 0/-100/0/0/0 | formula |  |
+| **Speed VIII** (`Speed VIII`) | card | -7.4 | 2–6 | under | -7.5 / -7.2 / w36 | 1.00 · 1.00 |  | 0/-100/0/0/0 | formula |  |
+| **Monster Health X** (`Monster Health X`) | card | -8.1 | 2–6 | under | -6.8 / -8.1 / w1 | 1.00 · 1.00 |  | -100/0/0/0/0 | formula |  |
+| **Monster Health XI** (`Monster Health XI`) | card | -8.1 | 2–6 | under | -6.8 / -8.1 / w1 | 1.00 · 1.00 |  | -100/0/0/0/0 | formula |  |
+| **Monster Health XII** (`Monster Health XII`) | card | -8.1 | 2–6 | under | -6.8 / -8.1 / w1 | 1.00 · 1.00 |  | -100/0/0/0/0 | formula |  |
 | **Speed IX** (`Speed IX`) | card | -9.2 | 2–6 | under | -9.2 / -8.8 / w36 | 1.00 · 1.00 |  | 0/-100/0/0/0 | formula |  |
 | **Speed X** (`Speed X`) | card | -9.2 | 2–6 | under | -9.2 / -8.8 / w36 | 1.00 · 1.00 |  | 0/-100/0/0/0 | formula |  |
 | **Monster Health XIII** (`Monster Health XIII`) | card | -10.1 | 2–6 | under | -9.0 / -10.0 / w1 | 1.00 · 1.00 |  | -100/0/0/0/0 | formula |  |
@@ -669,26 +684,26 @@ Budgets: cards 2–6, Common 12, Uncommon 18, Rare 24, Epic 30, Legendary 36, My
 | **Monster Shields XVI** (`Monster Shields XVI`) | card | -10.8 | 2–6 | under | -2.4 / -12.3 / w1 | 1.00 · 1.00 |  | -100/0/0/0/0 | formula |  |
 | **Monster Shields XVII** (`Monster Shields XVII`) | card | -10.8 | 2–6 | under | -2.4 / -12.3 / w1 | 1.00 · 1.00 |  | -100/0/0/0/0 | formula |  |
 | **Monster Shields XVIII** (`Monster Shields XVIII`) | card | -10.8 | 2–6 | under | -2.4 / -12.3 / w1 | 1.00 · 1.00 |  | -100/0/0/0/0 | formula |  |
-| **Frugal III** (`Frugal III`) | card | -14.8 | 2–6 | under | -12.5 / -7.4 / w45 | 1.00 · 1.00 |  | 0/0/-100/0/0 | formula |  |
-| **Frugal IV** (`Frugal IV`) | card | -14.8 | 2–6 | under | -12.5 / -7.4 / w45 | 1.00 · 1.00 |  | 0/0/-100/0/0 | formula |  |
-| **Speed XI** (`Speed XI`) | card | -17.2 | 2–6 | under | -17.2 / -16.6 / w36 | 1.00 · 1.00 |  | 0/-100/0/0/0 | formula |  |
-| **Speed XII** (`Speed XII`) | card | -17.2 | 2–6 | under | -17.2 / -16.6 / w36 | 1.00 · 1.00 |  | 0/-100/0/0/0 | formula |  |
-| **Destruction I** (`Destruction I`) | card | -18.2 | 2–6 | under | -38.0 / -14.7 / w45 | 1.00 · 1.00 |  | 0/0/0/-100/0 | formula |  |
-| **Destruction II** (`Destruction II`) | card | -18.2 | 2–6 | under | -38.0 / -14.7 / w45 | 1.00 · 1.00 |  | 0/0/0/-100/0 | formula |  |
-| **Destruction III** (`Destruction III`) | card | -18.2 | 2–6 | under | -38.0 / -14.7 / w45 | 1.00 · 1.00 |  | 0/0/0/-100/0 | formula |  |
-| **Monster Health XV** (`Monster Health XV`) | card | -19.7 | 2–6 | under | -30.8 / -19.1 / w34 | 1.00 · 1.00 |  | -100/0/0/0/0 | formula |  |
-| **Monster Health XVI** (`Monster Health XVI`) | card | -19.7 | 2–6 | under | -30.8 / -19.1 / w34 | 1.00 · 1.00 |  | -100/0/0/0/0 | formula |  |
-| **Monster Health XVII** (`Monster Health XVII`) | card | -19.7 | 2–6 | under | -30.8 / -19.1 / w34 | 1.00 · 1.00 |  | -100/0/0/0/0 | formula |  |
-| **Monster Health XVIII** (`Monster Health XVIII`) | card | -19.7 | 2–6 | under | -30.8 / -19.1 / w34 | 1.00 · 1.00 |  | -100/0/0/0/0 | formula |  |
+| **Frugal III** (`Frugal III`) | card | -14.8 | 2–6 | under | -12.6 / -7.4 / w45 | 1.00 · 1.00 |  | 0/0/-100/0/0 | formula |  |
+| **Frugal IV** (`Frugal IV`) | card | -14.8 | 2–6 | under | -12.6 / -7.4 / w45 | 1.00 · 1.00 |  | 0/0/-100/0/0 | formula |  |
+| **Destruction I** (`Destruction I`) | card | -15.1 | 2–6 | under | -26.9 / -14.3 / w45 | 1.00 · 1.00 |  | 0/0/0/-100/0 | formula |  |
+| **Destruction II** (`Destruction II`) | card | -15.1 | 2–6 | under | -26.9 / -14.3 / w45 | 1.00 · 1.00 |  | 0/0/0/-100/0 | formula |  |
+| **Destruction III** (`Destruction III`) | card | -15.1 | 2–6 | under | -26.9 / -14.3 / w45 | 1.00 · 1.00 |  | 0/0/0/-100/0 | formula |  |
+| **Speed XI** (`Speed XI`) | card | -17.1 | 2–6 | under | -17.2 / -16.6 / w36 | 1.00 · 1.00 |  | 0/-100/0/0/0 | formula |  |
+| **Speed XII** (`Speed XII`) | card | -17.1 | 2–6 | under | -17.2 / -16.6 / w36 | 1.00 · 1.00 |  | 0/-100/0/0/0 | formula |  |
+| **Monster Health XV** (`Monster Health XV`) | card | -19.6 | 2–6 | under | -30.7 / -19.1 / w34 | 1.00 · 1.00 |  | -100/0/0/0/0 | formula |  |
+| **Monster Health XVI** (`Monster Health XVI`) | card | -19.6 | 2–6 | under | -30.7 / -19.1 / w34 | 1.00 · 1.00 |  | -100/0/0/0/0 | formula |  |
+| **Monster Health XVII** (`Monster Health XVII`) | card | -19.6 | 2–6 | under | -30.7 / -19.1 / w34 | 1.00 · 1.00 |  | -100/0/0/0/0 | formula |  |
+| **Monster Health XVIII** (`Monster Health XVIII`) | card | -19.6 | 2–6 | under | -30.7 / -19.1 / w34 | 1.00 · 1.00 |  | -100/0/0/0/0 | formula |  |
 | **Monster Armor XIX** (`Monster Armor XIX`) | card | -19.9 | 2–6 | under | -10.4 / -22.9 / w1 | 1.00 · 1.00 |  | -100/0/0/0/0 | formula |  |
 | **Monster Armor XX** (`Monster Armor XX`) | card | -19.9 | 2–6 | under | -10.4 / -22.9 / w1 | 1.00 · 1.00 |  | -100/0/0/0/0 | formula |  |
 | **Monster Shields XIX** (`Monster Shields XIX`) | card | -20.3 | 2–6 | under | -4.4 / -23.1 / w1 | 1.00 · 1.00 |  | -100/0/0/0/0 | formula |  |
 | **Monster Shields XX** (`Monster Shields XX`) | card | -20.3 | 2–6 | under | -4.4 / -23.1 / w1 | 1.00 · 1.00 |  | -100/0/0/0/0 | formula |  |
 | **Frugal V** (`Frugal V`) | card | -23.7 | 2–6 | under | -20.5 / -11.4 / w45 | 1.00 · 1.00 |  | 0/0/-100/0/0 | formula |  |
 | **Frugal VI** (`Frugal VI`) | card | -23.7 | 2–6 | under | -20.5 / -11.4 / w45 | 1.00 · 1.00 |  | 0/0/-100/0/0 | formula |  |
-| **Speed XIII** (`Speed XIII`) | card | -24.2 | 2–6 | under | -24.2 / -23.5 / w36 | 1.00 · 1.00 |  | 0/-100/0/0/0 | formula |  |
-| **Speed XIV** (`Speed XIV`) | card | -24.2 | 2–6 | under | -24.2 / -23.5 / w36 | 1.00 · 1.00 |  | 0/-100/0/0/0 | formula |  |
-| **Speed XV** (`Speed XV`) | card | -30.4 | 2–6 | under | -30.5 / -29.7 / w4 | 1.00 · 1.00 |  | 0/-100/0/0/0 | formula |  |
+| **Speed XIII** (`Speed XIII`) | card | -24.1 | 2–6 | under | -24.2 / -23.5 / w36 | 1.00 · 1.00 |  | 0/-100/0/0/0 | formula |  |
+| **Speed XIV** (`Speed XIV`) | card | -24.1 | 2–6 | under | -24.2 / -23.5 / w36 | 1.00 · 1.00 |  | 0/-100/0/0/0 | formula |  |
+| **Speed XV** (`Speed XV`) | card | -30.3 | 2–6 | under | -30.4 / -29.6 / w4 | 1.00 · 1.00 |  | 0/-100/0/0/0 | formula |  |
 | **Monster Health XIX** (`Monster Health XIX`) | card | -35.9 | 2–6 | under | -48.0 / -35.2 / w34 | 1.00 · 1.00 |  | -100/0/0/0/0 | formula |  |
 | **Monster Health XX** (`Monster Health XX`) | card | -35.9 | 2–6 | under | -48.0 / -35.2 / w34 | 1.00 · 1.00 |  | -100/0/0/0/0 | formula |  |
 
@@ -699,14 +714,14 @@ Budgets: cards 2–6, Common 12, Uncommon 18, Rare 24, Epic 30, Legendary 36, My
 | Frost Keep | 4.3 | 9.2 | 1.2 | 1 |
 | Radar | 4.1 | 6.4 | 0.4 | 3 |
 | Flame Thrower | 3.9 | 6.1 | 0.7 | 3 |
-| Poison Sprayer | 3.6 | 5.4 | 0.7 | 3 |
+| Poison Sprayer | 3.6 | 5.5 | 0.7 | 3 |
 | Shredder | 3.2 | 5.9 | 0.5 | 2 |
 | Cannon | 2.0 | 4.1 | 0.3 | 3 |
 | Vampire Lair | 1.9 | 4.0 | 0.3 | 2 |
 | Obelisk | 1.5 | 3.7 | -0.1 | 3 |
 | Tesla Coil | 1.5 | 1.8 | 0.4 | 3 |
 | Ballista | 1.2 | 3.0 | 0.1 | 1 |
-| Monument | 0.9 | 1.3 | 0.2 | 3 |
+| Monument | 0.8 | 1.3 | 0.2 | 3 |
 | Mortar | 0.8 | 2.7 | 0.1 | 2 |
 | Particle Cannon | 0.7 | 1.4 | 0.1 | 3 |
 | Encampment | 0.2 | 0.4 | 0.0 | 3 |

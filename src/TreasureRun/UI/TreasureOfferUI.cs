@@ -21,6 +21,9 @@ namespace TreasureRun.UI
 
         public static bool IsShowing => current != null;
 
+        /// <summary>The treasures of the offer showing (empty when none), for the run recorder.</summary>
+        public static IReadOnlyList<TreasureDef> CurrentOffer => (IReadOnlyList<TreasureDef>)current ?? new TreasureDef[0];
+
         /// <summary>Offer size including Cartographer cards.</summary>
         public static int OfferSize => Mathf.Clamp(BaseOfferSize + CardCounters.Get(CustomCardIds.Cartographer), 1, 6);
 
@@ -93,6 +96,16 @@ namespace TreasureRun.UI
             cm.drawingCards = true;
 
             for (int i = 0; i < offer.Count; i++) CardPanel.StyleAsTreasure(cm, i, offer[i]);
+        }
+
+        /// <summary>Drops every pending offer and closes the open one without a pick (scenarios start from a clean panel).</summary>
+        public static void DismissAll()
+        {
+            pendingOffers.Clear();
+            pendingFixed.Clear();
+            if (current == null) return;
+            current = null;
+            if (CardManager.instance != null) CardPanel.FinishPick(CardManager.instance);
         }
 
         /// <summary>Called from the ActivateCard prefix while an offer is showing.</summary>

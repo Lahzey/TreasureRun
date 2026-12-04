@@ -32,7 +32,7 @@ Things known to need tuning, collected for M9 (content & balance). All numbers a
 | Icicle Cannon | 3x the keep's damage every 1.2 s, piercing everything on the line, plus the keep's slow (one icicle reaches the 60% slow cap). Measured 610 DPS over 4 stacked dummies at level 1-2. Range 6 instead of 2. | `IcicleCannonLogic.DamageFactor`, `BaseInterval`, `BaseRange` |
 | Cluster Munitions | 5 bomblets x 50% = 2.5x a shell's damage on the centre monster (measured 68 DPS vs. 92 expected when all 5 hit; vanilla Mortar about 33). More Bomblets adds +50% each, up to 5 cards. | `ClusterMunitionsLogic.DamageShare`, `RadiusShare`, `BombletsPerCard` |
 | Firing Line | Vanilla Cannon damage, but it fires all wave long, target or not, and its balls fly 1.75x faster and 3x its range. Its strength depends entirely on the aim; on a long straight it is very good. | `FiringLineLogic.BallSpeedFactor`, `TravelFactor` |
-| Hwacha | 20 rockets x 30% = 6x per volley, every 6 s, +30% burn per rocket; blast 0.6 around the landing point; minimum range 2. Rockets scatter over 1.5, so a single monster takes about a third of them (measured 53 DPS vs. about 67 for a vanilla Cannon); crowds take far more. The rocket count is a config value and the damage per rocket stays, so more rockets = more damage. | `HwachaLogic.DamageFactor`, `Burn`, `Scatter`, `BlastRadius`, `MinRange`, `IntervalFactor`, config `HwachaRockets` |
+| Hwacha | 20 rockets x 55% = 11x per volley, every 6 s, +30% burn per rocket; blast 0.7 around the landing point; minimum range 2. Rockets scatter over 1.5 (intended), so a single monster takes about 40% of them (about 2.2x a vanilla Cannon); crowds take up to all of them (5.5x). Was 30% rockets with 0.6 blast (measured 53 DPS vs. about 67 for a Cannon). The rocket count is a config value and the damage per rocket stays, so more rockets = more damage. | `HwachaLogic.DamageFactor`, `Burn`, `Scatter`, `BlastRadius`, `MinRange`, `IntervalFactor`, config `HwachaRockets` |
 | Magma Lobber | 4x damage in a 1.4 blast every 4 s, +100% burn on top of the Flame Thrower's 100%; range 8. The magma pool deals 20% of the shot's damage per second for 3.5 s to monsters in it, and adds burn worth the same. Not measured beyond "it hits and burns". | `MagmaLobberLogic` constants (`PoolBurnPerSecond`, pool times) |
 | **Bladestorm** | **Way too powerful** (playtest feedback). Likely causes: every blade hits every monster under it (not one target), so crowds on the ring take full damage each; range cards add blades at a fixed spacing, so damage grows with range on top of coverage; 100% bleed stacks per pass. Ideas: fewer blades or wider spacing, lower damage per pass, a cap on monsters hit per blade per pass, or bleed only on the first pass. Earlier notes: whole saw blades on one ring at the range edge (3 at base range), 75% damage per pass with the Shredder's 100% bleed. A monster under the ring takes about 1.2 passes/s (about 0.9x the Shredder's damage per second); monsters close to the tower are never hit. Range adds blades at a fixed spacing (2.5), so range cards scale it. | `BladestormLogic.DamageFactor`, `BaseRevsPerSecond`, `BladeSpacing`, `BladeDiameter` |
 | **Beam Cannon** | 1.3x vanilla DPS for 1.6x mana (measured 257 vs. 227 for the vanilla cannon on a dummy, 3.3 vs. 2.0 mana/s). **Risk:** the beam hits 10 times a second with a base damage of about 1, so flat per-hit bonuses (+X damage per hit, per-hit procs like Static Arc or Hemorrhage) apply about 50x as often as on a vanilla shot. | `BeamCannonLogic.TicksPerSecond`, `DpsFactor`, `ManaFactor` |
@@ -150,3 +150,105 @@ The balance report is regenerated with it: 36 items over budget and 470 under (3
   - The rune on a War Blimp's Radar powers the Radar's planes and the deck's tower, two towers for one rune (not in the rating).
   - Several lanes: the size is fixed at the lane share when its first wave starts; later splits elsewhere don't change it.
 - **Uncalibrated:** `RuneTowerShare` 3, `KillShare` 1, `FillDelay` 4, `GoldFactor` 1.5.
+
+## Custom waves (M8.5)
+
+From W2 ([custom-waves-plan.md](custom-waves-plan.md) §12, [wave-report.md](wave-report.md)). The curve is computed, not measured: **B4 (the simulation) checks all of it**.
+
+- **The power curve's constants are estimates** (`Balance/RunPower.cs`):
+  - `HeldShare` 0.85 (from the treasures' mean timing breadth);
+  - `Axes` 6 (items add up within an axis, multiply across). This is the biggest lever: at wave 45, plain log-additive points would give ×61 instead of ×28, and 3 axes about ×15;
+  - `RampWaves` 3;
+  - `VanillaCardPick` 1.5 (the report's vanilla cards: median 0–1, mean −0.5, with many flat stat cards);
+  - the treasure budgets themselves (`Pools.Budget`), not the placeholder treasures' real points: today's treasures rate a mean of 15.4 against budgets of 12–36. If they stay under budget, the waves will be too hard.
+- **Pressure S(w)** (1.0 to wave 10, 1.25 at 45) is a hand curve. It should become "what a skilled player recovers" (situational discounts b^0.3, synergies) once B4 can measure that.
+- **1 lane meets the same waves with less power:** fewer boss chests (2 drops instead of 3.5), so P is 284 instead of 333 at wave 45 (×17 instead of ×28), while it plays at full density on one path. B4 has to show that 1 lane stays comfortable. If it doesn't, the fix is not per-lane waves (decided against) but e.g. more 1-lane boss drops.
+- **The framework's pool rate disagrees with the counted sources:** `Pools.TreasuresPerWave` is 0.25 (11 treasures by 45, also `ReferenceBoards.TreasuresOwned`), but the counted sources give 23 at 4 lanes and 19 at 1 lane. Meta items (`TreasureOptions`, `RarityUpgrade`) and per-treasure scaling (Hoarder) are therefore underrated. Decide in B4 whether `Pools` should follow `RunPower.Treasures`; it moves many ratings.
+- **Gold stays vanilla's** while toughness grows by F (×35 at 45): income per toughness falls behind on purpose. Check in W3 that economy items still feel worth taking late.
+- **Heals aren't scaled:** battle-cry heals stay flat in game while the stats count them scaled (a small overestimate of late healer waves).
+- **Variant checks the formulas can't make** (§12): Iron Line (armor) shows no variant difference; single-target boards aren't favoured by Giants and Colossi at 4 lanes; no variant is favoured by Shield Wall; Flank is read as density, not as lane coverage.
+- **Huge numbers late:** wave 41's colossi have about 21M toughness each, and the boss at 45 is ×35. Health stays within int range (clamped at int.MaxValue/4), but tower damage numbers and health bars at that scale are untested in play.
+
+### From the simulation (B4)
+
+From [sim-report.md](sim-report.md) and [sim-calibration.md](sim-calibration.md) (custom-waves-plan.md §13).
+- **Fixed (treasure pass): castle health units.** `GameManager.TakeDamage` takes `10 × damage`, so the base castle survives 10 leaks of 1; the framework counted 100. `BoardMods.MaxHealth` is now 10 (displayed points). Only survival items moved (Bulwark 13 → 52 before its retune, Sturdy Walls 4 → 25, Field Repairs 5 → 26, Retribution 25 → 76, Blood Pact 29 → 7).
+- **Vanilla's 4-lane waves come 4× as fast:** `SpawnManager.Spawn` releases 2 monsters a second *per spawn point*. The evaluator's 4-lane variant divides density by the lanes (right for the custom waves, which keep 2 a second in total), but vanilla's 4-lane waves keep 1-lane density per lane in a quarter of the time.
+- **The reference boards are too light late in absolute terms:** against vanilla's own waves (1 lane) the simulated board holds up to about wave 10, then falls short (headroom 0.5 at wave 15, where it can't kill the boss, and 0.5–0.9 to 45). The formulas use ratios only, so it never showed. Possible causes: invested gold, levels (1 + 0.45 a wave), the "modest" card bonuses, or towers levelling during a wave (the simulation has no XP). Recorded runs (B5) settle it.
+- **Key rounds out of line** (margin against vanilla, 1 lane / 4 lanes): Colossi 0.23 / 0.22, The Rush 0.47 / 0.45, The Horde 0.86 / 0.00 (unholdable at 4 lanes: throughput), Battering Rams 1.33 / 0.62, Flank 1.39 / 0.71. Tune in W3.
+- **Formulas against the simulation, on the variant boards:** the Rams don't favour the Cannon line (0.68 simulated, fit 1.79); Colossi favour damage over time (1.19, fit 0.70); The Rush favours no variant (area 0.65, fit 1.46). The simulation is calibrated for Ballistas and Mortars only.
+- **Tall boards collapse at 4 lanes** (few high-level towers can't cover four lanes): items judged on the Tall variant may be overrated for 4 lanes.
+- **The Arcane Spire** (already known as overtuned) caused the `scenario all` stall seen in W2. With 1 health, the first leak while its mana is empty ends the game, and the wave can never finish. Test launches now use the vanilla castle.
+
+## Treasure pass (M8.5, for the first recorded runs)
+
+Every general treasure now sits within ±25% of its rarity's budget in the current framework (docs/balance-report.md), except the two decided exceptions; the numbers are for recorded runs, not final design. In game, `scenario treasures` checks the new and reworked effects.
+- **Exceptions (decided):** Four-Leaf Clover (now Legendary, 14.9) and Prism of Ascendance (Legendary, 4.5). The framework can't value luck and rarity upgrades much higher, and there is little to tweak in them.
+- **Retuned** (effect and spec together): Whetstone +4 damage, Sturdy Walls +2/heal 2, Tithe Box 7 per tower, Scavenger +12, Cryo Conductor +2 per 15% slow, First Strike ×1.4, Keen Eye 20%, Bounty Board +3, Hemorrhage 150%, Hoarder 2% per treasure, Loan Shark 1800, Executioner ×3, Treasure Hoard 5 × level², Overkill +8% damage, Ricochet Bolts 2 bounces, Arcane Overflow ×1.75, Lightning Rod +80%, Supercapacitor ×5 / −30%, Veteran Training always (the extra level doesn't double again), Alchemist's Furnace +20, Golden Goblin 18%, Jackpot every 100th kill, Hex +3, Volatile Corpses 30%, Contagion 6, Glass Cannon +60%, Hivemind per 2 towers, Retribution 4%, Domino ×4, Legion +10% speed per neighbour and no damage penalty, Master of Elements 20%, Monolith 12% / 2.5%, Second Wind twice at full health, Infinity Engine +40%, Time Dilation 50%, Wingman +75% Radar speed, Druid Grove (Sapling Seeds 4 trees, Ironbark cap 16).
+- **Moved rarity:**
+  - Trophy Hunter Common → Epic; High Ground and Bulwark → Rare;
+  - Prodigy (level 10), Seeker Rounds and Witch's Brew (125% burn) → Common;
+  - Quick Study (cards every level), Fragmentation (full-strength fragments) and Wingman → Rare;
+  - Bigger Bombs (+200% damage) → Uncommon;
+  - Four-Leaf Clover → Legendary.
+- **Redesigned, because the framework values their old effect at almost nothing** (freezes, stun, slows near the castle and interest are tiny in it):
+  - Piggy Bank pays 7 × level gold per wave;
+  - Moat slows all monsters 20%;
+  - Permafrost and Frost Nova make every hit chill (+0.025 / +0.05 slow);
+  - Shatter: +25% damage on slowed or frozen;
+  - Thunderclap: +25% attack speed;
+  - Lucky Coin: +10% crit.
+  - Whether the framework undervalues freeze and stun is itself an open question for B4.
+- **New placeholders** (`Treasures/Effects/PlaceholderTreasures.cs`, plain stat effects):
+  - Common: Sharpened Bolts, Oiled Gears, Spyglass, Armor Piercers, Shieldbreaker, Field Rations, Mana Well, War Chest;
+  - Uncommon: Quickdraw, Bloodletter, Tempered Steel, Iron Gate;
+  - Rare: Arsenal, Eagle Eye;
+  - Epic: Warlord's Banner.
+- **Pools** (general, without castle and ascension treasures): 21 Common, 14 Uncommon, 22 Rare, 9 Epic, 7 Legendary, 3 Mythical. A 4-lane run takes about 23 treasures, about 10 of them Common.
+- **Not done in this pass:**
+  - **Ascensions:** 19 under and 2 over (Icicle Cannon 59.5 and Firing Line 37 against 22). Their specs are proxies for mechanics the formulas can't model, so retuning them needs the simulation or measured scenarios rather than the formulas.
+  - **The Siege Workshop's castle treasures:** hand estimates at 10–18 against 18–36 budgets. They need the castle cannon modelled (as a fixed source, like the Lightning Trap) before they can be judged.
+
+## First playtest (2026-11-30, two 1-lane runs, lost at waves 8 and 6)
+Changes in custom-waves-plan.md §16. Still open:
+- **1-lane waves 17, 18, 20 and 25** stay below vanilla in the simulation (margins 0.66, 0.87, 0.89, 0.72): 17 and 18 are mostly fast, shielded Witches (tier 2, class 1) and Cyclopes. W3.
+- **Houses** count a tower as a protector only at exactly the same height (vanilla `Tower.CheckForHouse`, |Δy| ≤ 0.001). Not a mod bug; a treasure or card could relax it if hills make houses too hard to use.
+- **The skill tree is ignored in a Treasure Run**: since the second playtest the starting kit stands in for it (§17 of the plan).
+
+## Second playtest (2026-11-30): starting kit
+Changes in custom-waves-plan.md §17. Open:
+- **Is the kit enough?** The bot is too weak to tell (no economy buildings, random cards); a human playtest decides. Levers if not: kill gold (the bot's best single lever), the ease, more starting offers.
+- **The 4-lane Horde** stays impossible in the simulation; spreading it breaks its area-damage identity in the formulas (fit 1.00–1.03 at 13–21 s).
+- **Survival items rate lower** with the kit's castle of 20 (BoardMods.MaxHealth); check Sturdy Walls, Iron Gate, Field Rations and Bulwark against their budgets in the next report.
+
+## Third playtest (2026-11-30): unlocks and gold
+Changes in custom-waves-plan.md §18. Open:
+- **Late gold sinks:** with unlocks every other level-up, check in the next runs whether gold still piles up late; if it does, all towers unlocked from the start is the user's fallback.
+- **The armored-group approximation:** the balance model counts Iron Line's 70%-armor goblins as stock ones; give `WaveModel` per-layer shares if armor checks matter to the variant fits.
+- **Survival items** still rate low against the castle of 20 (from §17).
+
+## Fourth playtest (2026-12-01): treasures
+Changes in custom-waves-plan.md §19. Open:
+- **Ballistas late:** the reference boards (`ReferenceBoards.cs`) have Ballistas at 7% of the mixed board by wave 40; the playtest had 41 of 78 towers and half the damage. The model therefore rates every Ballista treasure low late (Sharpened Bolts 6.7 against 12, Ricochet Bolts 19.4 against 24 after the cuts) although they carried the run. Recorded boards (B5) should replace the authored mixes; until then, judge Ballista items by playtests.
+- **Moat's share:** its spec assumes a third of the damage lands within 6 of the castle (`Spec.NearCastleShare`); measure it from recordings.
+- **Late gold:** 40,600 gold unspent at wave 39 (kill gold at vanilla levels late plus Jackpot). With weaker treasures the late waves should cost more; check again before touching the income.
+- **Chest bearers in the curve** are counted at the next boss, not when taken (the early waves stay as the playtest found them). Waves 16–25 at 1 lane are about 15% tougher than before; the bot's wall (17–22) is there.
+- **The bot can't finish 1 lane yet**, even with +5% damage a wave (+100% at wave 20). It is short of the playtester's economy (houses, buildings, 24 towers by wave 15 against its 17) and card synergies.
+- **Waves 17–19 at 1 lane** stay the bot's wall with a board like the playtester's (about 30 towers): wave 17 of tier-2 class 1 (14 Ghosts, 9 Cyclopes at ×1.5) and the Battering Rams. The simulation had 17 as the hardest 1-lane wave (margin 0.66) before. The 1-lane Horde still kills a bot with 3 low-level Mortars.
+- **Treasures still a little strong** (fifth playtest, after the cuts): the waves feel right. Next candidates: the treasures that made that run trivial (repeater, Warlord's Banner, Thunderclap, Trophy Hunter, Bounty Board).
+
+## Treasure buff pass (2026-12-04)
+The playtester finds 1-lane runs a bit too hard; the treasures owned in played runs averaged about 83% of their budgets. Weak items raised to budget, common combat items nudged about 15%:
+- **Ascensions:** Hwacha blast 0.6 → 0.7, rockets 30% → 55% (scatter back to 1.5 after a try at 1.0: the wide scatter is intended); Supercharge +50% for 2.5 s (was +30% for 1 s: now always on near a zapping coil); Beam Cannon 1.6x damage for 1.2x mana (was 1.3x / 1.6x); Cluster Munitions bomblets 70% damage, 60% radius (were 50% / 50%); Carpet Bomber bombs 4x (War Blimp's stay 3x). The Ascensions table above still quotes the old numbers and measurements.
+- **Weak items:** Bulwark 2 a wave, Field Rations every wave, Iron Gate +6, Sturdy Walls +4, Retribution 10% within 6, Bloodthirst +2% a kill, Triple Threat 2.5x, Hex of Frailty +4, Quick Study (text and spec now for the kit's level-up every 2 waves), Supercapacitor 15% slower, Lightning Rod +100%, Arsenal 25%, Tempered Steel 18%, Quickdraw 25%, Frost Nova 6.5% chill, Ironbark +2 a chop (cap 24).
+- **Combat nudge:** First Strike, Oiled Gears, Armor Piercers, Shieldbreaker, Permafrost, Keen Eye, Bloodletter, Hemorrhage, Eagle Eye, Executioner, Overkill, Shatter, Static Arc, Glass Cannon, Volatile Corpses, Master of Elements. Whetstone stays +4 (at +5 it rated 17.6 against a Common's 12).
+- Left alone: the economy items and the treasures that made the fifth playtest trivial (Repeater, Warlord's Banner, Thunderclap, Trophy Hunter, Bounty Board), Sharpened Bolts, Ricochet Bolts, Legion, Moat, Time Dilation, Hivemind, Strike Fighter, Nest of Bats, Icicle Cannon, War Blimp.
+
+**The audit's systematic findings (fix in the framework later):**
+- **Tower-specific items and ascensions** are rated on the Mixed board's small share of their tower, which under-rates Ballista and Mortar items and their ascensions. Rate them on a tower-focused board or on recorded boards.
+- **1-lane players field 40–86 towers**, far more than the reference boards: Hivemind, Tithe Box, Legion and Prodigy are under-rated.
+- **Meta pools are stale for a Treasure Run:** `CardsPerWave` 1/3 against the kit's 1/2; `TreasuresPerWave` 0.25 against 0.3–0.5 recorded; `RarityStep` 4 against the budget step of 6.
+- **Gold is valued as spent**, but players bank thousands: economy items are over-rated.
+- **Burst protection is under-valued** (absorbs, heals, safety nets against a single bad wave).
+- **RunRecorder records `interval` from vanilla rpm**, so stat-layer attack-speed changes don't show in recordings.
+- **Owned treasures in played runs averaged about 83% of budget.** Consider a report-only budget target rather than raising budgets: raising `Pools.Budget` would raise `RunPower` and with it the waves' toughness.

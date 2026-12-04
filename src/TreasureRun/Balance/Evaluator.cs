@@ -73,6 +73,9 @@ namespace TreasureRun.Balance
             return h;
         }
 
+        /// <summary>The wave a board faces, with its monster modifiers: vanilla's, or <see cref="Board.Faces"/>.</summary>
+        public static WaveStats WaveOf(Board b) => b.Faces != null ? WaveModel.WithMods(b.Faces, b.Mods.Monster) : WaveModel.Get(b.Wave, b.Mods.Monster);
+
         private static (double, double) Norm(int wave, BoardVariant v)
         {
             lock (norms)
@@ -87,7 +90,7 @@ namespace TreasureRun.Balance
 
         private static void Finish(Headroom h, Board b, double ks, double kb)
         {
-            WaveStats w = WaveModel.Get(b.Wave, b.Mods.Monster);
+            WaveStats w = WaveOf(b);
             double maxHp = b.Mods.MaxHealth * b.Mods.MaxHealthFactor;
             double allowed = maxHp * AverageHealth * LeakShare + b.Mods.HealPerWave + b.Mods.AbsorbPerWave;
             double share = w.CastleDamage > 0 ? Math.Min(0.8, allowed / w.CastleDamage) : 0;
@@ -99,7 +102,8 @@ namespace TreasureRun.Balance
                 : h.Stream;
         }
 
-        private struct Stats
+        /// <summary>A tower group's effective stats on a board (also the simulation's input, tests/TreasureRun.Tests/Sim).</summary>
+        public struct Stats
         {
             public TowerGroup G;
             public TowerInfo I;
@@ -113,7 +117,7 @@ namespace TreasureRun.Balance
         public static Headroom Raw(Board b)
         {
             BoardMods m = b.Mods;
-            WaveStats w = WaveModel.Get(b.Wave, m.Monster);
+            WaveStats w = WaveOf(b);
             var h = new Headroom();
             double total = Math.Max(1, w.Total);
             double[] share = { w.Health / total, w.Armor / total, w.Shield / total };
@@ -360,7 +364,7 @@ namespace TreasureRun.Balance
         private static double Luck(double p, bool reroll) => reroll ? 1 - (1 - p) * (1 - p) : p;
         private static double Clamp(double x, double a, double b) => Math.Max(a, Math.Min(b, x));
 
-        private static Stats StatsOf(Board b, TowerGroup g)
+        public static Stats StatsOf(Board b, TowerGroup g)
         {
             TowerInfo t = g.Info;
             TowerBonus x = g.Bonus, a = g.Fixed ? new TowerBonus() : b.All;

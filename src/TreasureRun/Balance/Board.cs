@@ -75,7 +75,8 @@ namespace TreasureRun.Balance
         /// <summary>Share of the wave's hit points taken by other means (a POI's risen minions, monsters turned to gold).</summary>
         public double ExtraRemoved;
 
-        public double MaxHealth = 100, MaxHealthFactor = 1, HealPerWave, AbsorbPerWave;
+        /// <summary>Castle health in displayed points: vanilla's castle has 10 (GameManager.health / 10; a leak costs its damage).</summary>
+        public double MaxHealth = Core.StartingKitLogic.CastleHealth, MaxHealthFactor = 1, HealPerWave, AbsorbPerWave;
         /// <summary>Extra safety of the castle beyond its health (Second Wind: x1.5).</summary>
         public double SafetyFactor = 1;
         public double MaxMana, ManaRegen, ManaPerSecond, ManaPerKill;
@@ -101,6 +102,11 @@ namespace TreasureRun.Balance
         public int Wave;
         public BoardVariant Variant;
         public int Lanes = 1;
+        /// <summary>
+        /// The wave the board faces instead of vanilla's wave <see cref="Wave"/> (a custom wave's stats, for the variant
+        /// checks of docs/custom-waves-plan.md §6.2); null: vanilla's.
+        /// </summary>
+        public WaveStats Faces;
         public List<TowerGroup> Groups = new List<TowerGroup>();
         public BoardMods Mods = new BoardMods();
         /// <summary>Tower bonus for every tower (applied on top of each group's own).</summary>

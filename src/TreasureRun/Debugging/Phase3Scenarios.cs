@@ -535,6 +535,8 @@ namespace TreasureRun.Debugging
             c.Expect(grid.Pool.Base == sum, $"black hole base damage {grid.Pool.Base} = the cannons' {sum}");
 
             // Six dummies around a track spot (the wave ends at once without monsters on the map).
+            // A wave left running by an earlier scenario would bring monsters into the measurement: end it first.
+            yield return PoiScenarios.OpenButtons(c);
             var dummies = new List<Enemy>();
             for (int i = 0; i < 6; i++)
             {

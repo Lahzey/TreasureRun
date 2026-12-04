@@ -11,58 +11,73 @@ namespace TreasureRun.Treasures.Effects
     {
         private const string BulwarkLeftKey = "bulwark.left";
 
+        /// <summary>Ricochet Bolts: share of the hit each bounce deals (fourth playtest: 75% made Ballistas carry late games).</summary>
+        public const float RicochetShare = 0.5f;
+
+        /// <summary>Legion: attack speed per other tower within 3 range; damage per tower owned, up to a cap.</summary>
+        public const float LegionSpeed = 0.08f, LegionDamagePerTower = 0.005f, LegionDamageCap = 0.25f;
+
+        /// <summary>Moat: monsters this close to the castle (ground distance) take this much more damage.</summary>
+        public const float MoatRange = 6f, MoatBonus = 0.5f;
+
+        /// <summary>Whether a monster is inside the Moat's ring round the castle.</summary>
+        internal static bool InMoat(Enemy e)
+        {
+            Vector3 d = e.transform.position - GameHelpers.CastlePosition;
+            return d.x * d.x + d.z * d.z <= MoatRange * MoatRange;
+        }
+
         public static void Register()
         {
             // ----- Uncommon -----
-            Add("prodigy", "Prodigy", Rarity.Uncommon,
-                "Newly built towers start at level 3.", tags: new[] { "levels" });
-            Add("high_ground", "High Ground", Rarity.Uncommon,
+            Add("prodigy", "Prodigy", Rarity.Common,
+                "Newly built towers start at level 10.", tags: new[] { "levels" });
+            Add("high_ground", "High Ground", Rarity.Rare,
                 "Elevation bonuses to damage and range are doubled.", tags: new[] { "placement" });
             Add("hoarder", "Hoarder", Rarity.Uncommon,
-                "Towers deal 4% more damage for every treasure you own.", tags: new[] { "damage", "treasures" });
-            Add("seeker_rounds", "Seeker Rounds", Rarity.Uncommon,
+                "Towers deal 2% more damage for every treasure you own.", tags: new[] { "damage", "treasures" });
+            Add("seeker_rounds", "Seeker Rounds", Rarity.Common,
                 "Ballista bolts and biplane bullets home in on their target.", tags: new[] { "projectile", "ballista" });
             Add("moat", "Moat", Rarity.Uncommon,
-                "Enemies within 6 range of your castle are always slowed by at least 20%.", tags: new[] { "castle", "slow" });
-            Add("bulwark", "Bulwark", Rarity.Uncommon,
-                "Each wave, your castle ignores the first 3 damage it would take.", tags: new[] { "castle" });
+                $"Enemies within {MoatRange:0} range of your castle take {MoatBonus:0%} more damage.", tags: new[] { "castle", "damage" });
+            Add("bulwark", "Bulwark", Rarity.Rare,
+                "Each wave, your castle ignores the first 2 damage it would take.", tags: new[] { "castle" });
 
             // ----- Rare -----
             Add("veteran_training", "Veteran Training", Rarity.Rare,
-                "Whenever a tower gains a level, it has a 30% chance to gain another one.", tags: new[] { "levels", "proc" });
+                "Whenever a tower gains a level, it gains another one.", tags: new[] { "levels" });
             Add("lightning_rod", "Lightning Rod", Rarity.Rare,
-                "Towers within 2.5 range of a Tesla Coil attack 25% faster.", tags: new[] { "tesla", "placement" },
+                "Towers within 2.5 range of a Tesla Coil attack 100% faster.", tags: new[] { "tesla", "placement" },
                 available: Requires(TowerType.TeslaCoil));
             Add("supercapacitor", "Supercapacitor", Rarity.Rare,
-                "Tesla Coils attack 40% slower but deal triple damage.", tags: new[] { "tesla" },
+                "Tesla Coils attack 15% slower but deal 5x damage.", tags: new[] { "tesla" },
                 available: Requires(TowerType.TeslaCoil));
-            Add("bigger_bombs", "Bigger Bombs", Rarity.Rare,
-                "Mortars gain +50% blast radius and deal 25% more damage.", tags: new[] { "mortar" },
+            Add("bigger_bombs", "Bigger Bombs", Rarity.Uncommon,
+                "Mortars gain +50% blast radius and deal 200% more damage.", tags: new[] { "mortar" },
                 available: Requires(TowerType.Morter));
             Add("ricochet_bolts", "Ricochet Bolts", Rarity.Rare,
-                "Ballista hits bounce to the nearest other enemy within 3 range for 75% damage.", tags: new[] { "projectile", "ballista", "chain" });
+                $"Ballista hits bounce to the 2 nearest other enemies within 3 range for {RicochetShare:0%} damage.", tags: new[] { "projectile", "ballista", "chain" });
 
             // ----- Epic -----
-            Add("fragmentation", "Fragmentation", Rarity.Epic,
-                "Mortar shells burst into 3 extra blasts around the impact, each dealing half damage.", tags: new[] { "mortar", "projectile" },
+            Add("fragmentation", "Fragmentation", Rarity.Rare,
+                "Mortar shells burst into 3 extra blasts around the impact, each as large and as strong as the shell's own.", tags: new[] { "mortar", "projectile" },
                 available: Requires(TowerType.Morter));
-            Add("wingman", "Wingman", Rarity.Epic,
-                "Each Radar tower launches a second biplane.", tags: new[] { "radar", "plane" },
+            Add("wingman", "Wingman", Rarity.Rare,
+                "Each Radar tower launches a second biplane, and Radars attack 75% faster.", tags: new[] { "radar", "plane" },
                 available: Requires(TowerType.Radar));
             Add("retribution", "Retribution", Rarity.Epic,
-                "Whenever your castle takes damage, all enemies within 5 range of it take 15% of their maximum health.",
+                "Whenever your castle takes damage, all enemies within 6 range of it take 10% of their maximum health.",
                 tags: new[] { "castle" });
 
             // ----- Legendary: one big army or one big tower (mutually exclusive) -----
             Add("monolith", "Monolith", Rarity.Legendary,
-                "Towers deal 25% more damage and attack 5% faster for every tower fewer than 10 you own.",
+                "Towers deal 12% more damage and attack 2.5% faster for every tower fewer than 10 you own.",
                 tags: new[] { "few-towers" }, exclusionGroup: "army-size");
+            // Fourth playtest: Legion used to remove the price increases of additional towers, which with the Ballista's low
+            // base price meant an endless army for nothing; it now rewards a big army with damage instead.
             Add("legion", "Legion", Rarity.Legendary,
-                "Additional towers of a type no longer cost more. Towers attack 3% faster for every other tower within 3 range, but deal 15% less damage.",
-                (run, restoring) => { if (!restoring) RemovePriceIncreases(); },
-                new[] { "many-towers" }, exclusionGroup: "army-size");
-            // Selling Legion would raise the refunds of towers bought without price increases.
-            NoSale("legion", "Your towers were bought at its prices.");
+                $"Towers attack {LegionSpeed:0%} faster for every other tower within 3 range, and deal {LegionDamagePerTower:0.#%} more damage for every tower you own (up to {LegionDamageCap:0%}).",
+                tags: new[] { "many-towers" }, exclusionGroup: "army-size");
         }
 
         public static void Hook()
@@ -75,16 +90,17 @@ namespace TreasureRun.Treasures.Effects
                 GameEvents.TowerBuilt += OnTowerBuilt;
                 GameEvents.TowerLeveled += OnTowerLeveled;
                 GameEvents.CastleDamaged += OnCastleDamaged;
-                GameEvents.WaveStarted += _ => TreasureRunMode.Run?.SetCounter(BulwarkLeftKey, 3 * Count("bulwark"));
+                GameEvents.WaveStarted += _ => TreasureRunMode.Run?.SetCounter(BulwarkLeftKey, 2 * Count("bulwark"));
             };
 
             Combat.EnemyDamaged += r =>
             {
                 if (!TreasureRunMode.Active || r.Source != TowerType.Crossbow || !r.CanProc || !Has("ricochet_bolts")) return;
-                List<Enemy> near = Combat.NearestEnemies(r.Enemy.transform.position, 3f, 1, r.Enemy);
-                if (near.Count == 0) return;
-                Zap(r.Enemy.transform.position, near[0].transform.position, new Color(0.9f, 0.85f, 0.6f), 0.1f);
-                Combat.SecondaryHit(near[0], r.Source, Mathf.RoundToInt(r.BaseDamage * 0.75f), r.HealthMult, r.ArmorMult, r.ShieldMult);
+                foreach (Enemy next in Combat.NearestEnemies(r.Enemy.transform.position, 3f, 2, r.Enemy))
+                {
+                    Zap(r.Enemy.transform.position, next.transform.position, new Color(0.9f, 0.85f, 0.6f), 0.1f);
+                    Combat.SecondaryHit(next, r.Source, Mathf.RoundToInt(r.BaseDamage * RicochetShare), r.HealthMult, r.ArmorMult, r.ShieldMult);
+                }
             };
         }
 
@@ -99,22 +115,22 @@ namespace TreasureRun.Treasures.Effects
                 b.Flat(TowerStat.Range, height / 2f);
             }
 
-            if (Has("hoarder")) b.Percent(TowerStat.Damage, 0.04f * TreasureInventory.TotalOwned);
+            if (Has("hoarder")) b.Percent(TowerStat.Damage, 0.02f * TreasureInventory.TotalOwned);
 
             if (Has("monolith"))
             {
                 int missing = Mathf.Max(0, 10 - GameEvents.TowerCount);
-                b.Percent(TowerStat.Damage, 0.25f * missing);
-                b.Percent(TowerStat.AttackSpeed, 0.05f * missing);
+                b.Percent(TowerStat.Damage, 0.12f * missing);
+                b.Percent(TowerStat.AttackSpeed, 0.025f * missing);
             }
 
             if (Has("legion"))
             {
-                b.Multiply(TowerStat.Damage, 0.85f);
                 int neighbours = 0;
                 foreach (Tower other in GameEvents.Towers)
                     if (other != null && other != t && (other.transform.position - t.transform.position).sqrMagnitude <= 9f) neighbours++;
-                b.Percent(TowerStat.AttackSpeed, 0.03f * neighbours);
+                b.Percent(TowerStat.AttackSpeed, LegionSpeed * neighbours);
+                b.Percent(TowerStat.Damage, Mathf.Min(LegionDamageCap, LegionDamagePerTower * GameEvents.TowerCount));
             }
 
             if (Has("lightning_rod") && t.towerType != TowerType.TeslaCoil)
@@ -123,38 +139,46 @@ namespace TreasureRun.Treasures.Effects
                     if (other != null && other.towerType == TowerType.TeslaCoil
                         && (other.transform.position - t.transform.position).sqrMagnitude <= 6.25f)
                     {
-                        b.Percent(TowerStat.AttackSpeed, 0.25f);
+                        b.Percent(TowerStat.AttackSpeed, 1f);
                         break;
                     }
             }
 
             if (Has("supercapacitor") && t.towerType == TowerType.TeslaCoil)
             {
-                b.Multiply(TowerStat.Damage, 3f);
-                b.Multiply(TowerStat.AttackSpeed, 0.6f);
+                b.Multiply(TowerStat.Damage, 5f);
+                b.Multiply(TowerStat.AttackSpeed, 0.85f);
             }
 
             if (Has("bigger_bombs") && t.towerType == TowerType.Morter)
             {
                 b.Percent(TowerStat.BlastRadius, 0.5f);
-                b.Percent(TowerStat.Damage, 0.25f);
+                b.Percent(TowerStat.Damage, 2f);
             }
+
+            if (Has("wingman") && t.towerType == TowerType.Radar) b.Percent(TowerStat.AttackSpeed, 0.75f);
         }
 
         private static void OnTowerBuilt(Tower t)
         {
             if (!Has("prodigy") || t == null) return;
-            for (int i = 0; i < 2; i++) GrantLevel(t, i);
+            for (int i = 0; i < 9; i++) GrantLevel(t, i);
             t.SetStats();
         }
 
+        private static bool doubling;
+
         private static void OnTowerLeveled(Tower t)
         {
-            if (!Has("veteran_training") || t == null) return;
-            if (!Luck.Check(LuckCategory.Proc, 0.3f)) return;
-            GrantLevel(t, t.level);
-            t.SetStats();
-            t.LevelUpText(); // may chain (GameEventPatches limits the depth)
+            if (!Has("veteran_training") || t == null || doubling) return;
+            doubling = true; // the extra level doesn't double again
+            try
+            {
+                GrantLevel(t, t.level);
+                t.SetStats();
+                t.LevelUpText();
+            }
+            finally { doubling = false; }
         }
 
         /// <summary>Same bookkeeping as a vanilla level-up; the damage type rotates health → armor → shield.</summary>
@@ -175,19 +199,8 @@ namespace TreasureRun.Treasures.Effects
             if (!Has("retribution")) return;
             Vector3 castle = GameHelpers.CastlePosition;
             Boom(castle + Vector3.up, 1.5f);
-            foreach (Enemy e in Combat.EnemiesInRadius(castle, 5f))
-                Combat.TrueDamage(e, Mathf.Max(1, Mathf.RoundToInt(Combat.MaxHp(e) * 0.15f)));
-        }
-
-        private static void RemovePriceIncreases()
-        {
-            foreach (TowerFlyweight fw in Object.FindObjectsOfType<TowerFlyweight>())
-            {
-                fw.priceIncrease = 0;
-                fw.currentPrice = fw.basePrice;
-                fw.sellPrice = fw.basePrice;
-                if (fw.myBuildButton != null) fw.myBuildButton.UpdatePriceText();
-            }
+            foreach (Enemy e in Combat.EnemiesInRadius(castle, 6f))
+                Combat.TrueDamage(e, Mathf.Max(1, Mathf.RoundToInt(Combat.MaxHp(e) * 0.1f)));
         }
 
         /// <summary>Bulwark: called from the GameManager.TakeDamage prefix; returns the damage that gets through.</summary>
@@ -201,20 +214,6 @@ namespace TreasureRun.Treasures.Effects
             run.SetCounter(BulwarkLeftKey, left - absorbed);
             GameHelpers.FloatingText(CastleTop, $"BLOCKED {absorbed}", "Grey");
             return damage - absorbed;
-        }
-
-        // ----- Moat (ticked by TreasureTicker) -----
-        internal static void TickMoat()
-        {
-            if (!Has("moat") || SpawnManager.instance == null) return;
-            Vector3 castle = GameHelpers.CastlePosition;
-            foreach (Enemy e in SpawnManager.instance.currentEnemies)
-            {
-                if (e == null || e.slowImmune) continue;
-                Vector3 d = e.transform.position - castle;
-                d.y = 0f;
-                if (d.sqrMagnitude <= 36f && e.currentSlowPercentage < 0.2f) e.currentSlowPercentage = 0.2f;
-            }
         }
 
         // ----- Wingman: second biplane per Radar tower -----
@@ -273,12 +272,12 @@ namespace TreasureRun.Treasures.Effects
             {
                 float angle = i * 120f + Random.Range(-20f, 20f);
                 Vector3 pos = center + Quaternion.Euler(0f, angle, 0f) * Vector3.forward * radius;
-                Boom(pos, 0.5f);
-                foreach (Collider c in Physics.OverlapSphere(pos, radius * 0.6f, shell.layersAffectedByBlast, QueryTriggerInteraction.Collide))
+                Boom(pos, 0.7f);
+                foreach (Collider c in Physics.OverlapSphere(pos, radius, shell.layersAffectedByBlast, QueryTriggerInteraction.Collide))
                 {
                     Enemy e = c.GetComponent<Enemy>();
                     if (e != null)
-                        Combat.SecondaryHit(e, shell.shotBy, shell.damage / 2, shell.healthDamage, shell.armorDamage, shell.shieldDamage,
+                        Combat.SecondaryHit(e, shell.shotBy, shell.damage, shell.healthDamage, shell.armorDamage, shell.shieldDamage,
                                             shell.slowPercent, shell.bleedPercent, shell.burnPercent, shell.poisonPercent);
                 }
             }

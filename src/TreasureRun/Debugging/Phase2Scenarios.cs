@@ -201,6 +201,8 @@ namespace TreasureRun.Debugging
 
         public override IEnumerator Run(ScenarioContext c)
         {
+            // A wave left running by an earlier scenario would bring monsters into the measurement: end it first.
+            yield return PoiScenarios.OpenButtons(c);
             Vector3 spot = Phase2Scenarios.Spot(c, 5f);
             GameObject go = c.BuildNear("Shredder", spot, 1f, 3f);
             if (go == null) yield break;
@@ -234,6 +236,8 @@ namespace TreasureRun.Debugging
 
         public override IEnumerator Run(ScenarioContext c)
         {
+            // A wave left running by an earlier scenario would bring monsters into the measurement: end it first.
+            yield return PoiScenarios.OpenButtons(c);
             Phase1Scenarios.FillMana();
             Vector3 spot = Phase2Scenarios.Spot(c, 6f);
             GameObject go = c.BuildNear("ParticleCannon", spot, 3f, 6f);
@@ -254,8 +258,12 @@ namespace TreasureRun.Debugging
             int mana0 = rm.mana;
             float t0 = Time.time;
             yield return c.Wait(15f);
-            c.ExpectNear(m.PerSecond(TowerType.ParticleCannon), vanilla * BeamCannonLogic.DpsFactor, vanilla * 0.3f,
-                         $"beam DPS (1.3x the measured vanilla {vanilla:0.#}; crit chance {t.critChance:P0})");
+            // Six vanilla shots in 30 s are mostly crit luck: compare with vanilla's expected rate (damage x health
+            // multiplier per shot interval, x the average crit: 2x up to 50%, then 3x), the measured one for information.
+            float crit = t.critChance, p3 = Mathf.Clamp(crit - 0.5f, 0f, 0.5f), p2 = (1f - p3) * Mathf.Min(crit, 0.5f);
+            float expectedVanilla = t.damage * t.healthDamage / Mathf.Max(0.05f, t.rps) * (1f + p2 + 2f * p3);
+            c.ExpectNear(m.PerSecond(TowerType.ParticleCannon), expectedVanilla * BeamCannonLogic.DpsFactor, expectedVanilla * BeamCannonLogic.DpsFactor * 0.2f,
+                         $"beam DPS ({BeamCannonLogic.DpsFactor}x vanilla's expected {expectedVanilla:0.#}; measured vanilla {vanilla:0.#} in 6 shots; crit chance {crit:P0})");
             float manaPerSecond = (mana0 - rm.mana) / (Time.time - t0);
             c.Info($"mana per second {manaPerSecond:0.##} (vanilla {t.damage * t.finalManaConsumption / t.rps:0.##}, expected x{BeamCannonLogic.ManaFactor})");
             yield return Phase1Scenarios.Picture(c, go, "beam", 4f);

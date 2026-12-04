@@ -25,6 +25,7 @@ namespace TreasureRun.UI
                 if (template == null) return;
                 AddToggleRow(template, __instance.showConditionToggle, 1, "Loading animation", ModConfig.LoadingAnimation);
                 AddToggleRow(template, __instance.showConditionToggle, 2, "Shift-drag to build", ModConfig.DragToBuild);
+                AddToggleRow(template, __instance.showConditionToggle, 3, "Record runs", ModConfig.RecordingEnabled);
             }
             catch (Exception e)
             {

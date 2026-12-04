@@ -173,11 +173,24 @@ namespace TreasureRun.Debugging
             c.Expect(Object.FindObjectsOfType<Transform>().Any(x => x.name == "TR_" + WizardSpells.FireballModel), "the fireball is the Magma Lobber's ball");
             float flight = 0.55f + 0.05f * Vector3.Distance(t.Emitter(WizardSpell.Fireball), p0);
             yield return Slow(c, "fireball_flying", flight * 0.5f);
-            yield return Slow(c, "fireball_blast", flight * 0.5f + 0.08f);
-            yield return c.Wait(2.5f);
-            int fireExpected = WizardTowerLogic.FireballHealth * (WizardTowerLogic.FireballDamage(wave) + WizardTowerLogic.BurnTicks * WizardTowerLogic.BurnTick(wave));
+            float burnSeen = 0f;
+            for (float w = 0f; w < flight * 0.5f + 0.08f; w += Time.deltaTime)
+            {
+                foreach (Enemy e in group) if (e != null) burnSeen = Mathf.Max(burnSeen, e.burn);
+                yield return null;
+            }
+            yield return Slow(c, "fireball_blast", 0.02f);
+            foreach (Enemy e in group) if (e != null) burnSeen = Mathf.Max(burnSeen, e.burn);
+            int fireExpected = WizardTowerLogic.FireballHealth * Waves.CustomWaves.Scaled(WizardTowerLogic.FireballDamage(wave), wave);
+            int burnExpected = WizardTowerLogic.BurnOf(fireExpected);
+            c.Expect(burnSeen >= burnExpected - 3 && burnSeen <= burnExpected, $"the blast set a vanilla burn of half its damage ({burnSeen:0}, expected {burnExpected})");
             foreach (Enemy e in group)
-                if (e != null) c.Expect(big - e.health == fireExpected, $"the group took the blast and the burn: {big - e.health} (expected {fireExpected})");
+                if (e != null) c.Expect(e.burning, "it burns (the flame icon)");
+            yield return c.Wait(2.5f);
+            foreach (Enemy e in group)
+                if (e != null) c.Expect(big - e.health > fireExpected, $"the group took the blast and the burn ticks: {big - e.health} (blast {fireExpected})");
+            c.Expect(t.Record.Get("damage_Fireball") >= fireExpected * group.Count(e => e != null) && t.Record.Get("burn_Fireball") > 0,
+                     $"tracked per spell: fireball damage {t.Record.Get("damage_Fireball"):0}, burn {t.Record.Get("burn_Fireball"):0}");
             c.Expect(lone != null && lone.health == big, "the lone dummy away from the group wasn't hit");
             yield return Clear(c);
 
@@ -193,7 +206,7 @@ namespace TreasureRun.Debugging
             DevConsole.Execute($"zoom 3.2 {F(mid.x)} {F(mid.z)}");
             yield return Slow(c, "lightning", 0.27f);
             yield return c.Wait(0.3f);
-            int boltShield = WizardTowerLogic.LightningDamage(wave) * WizardTowerLogic.LightningShield;
+            int boltShield = Waves.CustomWaves.Scaled(WizardTowerLogic.LightningDamage(wave), wave) * WizardTowerLogic.LightningShield;
             c.Expect(shielded != null && big - shielded.shield == boltShield, $"it struck the shielded dummy for {boltShield} shield damage ({(shielded != null ? big - shielded.shield : -1)})");
             c.Expect(plain != null && plain.health == big, "not the one without a shield");
             yield return Clear(c);
@@ -213,7 +226,7 @@ namespace TreasureRun.Debugging
             t.Forced = WizardSpell.Lightning;
             t.TryCast();
             yield return c.Wait(0.9f);
-            int boltHealth = WizardTowerLogic.LightningDamage(wave) * WizardTowerLogic.LightningHealth;
+            int boltHealth = Waves.CustomWaves.Scaled(WizardTowerLogic.LightningDamage(wave), wave) * WizardTowerLogic.LightningHealth;
             c.Expect(boosted != null && big - boosted.health == boltHealth && boosted.burn == 0,
                      $"with {string.Join(", ", granted)}: still exactly {boltHealth} ({(boosted != null ? big - boosted.health : -1)}), no burn added");
             Enemy trapTarget = Dummy(c, path[3], big);
@@ -233,7 +246,7 @@ namespace TreasureRun.Debugging
             DevConsole.Execute($"zoom 3.2 {F(mid.x)} {F(mid.z)}");
             yield return Slow(c, "ice_spikes", 0.45f);
             yield return c.Wait(1f);
-            int iceExpected = WizardTowerLogic.IceDamage(wave) * WizardTowerLogic.IceMult;
+            int iceExpected = Waves.CustomWaves.Scaled(WizardTowerLogic.IceDamage(wave), wave) * WizardTowerLogic.IceMult;
             c.Expect(iced.All(e => e != null && big - e.health == iceExpected), $"each of the three took one spike ({iceExpected}): " +
                      string.Join(", ", iced.Select(e => e != null ? (big - e.health).ToString() : "-")));
             c.Expect(iced.All(e => e != null && e.currentSlowPercentage > 0.15f), $"and is slowed ({string.Join(", ", iced.Select(e => e != null ? F(e.currentSlowPercentage) : "-"))})");

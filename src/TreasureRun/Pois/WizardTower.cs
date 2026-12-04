@@ -254,14 +254,20 @@ namespace TreasureRun.Pois
         /// <summary>Counts what his spells did (for the popup and the dev console).</summary>
         internal void Count(string key, float amount = 1f) => Record?.Set(key, Record.Get(key) + amount);
 
-        /// <summary>A fixed hit from one of his spells, counted.</summary>
-        internal void Hit(Enemy e, int baseDamage, int h, int a, int s)
+        /// <summary>
+        /// A fixed hit from one of his spells, counted in total and per spell (<c>hits_</c>, <c>damage_</c>, <c>kills_</c>
+        /// + the spell; the run recording's wave_end carries them, for balancing). Returns the damage dealt.
+        /// </summary>
+        internal int Hit(Enemy e, int baseDamage, int h, int a, int s, WizardSpell spell)
         {
-            if (!Core.Combat.IsAlive(e)) return;
+            if (!Core.Combat.IsAlive(e)) return 0;
             int dealt = Core.Combat.FixedHit(e, baseDamage, h, a, s);
             Count("hits");
             Count("damage", dealt);
-            if (e == null || e.dead) Count("kills");
+            Count("hits_" + spell);
+            Count("damage_" + spell, dealt);
+            if (e == null || e.dead) { Count("kills"); Count("kills_" + spell); }
+            return dealt;
         }
     }
 }

@@ -79,9 +79,12 @@ namespace TreasureRun.Debugging
             yield return c.Wait(LizardNestLogic.SpawnSeconds(lizards) + 0.4f);
             List<NestCreature> out_ = NestCreature.Active.Where(x => x != null && x.Nest == n && x.Kind == NestCreatureKind.Lizard).ToList();
             c.Expect(n.LizardsOut == lizards && out_.Count == lizards, $"{lizards} lizards came out within {LizardNestLogic.SpawnSeconds(lizards):0.#} s ({n.LizardsOut}, {out_.Count} alive)");
-            float m = 1f + MonsterManager.instance.extraHealthPercentage;
-            bool stats = out_.All(x => x.Enemy.health == (int)(LizardNestLogic.LizardHealthAt(wave) * m)
-                                       && x.Enemy.armor == (int)(LizardNestLogic.LizardArmorAt(wave) * (1f + MonsterManager.instance.extraArmorPercentage))
+            // As vanilla's SetStats computes it, after the custom waves' stat factor (WaveSpawner).
+            double f = Waves.CustomWaves.StatFactorNow;
+            int Stat(int baseValue, float extra) => (int)((float)(int)System.Math.Round(baseValue * f) * (1f + extra));
+            float m = MonsterManager.instance.extraHealthPercentage;
+            bool stats = out_.All(x => x.Enemy.health == Stat(LizardNestLogic.LizardHealthAt(wave), m)
+                                       && x.Enemy.armor == Stat(LizardNestLogic.LizardArmorAt(wave), MonsterManager.instance.extraArmorPercentage)
                                        && x.Enemy.shield == 0 && Mathf.Approximately(x.Enemy.baseSpeed, LizardNestLogic.LizardSpeed)
                                        && x.Enemy.damageToTower == LizardNestLogic.LizardCastleDamage);
             c.Expect(stats, "the lizards' health, armor (no shield), speed and castle damage follow the wave");
@@ -129,7 +132,7 @@ namespace TreasureRun.Debugging
             Time.timeScale = 1f;
             List<NestCreature> hatch = Of(n, NestCreatureKind.Hatchling);
             c.Expect(hatch.Count - before == brood && n.BroodOut >= brood, $"{brood} hatchlings swarm out ({hatch.Count - before})");
-            bool hstats = hatch.All(x => x.Enemy.health == (int)(LizardNestLogic.HatchlingHealthAt(wave) * m) && x.Enemy.armor == 0 && x.Enemy.shield == 0
+            bool hstats = hatch.All(x => x.Enemy.health == Stat(LizardNestLogic.HatchlingHealthAt(wave), m) && x.Enemy.armor == 0 && x.Enemy.shield == 0
                                          && x.Enemy.baseSpeed > LizardNestLogic.HatchlingSpeed * 0.9f && x.Enemy.baseSpeed < LizardNestLogic.HatchlingSpeed * 1.1f);
             c.Expect(hstats, "the hatchlings are small, fast and squishy (health for the wave, no armor or shield)");
             float farthest = hatch.Select(x => Vector3.Distance(x.transform.position, at)).DefaultIfEmpty(0f).Max();

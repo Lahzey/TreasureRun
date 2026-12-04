@@ -165,3 +165,6 @@ Keys include:
 - **Monument:** works, but needs `0.25 × damage` mana per shot and does nothing without mana.
 - **Mana-cost cards:** the Tesla Coil, Obelisk, Flame Thrower, Poison Sprayer, Vampire Lair, Frost Keep and Encampment use the base `manaConsumptionRate`, so mana-cost cards don't change their cost (e.g. "Mana Cycling" does nothing). Full list of vanilla quirks: [reference/vanilla-towers.md](reference/vanilla-towers.md).
 - **Outside the game:** `Vector3`/`Mathf`/`Color` and game enums work in a plain .NET process; anything native (Random, Time, Debug.Log, Quaternion.Euler, GameObject, Physics) throws `SecurityException: ECall methods must be packaged into a system module`.
+
+## Vanilla quirk: percent mana regeneration needs the skill tree
+`ResourceManager.Update` adds `manaGen` and `manaMaxRegenPercent × maxMana` once a second, but counts its timer down only when `manaGen > 0` (the skill tree's Mana Generation 1–3). Without it, Sorcery cards (`ManaGenUpgradeCard`) and Mana Banks' percent regeneration never tick. A Treasure Run ignores the skill tree, so there it never worked; `Patches/ManaRegenPatches.cs` counts the timer down in that case too (every mode), and `scenario sorcery` checks it.

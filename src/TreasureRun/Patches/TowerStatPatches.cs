@@ -21,11 +21,11 @@ namespace TreasureRun.Patches
 
         internal static void Initialize()
         {
-            // Hivemind (placeholder treasure): +1 damage per 3 towers.
+            // Hivemind (placeholder treasure): +1 damage per 2 towers.
             StatLayer.Register("hivemind", (t, b) =>
             {
                 int n = TreasureInventory.CountOf("hivemind");
-                if (n > 0) b.Flat(TowerStat.Damage, n * (GameEvents.TowerCount / 3));
+                if (n > 0) b.Flat(TowerStat.Damage, n * (GameEvents.TowerCount / 2));
             });
 
             // Undivided Attention (card): +100% attack speed shared across all towers.

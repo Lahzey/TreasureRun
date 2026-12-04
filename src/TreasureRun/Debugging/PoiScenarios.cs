@@ -16,10 +16,19 @@ namespace TreasureRun.Debugging
         /// <summary>Lets the running wave end (killing everything) so the Expand buttons are open again.</summary>
         public static IEnumerator OpenButtons(ScenarioContext c)
         {
-            for (int i = 0; i < 16 && SpawnManager.instance.combat; i++)
+            // Up to 180 s of game time: a custom wave of many weak monsters streams for up to 150 s.
+            for (int i = 0; i < 120 && SpawnManager.instance.combat; i++)
             {
                 DevConsole.Execute("killall");
                 yield return c.Wait(1.5f);
+            }
+            if (SpawnManager.instance.combat)
+            {
+                // Still fighting: say what holds the wave (for scenario debugging).
+                DevConsole.Execute("waves state");
+                c.Info("the wave won't end; left: " + string.Join(", ", SpawnManager.instance.currentEnemies
+                    .Select(e => e == null ? "(destroyed)" : e.gameObject.name + (e.dead ? " (dead)" : ""))
+                    .GroupBy(x => x).Select(g => g.Count() + "x " + g.Key)));
             }
             // A level-up card draw or a treasure offer can come up a moment after the wave ends: pick until none is left.
             for (int i = 0; i < 8; i++)
@@ -188,7 +197,7 @@ namespace TreasureRun.Debugging
                 c.ExpectNear(strikes, 8f, 2f, $"{rate} mana/s: about 4 strikes a second");
                 c.Expect(hits >= strikes, "every strike hits the dummy in the centre");
                 c.ExpectNear(spent, 2f * rate - 4f, 6f, $"{rate} mana per second (minus 2/s regeneration)");
-                c.ExpectNear(damage / Mathf.Max(1f, hits), LightningTrapLogic.Damage(wave, rate), 1f, $"base damage per strike = Damage({wave}, {rate})");
+                c.ExpectNear(damage / Mathf.Max(1f, hits), Waves.CustomWaves.Scaled(LightningTrapLogic.Damage(wave, rate), wave), 1f, $"base damage per strike = Damage({wave}, {rate})");
                 if (rate == 15)
                 {
                     // Close-up, slowed down: arcs, bolts, sparks and the X-ray flash on the dummy.

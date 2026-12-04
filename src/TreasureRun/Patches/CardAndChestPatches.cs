@@ -22,18 +22,24 @@ namespace TreasureRun.Patches
             CardPanel.Capture(__instance);
             CardPool.Build(__instance);
             InventoryBar.Create(__instance);
+            WavePanel.Create(__instance);
             Voxels.ModelOverrides.ApplyAll();
         }
 
-        /// <summary>Opening a chest: one treasure offer per drop instead of one card draw per drop.</summary>
+        /// <summary>
+        /// Treasure offers a chest gives: one, whatever vanilla rolled (a boss's chest has 1 to 2 + lanes drops). Fourth
+        /// playtest: two or three treasures a boss were too many; the chest bearers of waves 5, 10, 20 and 30 make up for it.
+        /// </summary>
+        public const int OffersPerChest = 1;
+
+        /// <summary>Opening a chest: one treasure offer instead of one card draw per drop.</summary>
         [HarmonyPrefix, HarmonyPatch(typeof(TreasureUI), nameof(TreasureUI.Open))]
         private static bool TreasureUIOpenPrefix(TreasureUI __instance)
         {
             if (!TreasureRunMode.Active) return true;
 
             SFXManager.instance.PlaySound(Sound.CritBig, __instance.myChest.transform.position);
-            int drops = __instance.myChest.GetComponent<TreasureChest>().numberOfDrops;
-            for (int i = 0; i < drops; i++) TreasureOfferUI.RequestOffer();
+            for (int i = 0; i < OffersPerChest; i++) TreasureOfferUI.RequestOffer();
             __instance.Die();
             return false;
         }
@@ -80,9 +86,11 @@ namespace TreasureRun.Patches
 
         /// <summary>Vanilla card draws start from the vanilla look...</summary>
         [HarmonyPrefix, HarmonyPatch(typeof(CardManager), nameof(CardManager.DisplayCards))]
-        private static void DisplayCardsPrefix(CardManager __instance)
+        private static void DisplayCardsPrefix(CardManager __instance, int count)
         {
-            if (TreasureRunMode.Active) CardPanel.Restore(__instance);
+            if (!TreasureRunMode.Active) return;
+            CardPanel.Restore(__instance);
+            CardRules.BoostTowerUnlocks(__instance, count);
         }
 
         /// <summary>...then each slot rolls whether it becomes a treasure.</summary>
@@ -90,7 +98,9 @@ namespace TreasureRun.Patches
         private static void DisplayCardsPostfix(CardManager __instance, int count)
         {
             Balance.Game.BalanceOverlay.Cards(__instance, count);
-            if (TreasureRunMode.Active) LevelUpTreasureSlots.Roll(__instance, count);
+            // A blueprint's draw is unlocks only: no treasure slots (and none left over from the last level-up).
+            if (Waves.BlueprintOffer.Drawing) LevelUpTreasureSlots.Clear();
+            else if (TreasureRunMode.Active) LevelUpTreasureSlots.Roll(__instance, count);
         }
     }
 }

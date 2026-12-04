@@ -2,7 +2,7 @@
 
 **Purpose right now:** the treasures are mostly placeholders and get no balance changes yet. The framework exists so that the Points of Interest (M8) can be designed somewhat balanced from the start; the real balance pass is M9.
 
-**Status: steps B0–B3 built (M7.5). §13 says how it is built, what differs from this proposal and what is still uncalibrated. The report is [balance-report.md](balance-report.md). Next: B4 (the simulation) in M8, B5 (recorded boards) in M9.** Decisions are in §11.
+**Status: steps B0–B3 built (M7.5). §13 says how it is built, what differs from this proposal and what is still uncalibrated. The report is [balance-report.md](balance-report.md). Next: B4 (the simulation) in M8.5 together with the custom waves ([custom-waves-plan.md](custom-waves-plan.md)), B5 (recorded boards) in M9.** **Run recording** for B5 is built ([run-recording.md](run-recording.md)). **Castle health is in displayed points** since the treasure pass (`BoardMods.MaxHealth` 10, as vanilla's castle: a leak costs its damage, not a tenth of it). **B4, first version:** an offline simulation of whole waves on generated maps, calibrated against the game for Ballistas and Mortars (custom-waves-plan.md §13, [sim-report.md](sim-report.md)); its findings for the framework are in balance-todo.md. The custom waves added the Treasure Run power curve (`Balance/RunPower.cs`, from the reward sources) and `Board.Faces` (a board judged against a custom wave instead of vanilla's); see custom-waves-plan.md §12. Decisions are in §11.
 
 The goal is one common currency, **power points**, for everything you can gain in a run:
 - base towers and buildings;
@@ -437,7 +437,7 @@ Then:
 | **B1 Formulas** | atoms, evaluator, value curves and the 80th percentile, situational factor, authored reference boards and variants, report; base towers and vanilla cards (automatic translation); sanity checks | before M8 |
 | **B2 Specs** | specs for all treasures and ascensions (mostly one line each), hand estimates where formulas can't reach; coverage test | before M8 |
 | **B3 In game** | `balance <id>` command, offer overlay, measurement scenarios for the key constants | before M8 |
-| **B4 Simulation** | `SimWorld` towers, waves, leaks, economy; headroom by binary search; calibration of the formula constants; synergy table | **M8**, alongside the POIs |
+| **B4 Simulation** | `SimWorld` towers, waves, leaks, economy; headroom by binary search; calibration of the formula constants; synergy table | **M8.5**, together with the custom waves ([custom-waves-plan.md](custom-waves-plan.md) §7–8) |
 | **B5 Recordings** | run recorder, recorded boards replacing the authored ones, measured breadths | **M9**, final touches |
 
 B0–B3 give a usable report before M8, with formulas and hand estimates. B4 makes it trustworthy for the complex items. M9's balance pass then works from the report: fix the flagged items, tune the constants listed in `balance-todo.md`, re-run.

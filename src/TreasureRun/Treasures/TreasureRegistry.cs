@@ -34,11 +34,12 @@ namespace TreasureRun.Treasures
             Module("Build", BuildTreasures.Register);
             Module("Meta", MetaTreasures.Register);
             Module("Castle", CastleTreasures.Register);
+            Module("Placeholder", PlaceholderTreasures.Register); // simple stat treasures for the first recorded runs
             Module("Ascension", Ascensions.AscensionCatalog.RegisterAll);
 
             // Content tags used by castle bans (docs/content-rules.md).
             AddTags(Cards.ContentTags.KillGold, "scavenger", "bounty_board", "diverse_portfolio", "alchemists_furnace", "jackpot");
-            AddTags(Cards.ContentTags.CastleHealth, "sturdy_walls", "bulwark", "second_wind", "retribution");
+            AddTags(Cards.ContentTags.CastleHealth, "sturdy_walls", "bulwark", "second_wind", "retribution", "field_rations", "iron_gate");
 
             string counts = string.Join(", ", all.GroupBy(d => d.Rarity).OrderBy(g => g.Key).Select(g => $"{g.Key} {g.Count()}"));
             Plugin.Log.LogInfo($"Registered {all.Count} treasures ({counts}).");
@@ -72,6 +73,7 @@ namespace TreasureRun.Treasures
             BuildTreasures.Hook();
             MetaTreasures.Hook();
             CastleTreasures.Hook();
+            PlaceholderTreasures.Hook();
             Ascensions.AscensionCatalog.HookAll();
         }
     }

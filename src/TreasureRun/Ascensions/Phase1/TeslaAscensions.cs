@@ -89,7 +89,7 @@ namespace TreasureRun.Ascensions.Phase1
 
     /// <summary>
     /// Supercharge (Tesla Coil, Rare): each attack (vanilla zap unchanged) also gives every other tower in the coil's
-    /// range +30% attack speed for 1 s. A coil only refreshes its own buff; buffs of different coils stack
+    /// range +50% attack speed for 2.5 s. A coil only refreshes its own buff; buffs of different coils stack
     /// (<see cref="SuperchargeBuffs"/>). Applied through the stat layer, so planes, Frost Keeps and Encampments speed
     /// up too.
     /// </summary>
@@ -110,7 +110,7 @@ namespace TreasureRun.Ascensions.Phase1
                 Id = Id, Name = "Supercharge", TowerName = "Capacitor Coil", Rarity = Rarity.Rare, Kind = AscensionKind.Augment,
                 Target = AscensionTarget.TeslaCoil, Component = typeof(Supercharge), CardModel = "ascensions/tesla/supercharge",
                 Description = $"Each attack also gives the other towers in the coil's range +{SuperchargeBuffs.BonusPerCoil:P0} attack speed " +
-                              $"for {SuperchargeBuffs.Duration:0} s. Buffs from different coils stack.",
+                              $"for {SuperchargeBuffs.Duration:0.#} s. Buffs from different coils stack.",
             });
             StatLayer.Register("Supercharge", (tower, stats) =>
             {

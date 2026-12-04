@@ -115,12 +115,18 @@ namespace TreasureRun.Pois
         private static void Explode(WizardTower t, Vector3 at, int wave)
         {
             Vector3 ground = new Vector3(at.x, Mathf.Max(0.02f, at.y - 0.3f), at.z);
-            int damage = WizardTowerLogic.FireballDamage(wave), tick = WizardTowerLogic.BurnTick(wave);
+            int damage = Waves.CustomWaves.Scaled(WizardTowerLogic.FireballDamage(wave), wave);
             foreach (Enemy e in Combat.EnemiesInRadius(ground, WizardTowerLogic.FireballRadius))
             {
-                if (IsGoldified(e)) continue;
-                if (t != null) t.Hit(e, damage, WizardTowerLogic.FireballHealth, WizardTowerLogic.FireballArmor, WizardTowerLogic.FireballShield);
-                if (Combat.IsAlive(e)) WizardBurn.Apply(e, t, tick);
+                if (IsGoldified(e) || t == null) continue;
+                int dealt = t.Hit(e, damage, WizardTowerLogic.FireballHealth, WizardTowerLogic.FireballArmor, WizardTowerLogic.FireballShield, WizardSpell.Fireball);
+                // Vanilla burn, like a tower's with a 50% burn: the flame icon shows and it ticks as damage over time.
+                int burn = WizardTowerLogic.BurnOf(dealt);
+                if (Combat.IsAlive(e) && burn > 0 && !e.burnImmune)
+                {
+                    e.burn += burn;
+                    t.Count("burn_" + WizardSpell.Fireball, burn);
+                }
             }
             Bloom.Spawn(ground + Vector3.up * 0.35f, FireCore, 2.6f, 0.3f);
             Bloom.Spawn(ground + Vector3.up * 0.3f, Fire, 3.4f, 0.5f);
@@ -154,7 +160,7 @@ namespace TreasureRun.Pois
             Fx.Burst(hit, Spark, 22, 0.09f, 3f);
             GroundFlash.Spawn(new Vector3(hit.x, 0.03f, hit.z), Spark, 1.6f, 0.3f);
             SoundLibrary.PlayLoud(SoundThunder, hit, 0.9f, 9f);
-            t.Hit(e, WizardTowerLogic.LightningDamage(wave), WizardTowerLogic.LightningHealth, WizardTowerLogic.LightningArmor, WizardTowerLogic.LightningShield);
+            t.Hit(e, Waves.CustomWaves.Scaled(WizardTowerLogic.LightningDamage(wave), wave), WizardTowerLogic.LightningHealth, WizardTowerLogic.LightningArmor, WizardTowerLogic.LightningShield, WizardSpell.Lightning);
         }
 
         // ------------------------------------------------------------------ ice
@@ -166,7 +172,7 @@ namespace TreasureRun.Pois
             SoulFx.GlowBurst(at, Frost, 10, 1.6f, 0.3f, 0.45f, 0.2f);
             SoundLibrary.Play(SoundIceHit, at, 0.65f, 0.1f, 4);
             if (!Combat.IsAlive(e) || IsGoldified(e)) return;
-            if (t != null) t.Hit(e, WizardTowerLogic.IceDamage(wave), WizardTowerLogic.IceMult, WizardTowerLogic.IceMult, WizardTowerLogic.IceMult);
+            if (t != null) t.Hit(e, Waves.CustomWaves.Scaled(WizardTowerLogic.IceDamage(wave), wave), WizardTowerLogic.IceMult, WizardTowerLogic.IceMult, WizardTowerLogic.IceMult, WizardSpell.IceSpikes);
             if (Combat.IsAlive(e)) e.AddSlow(WizardTowerLogic.IceSlow);
         }
 
@@ -191,7 +197,7 @@ namespace TreasureRun.Pois
                 RisenMinion m = RisenMinion.Raise(k.Enemy, hp, null, isFixed: true);
                 if (m == null) return;
                 WizardTower owner = t;
-                m.OnDetonate = d => { if (owner != null) owner.Count("minion_damage", d); };
+                m.OnDetonate = d => { if (owner != null) { owner.Count("minion_damage", d); owner.Count("damage_" + WizardSpell.Necromancy, d); } };
                 t.Count("raised");
                 SoulFx.GlowBurst(k.Position + Vector3.up * 0.3f, Ghoul, 10, 1.2f, 0.18f, 0.6f, 0.4f);
                 return;
@@ -205,6 +211,8 @@ namespace TreasureRun.Pois
             if (!Combat.IsAlive(e)) { goldified.Remove(e); return; }
             GoldStatue statue = GoldStatue.Create(e);
             int before = ResourceManager.instance != null ? ResourceManager.instance.gold : 0;
+            // Its damage, for balancing: everything the monster had left when it turned to gold.
+            int left = Mathf.Max(0, e.health) + e.armor + e.shield;
             // Pure gold doesn't split or spawn anything; the wizard counts as one more tower type, like any hit.
             e.deathObjectSpawn = null;
             e.typesOfTowers.Add(TowerType.Global);
@@ -212,7 +220,13 @@ namespace TreasureRun.Pois
             goldified.Remove(e);
             int gained = ResourceManager.instance != null ? Mathf.Max(0, ResourceManager.instance.gold - before) : 0;
             int bonus = gained * (WizardTowerLogic.GoldifyFactor - 1);
-            if (t != null) t.Count("kills");
+            if (t != null)
+            {
+                t.Count("kills");
+                t.Count("kills_" + WizardSpell.Goldify);
+                t.Count("damage_" + WizardSpell.Goldify, left);
+                t.Count("gold_" + WizardSpell.Goldify, gained + bonus);
+            }
             SoundLibrary.PlayLoud(SoundGoldify, e.transform.position + Vector3.up * 0.3f, 0.9f, 9f);
             if (statue != null) statue.Init(t, bonus, gained + bonus);
             else Pay(t, e.transform.position, bonus, gained + bonus);
@@ -427,66 +441,6 @@ namespace TreasureRun.Pois
     }
 
     /// <summary>
-    /// The fireball's burn: <see cref="WizardTowerLogic.BurnTicks"/> fixed ticks over <see cref="WizardTowerLogic.BurnSeconds"/>
-    /// (not the vanilla burn, so no card or treasure changes it), with flames licking off the monster.
-    /// </summary>
-    internal sealed class WizardBurn : MonoBehaviour
-    {
-        private Enemy enemy;
-        private WizardTower owner;
-        private int tick, left;
-        private float timer;
-        private ParticleSystem flames;
-
-        public static void Apply(Enemy e, WizardTower owner, int tick)
-        {
-            WizardBurn b = e.GetComponent<WizardBurn>() ?? e.gameObject.AddComponent<WizardBurn>();
-            b.enemy = e;
-            b.owner = owner;
-            b.tick = Mathf.Max(b.left > 0 ? b.tick : 0, tick);
-            b.left = WizardTowerLogic.BurnTicks;
-            b.timer = WizardTowerLogic.BurnSeconds / WizardTowerLogic.BurnTicks;
-            if (b.flames == null)
-            {
-                b.flames = SoulFx.Particles("TR_WizardBurn", e.transform, WizardSpells.Fire, true);
-                b.flames.transform.localPosition = Vector3.up * 0.25f;
-                var main = b.flames.main;
-                main.startLifetime = new ParticleSystem.MinMaxCurve(0.25f, 0.45f);
-                main.startSpeed = new ParticleSystem.MinMaxCurve(0.3f, 0.7f);
-                main.startSize = new ParticleSystem.MinMaxCurve(0.08f, 0.16f);
-                var shape = b.flames.shape;
-                shape.shapeType = ParticleSystemShapeType.Sphere;
-                shape.radius = 0.15f;
-                var vel = b.flames.velocityOverLifetime;
-                vel.enabled = true;
-                vel.space = ParticleSystemSimulationSpace.World;
-                vel.y = new ParticleSystem.MinMaxCurve(0.6f);
-                vel.x = vel.z = new ParticleSystem.MinMaxCurve(0f);
-            }
-            var em = b.flames.emission;
-            em.rateOverTime = 26f;
-            if (!b.flames.isPlaying) b.flames.Play();
-        }
-
-        private void Update()
-        {
-            if (enemy == null || enemy.dead) { Destroy(this); return; }
-            if (left <= 0) return;
-            timer -= Time.deltaTime;
-            if (timer > 0f) return;
-            timer = WizardTowerLogic.BurnSeconds / WizardTowerLogic.BurnTicks;
-            left--;
-            if (owner != null) owner.Hit(enemy, tick, WizardTowerLogic.FireballHealth, WizardTowerLogic.FireballArmor, WizardTowerLogic.FireballShield);
-            else Combat.FixedHit(enemy, tick, WizardTowerLogic.FireballHealth, WizardTowerLogic.FireballArmor, WizardTowerLogic.FireballShield);
-            if (left <= 0 && flames != null)
-            {
-                var em = flames.emission;
-                em.rateOverTime = 0f;
-            }
-        }
-    }
-
-    /// <summary>
     /// The tornado: a funnel of wind and dust that drifts back up the path (towards where the monsters come from,
     /// <see cref="WizardTowerLogic.TornadoSpeed"/>) for <see cref="WizardTowerLogic.TornadoSeconds"/>. Monsters it touches
     /// (not bosses) are caught: they whirl round inside it, are carried back with it and take its damage 4 times a
@@ -511,7 +465,7 @@ namespace TreasureRun.Pois
             t.ahead = ahead;
             Waypoint[] back = ahead != null ? ahead.GetPreviousWaypoints() : new Waypoint[0];
             t.behind = back.Length > 0 ? back[Random.Range(0, back.Length)] : null;
-            t.tick = WizardTowerLogic.TornadoTick(wave);
+            t.tick = Waves.CustomWaves.Scaled(WizardTowerLogic.TornadoTick(wave), wave);
             t.Build();
             SoundLibrary.PlayLoud(WizardSpells.SoundTornado, go.transform.position + Vector3.up * 0.5f, 0.8f, 9f);
             if (owner != null) owner.Count("tornadoes");
@@ -611,7 +565,7 @@ namespace TreasureRun.Pois
                 tickTimer = 0.25f;
                 foreach (Enemy e in new List<Enemy>(caught.Keys))
                     if (Combat.IsAlive(e) && owner != null)
-                        owner.Hit(e, tick, WizardTowerLogic.TornadoMult, WizardTowerLogic.TornadoMult, WizardTowerLogic.TornadoMult);
+                        owner.Hit(e, tick, WizardTowerLogic.TornadoMult, WizardTowerLogic.TornadoMult, WizardTowerLogic.TornadoMult, WizardSpell.Tornado);
             }
         }
 

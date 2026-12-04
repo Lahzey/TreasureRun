@@ -20,10 +20,15 @@ namespace TreasureRun.Core
         public static ConfigEntry<string> DebugPreviewModels { get; private set; }
         public static ConfigEntry<bool> LoadingAnimation { get; private set; }
         public static ConfigEntry<bool> DragToBuild { get; private set; }
+        public static ConfigEntry<bool> SpeedButton { get; private set; }
+        public static ConfigEntry<UnityEngine.KeyCode> SpeedKey { get; private set; }
         public static ConfigEntry<int> HwachaRockets { get; private set; }
         public static ConfigEntry<bool> PoiEnabled { get; private set; }
         public static ConfigEntry<float> PoiOmenChance { get; private set; }
         public static ConfigEntry<bool> DebugPoiForce { get; private set; }
+        public static ConfigEntry<bool> CustomWaves { get; private set; }
+        public static ConfigEntry<bool> WavePreview { get; private set; }
+        public static ConfigEntry<bool> RecordingEnabled { get; private set; }
 
         /// <summary>The plugin's config file (for the dev console's <c>config</c> command).</summary>
         public static ConfigFile File { get; private set; }
@@ -38,6 +43,10 @@ namespace TreasureRun.Core
                 "In build mode, hold Shift and keep the left mouse button pressed after placing a tower to paint a line of " +
                 "the same tower or building over every free cell the cursor passes (one per cell, each at its usual price). " +
                 "Also in the in-game Options menu.");
+            SpeedButton = config.Bind("General", "SpeedButton", true,
+                "Show the game speed button (1x, 2x, 5x) at the bottom right of the game screen, in every mode.");
+            SpeedKey = config.Bind("General", "SpeedKey", UnityEngine.KeyCode.F,
+                "Key that cycles the game speed (1x, 2x, 5x), like the speed button.");
             HwachaRockets = config.Bind("Ascensions", "HwachaRockets", 20,
                 "Rockets per Hwacha volley (Cannon ascension). The damage per rocket stays the same, so more rockets = more damage.");
             PoiEnabled = config.Bind("PointsOfInterest", "Enabled", true,
@@ -47,6 +56,16 @@ namespace TreasureRun.Core
             PoiOmenChance = config.Bind("PointsOfInterest", "OmenChancePerButton", (float)Pois.PoiOddsLogic.OmenChance,
                 "Chance (0-1) that a new Expand button gets an omen. Rolled through luck (category POI). About 37 buttons a run " +
                 "become a section, so the default 4% gives about 1.5 POIs in a run to wave 45.");
+            CustomWaves = config.Bind("Waves", "Custom", true,
+                "Treasure Run: play the authored waves (docs/custom-waves-plan.md) instead of vanilla's random ones: fixed " +
+                "groups, named key rounds, the same waves in every lane mode. Off: vanilla waves. Endless (after wave 45) plays " +
+                "vanilla's generated waves, made tougher to match.");
+            WavePreview = config.Bind("Waves", "Preview", true,
+                "Treasure Run: show the next wave (its groups, a key round's name and warning) between waves. A development aid " +
+                "for now: like BTD6's rounds, the waves are meant to be learned, so it goes before release.");
+            RecordingEnabled = config.Bind("Recording", "Enabled", false,
+                "Records every game (normal and Treasure Run) to plugins/TreasureRun/recordings as JSON Lines: settings, board " +
+                "snapshots at each wave start, wave outcomes and picks. For balancing; no personal data (docs/run-recording.md).");
             DebugPoiForce = config.Bind("Debug", "PoiForce", false,
                 "Development: every new Expand button gets an omen (when a POI is available at the current wave).");
             ShowDevHud = config.Bind("Debug", "ShowDevHud", true,

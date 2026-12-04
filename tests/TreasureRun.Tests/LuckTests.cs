@@ -97,7 +97,7 @@ namespace TreasureRun.Tests
             var expected = new Dictionary<WizardSpell, double>
             {
                 [WizardSpell.Fireball] = 1, [WizardSpell.Lightning] = 1, [WizardSpell.IceSpikes] = 1,
-                [WizardSpell.Tornado] = 0.5, [WizardSpell.Necromancy] = 0.25, [WizardSpell.Goldify] = 0.1,
+                [WizardSpell.Tornado] = 0.5, [WizardSpell.Necromancy] = 0.25, [WizardSpell.Goldify] = 0.025,
             };
             foreach (var kv in expected) Assert.That(WizardTowerLogic.Weight(kv.Key), Is.EqualTo(kv.Value), kv.Key.ToString());
             Assert.That(WizardTowerLogic.Better(WizardSpell.Goldify, WizardSpell.Fireball), Is.GreaterThan(0), "the rarer is better");

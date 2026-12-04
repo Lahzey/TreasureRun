@@ -12,39 +12,39 @@ namespace TreasureRun.Treasures.Effects
         public static void Register()
         {
             Add("tithe_box", "Tithe Box", Rarity.Common,
-                "At the start of each wave, gain 5 gold for every tower you own.", tags: new[] { "economy", "many-towers" });
+                "At the start of each wave, gain 7 gold for every tower you own.", tags: new[] { "economy", "many-towers" });
 
             Add("scavenger", "Scavenger", Rarity.Common,
-                "Enemies killed by a critical hit drop +3 gold.", tags: new[] { "economy", "crit" });
+                "Enemies killed by a critical hit drop +12 gold.", tags: new[] { "economy", "crit" });
 
             Add("woodcutters_luck", "Woodcutter's Luck", Rarity.Common,
                 "Chopping a tree has a 15% chance to drop a treasure chest.", tags: new[] { "economy", "chests" });
 
-            Add("trophy_hunter", "Trophy Hunter", Rarity.Common,
+            Add("trophy_hunter", "Trophy Hunter", Rarity.Epic,
                 "Mini-bosses always drop a treasure chest.", tags: new[] { "chests" });
 
             Add("diverse_portfolio", "Diverse Portfolio", Rarity.Uncommon,
                 "Enemies drop +1 extra gold for every different tower type that damaged them.", tags: new[] { "economy", "variety" });
 
             Add("loan_shark", "Loan Shark", Rarity.Uncommon,
-                "Gain 1000 gold now. Repay 150 gold at the start of each of the next 10 waves (you can go into debt).",
+                "Gain 1800 gold now. Repay 150 gold at the start of each of the next 10 waves (you can go into debt).",
                 (run, restoring) =>
                 {
                     if (restoring) return;
                     run.SetCounter(LoanLeftKey, run.GetCounter(LoanLeftKey) + 10);
-                    Gold(1000, CastleTop, "loan");
+                    Gold(1800, CastleTop, "loan");
                 },
                 new[] { "economy", "risk" });
 
             Add("alchemists_furnace", "Alchemist's Furnace", Rarity.Rare,
-                "Burning enemies drop +4 gold on death. Poisoned enemies restore 2 mana on death.", tags: new[] { "economy", "burn", "poison" });
+                "Burning enemies drop +20 gold on death. Poisoned enemies restore 2 mana on death.", tags: new[] { "economy", "burn", "poison" });
 
             Add("golden_goblin", "Golden Goblin", Rarity.Rare,
-                "Each wave has a 35% chance to contain a golden goblin: a fast enemy that drops a treasure chest when killed.",
+                "Each wave has an 18% chance to contain a golden goblin: a fast enemy that drops a treasure chest when killed.",
                 tags: new[] { "chests" });
 
             Add("jackpot", "Jackpot", Rarity.Rare,
-                "Every 40th enemy killed drops 15 × level gold.", tags: new[] { "economy" });
+                "Every 100th enemy killed drops 15 × level gold.", tags: new[] { "economy" });
 
             NoSale("loan_shark", "Its gold was paid out when you took it.");
         }
@@ -55,7 +55,7 @@ namespace TreasureRun.Treasures.Effects
             {
                 GameEvents.WaveStarted += level =>
                 {
-                    if (Has("tithe_box")) Gold(5 * GameEvents.TowerCount * Count("tithe_box"), CastleTop, "tithe");
+                    if (Has("tithe_box")) Gold(7 * GameEvents.TowerCount * Count("tithe_box"), CastleTop, "tithe");
 
                     RunState run = TreasureRunMode.Run;
                     int left = run?.GetCounter(LoanLeftKey) ?? 0;
@@ -66,7 +66,7 @@ namespace TreasureRun.Treasures.Effects
                         GameHelpers.FloatingText(CastleTop + Vector3.up, "-150g loan", "Red");
                     }
 
-                    goblinPending = Has("golden_goblin") && Luck.Check(LuckCategory.GoldenGoblin, 0.35f);
+                    goblinPending = Has("golden_goblin") && Luck.Check(LuckCategory.GoldenGoblin, 0.18f);
                     goblinCountdown = Random.Range(3, 12);
                 };
             };
@@ -76,7 +76,7 @@ namespace TreasureRun.Treasures.Effects
                 if (!TreasureRunMode.Active) return;
                 Enemy e = k.Enemy;
 
-                if (k.WasCrit && Has("scavenger") && e.dropsGold) Gold(3 * Count("scavenger"), k.Position);
+                if (k.WasCrit && Has("scavenger") && e.dropsGold) Gold(12 * Count("scavenger"), k.Position);
 
                 if (Has("diverse_portfolio") && e.dropsGold)
                 {
@@ -86,11 +86,11 @@ namespace TreasureRun.Treasures.Effects
 
                 if (Has("alchemists_furnace"))
                 {
-                    if (e.burning) Gold(4, k.Position);
+                    if (e.burning) Gold(20, k.Position);
                     if (e.poisoned) ResourceManager.instance.AddMana(2);
                 }
 
-                if (Has("jackpot") && Combat.KillsThisRun % 40 == 0) Gold(15 * Level, k.Position, "JACKPOT");
+                if (Has("jackpot") && Combat.KillsThisRun % 100 == 0) Gold(15 * Level, k.Position, "JACKPOT");
             };
 
             Combat.EnemySpawned += e =>

@@ -68,6 +68,8 @@ namespace TreasureRun.Balance
             {
                 var d = new Dictionary<string, Monster>();
                 foreach (Monster m in All) d[m.Name] = m;
+                // The bearer waves' unique monsters (Waves/BearerLogic): not in any tier list, picked by name.
+                foreach (var b in Waves.BearerLogic.All) d[b.Name] = Waves.BearerLogic.ToMonster(b);
                 byName = d;
             }
             return name != null && byName.TryGetValue(name, out Monster r) ? r : null;

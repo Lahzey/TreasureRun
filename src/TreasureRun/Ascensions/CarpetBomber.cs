@@ -31,7 +31,7 @@ namespace TreasureRun.Ascensions
         public const float DropInterval = 0.2f;
         /// <summary>Seconds per new bomb = the Radar's seconds per shot × this (vanilla 700 rpm → ~0.86 s).</summary>
         public const float BombIntervalFactor = 10f;
-        public const float BombDamageFactor = 3f;
+        public const float BombDamageFactor = 4f;
         public const float BlastRadius = 0.9f;
         public const float Speed = 5.5f, TurnRate = 75f, Altitude = 4.2f;
         private const int MinBombsForRun = 8;

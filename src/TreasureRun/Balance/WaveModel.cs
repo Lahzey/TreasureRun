@@ -67,9 +67,11 @@ namespace TreasureRun.Balance
         }
 
         /// <summary>Wave with monster modifiers applied (health/armor/shield %, speed, castle damage, gold).</summary>
-        public static WaveStats Get(int wave, MonsterMods mods)
+        public static WaveStats Get(int wave, MonsterMods mods) => WithMods(Get(wave), mods);
+
+        /// <summary>A wave's stats with monster modifiers applied (health/armor/shield %, speed, castle damage, gold).</summary>
+        public static WaveStats WithMods(WaveStats b, MonsterMods mods)
         {
-            WaveStats b = Get(wave);
             if (mods.IsZero) return b;
             var s = b.Copy();
             s.Health *= 1 + mods.ExtraHealth; s.Armor *= 1 + mods.ExtraArmor; s.Shield *= 1 + mods.ExtraShield;
@@ -77,6 +79,20 @@ namespace TreasureRun.Balance
             s.Speed += mods.SpeedBonus; s.BossSpeed += mods.SpeedBonus;
             s.CastleDamage += mods.ExtraCastleDamage * s.Count;
             s.KillGold = Math.Max(0, s.KillGold + mods.ExtraGold * s.Count);
+            return s;
+        }
+
+        /// <summary>
+        /// The same wave with every monster's health, armor, shield and regeneration times <paramref name="factor"/>
+        /// (the custom waves' stat factor, Waves.WaveCurve.StatFactor).
+        /// </summary>
+        public static WaveStats Scale(WaveStats b, double factor)
+        {
+            if (Math.Abs(factor - 1) < 1e-12) return b;
+            var s = b.Copy();
+            s.Health *= factor; s.Armor *= factor; s.Shield *= factor;
+            s.BossHealth *= factor; s.BossArmor *= factor; s.BossShield *= factor;
+            s.RegenHealth *= factor; s.RegenArmor *= factor; s.RegenShield *= factor;
             return s;
         }
 
@@ -93,6 +109,36 @@ namespace TreasureRun.Balance
         {
             public double Count, Events, H, A, S, Speed, Castle, Gold, RH, RA, RS, IB, IU, IP, IS, Fort, Haste;
             public double BH, BA, BS, BSpeed, BCount;
+
+            /// <summary>Adds <paramref name="k"/> times another accumulation.</summary>
+            public void Add(Acc o, double k)
+            {
+                Count += o.Count * k; Events += o.Events * k; H += o.H * k; A += o.A * k; S += o.S * k; Speed += o.Speed * k;
+                Castle += o.Castle * k; Gold += o.Gold * k; RH += o.RH * k; RA += o.RA * k; RS += o.RS * k;
+                IB += o.IB * k; IU += o.IU * k; IP += o.IP * k; IS += o.IS * k; Fort += o.Fort * k; Haste += o.Haste * k;
+                BH += o.BH * k; BA += o.BA * k; BS += o.BS * k; BSpeed += o.BSpeed * k; BCount += o.BCount * k;
+            }
+        }
+
+        /// <summary>
+        /// Stats of explicit monsters (the custom waves, src/TreasureRun/Waves): each entry a monster, its stat multiplier,
+        /// extra castle damage per leak and count; children, periodic spawns and heals are counted as for a vanilla wave.
+        /// <paramref name="seconds"/> is the stream's length; <paramref name="boss"/> an optional boss on top.
+        /// </summary>
+        public static WaveStats Of(IEnumerable<(string Monster, double Mult, int ExtraCastle, double Count)> spawns, double seconds, string boss = null)
+        {
+            var acc = new Acc();
+            foreach (var sp in spawns)
+            {
+                Monster m = MonsterRoster.Get(sp.Monster) ?? throw new ArgumentException("No monster " + sp.Monster);
+                var one = new Acc();
+                AddStream(m, sp.Mult, sp.ExtraCastle, one, 0);
+                acc.Add(one, sp.Count);
+            }
+            if (boss != null) AddBoss(MonsterRoster.Get(boss) ?? throw new ArgumentException("No boss " + boss), acc, 0);
+            WaveStats s = Finish(acc, 1, 0);
+            s.SpawnEvents = seconds * 2;
+            return s;
         }
 
         private static WaveStats Compute(int wave)
@@ -104,7 +150,11 @@ namespace TreasureRun.Balance
                 int c2 = 1 + i % 3, c3 = 1 + (i / 3) % 3, c4 = 1 + (i / 9) % 3; // every class combination equally often
                 Sample(wave, c2, c3, c4, rng, acc);
             }
-            double n = Samples;
+            return Finish(acc, Samples, wave);
+        }
+
+        private static WaveStats Finish(Acc acc, double n, int wave)
+        {
             var s = new WaveStats
             {
                 Wave = wave,
@@ -170,6 +220,66 @@ namespace TreasureRun.Balance
             }
         }
 
+        /// <summary>One concrete vanilla wave: its stream in spawn order, the mini-boss and the boss (the simulation's input).</summary>
+        public sealed class Drawn
+        {
+            public readonly List<string> Stream = new List<string>();
+            /// <summary>The mini-boss (odd waves after 16): monster and its tier multiplier; null otherwise.</summary>
+            public string MiniBoss;
+            public int MiniBossMult;
+            public string Boss;
+        }
+
+        /// <summary>
+        /// Draws one vanilla wave for tier classes <paramref name="c2"/>/<paramref name="c3"/>/<paramref name="c4"/>, with the
+        /// same rules as <see cref="Sample"/> (SpawnManager.Spawn, SpawnSelection, SpawnFromArray, the boss and mini-boss).
+        /// </summary>
+        public static Drawn Draw(int wave, int c2, int c3, int c4, Random rng)
+        {
+            var d = new Drawn();
+            string[] t1 = List(1, 1), t2 = List(2, c2), t3 = List(3, c3), t4 = List(4, c4);
+            if (wave == 15 || wave == 25 || wave == 35 || wave == 45)
+            {
+                int cls = wave == 25 ? c2 : wave == 35 ? c3 : wave == 45 ? c4 : 0;
+                foreach (var b in MonsterRoster.Bosses) if (b.Wave == wave && (b.Class == 0 || b.Class == cls)) d.Boss = b.Monster;
+            }
+            if (wave > 16 && wave % 2 == 1 && wave <= LastWave)
+            {
+                int idx = (wave - 1 - 16) / 2;
+                string[] list = idx < 5 ? t2 : idx < 10 ? t3 : t4;
+                int k = idx % 5;
+                if (k < list.Length) { d.MiniBoss = list[k]; d.MiniBossMult = idx < 5 ? 2 : idx < 10 ? 3 : 4; }
+            }
+            int budget = wave * wave, safety = budget + 100;
+            while (budget > 0 && safety-- > 0)
+            {
+                string m = null;
+                int cost = 0;
+                if (wave >= 36) cost = Pick(t4, 4, wave, rng, out m);
+                if (cost <= 0 && wave >= 26) cost = Pick(t3, 3, wave, rng, out m);
+                if (cost <= 0 && wave >= 16) cost = Pick(t2, 2, wave, rng, out m);
+                if (cost <= 0) cost = Pick(t1, 1, wave, rng, out m);
+                if (m != null) d.Stream.Add(m);
+                budget -= Math.Max(cost, 1);
+            }
+            return d;
+        }
+
+        private static int Pick(string[] list, float tierMult, int wave, Random rng, out string picked)
+        {
+            picked = null;
+            for (int i = list.Length - 1; i >= 0; i--)
+            {
+                Monster m = MonsterRoster.Get(list[i]);
+                if (m.Level <= wave && rng.NextDouble() < tierMult / m.Level)
+                {
+                    picked = m.Name;
+                    return Math.Max((int)Math.Round(m.Level / tierMult, MidpointRounding.ToEven), 1);
+                }
+            }
+            return 0;
+        }
+
         private static int FromArray(string[] list, float tierMult, int wave, Random rng, Acc acc)
         {
             for (int i = list.Length - 1; i >= 0; i--)
@@ -184,7 +294,7 @@ namespace TreasureRun.Balance
             return 0;
         }
 
-        private static void AddStream(Monster m, int mult, int extraCastle, Acc acc, int depth)
+        private static void AddStream(Monster m, double mult, int extraCastle, Acc acc, int depth)
         {
             if (m == null || depth > 6) return;
             acc.Count += 1;

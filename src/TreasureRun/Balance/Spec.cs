@@ -172,6 +172,16 @@ namespace TreasureRun.Balance
 
         public Spec DamagePerTreasure(double p) => Add(Category.Offense, $"+{p:0%} damage per treasure", c =>
             c.Board.All.DamageFactor *= 1 + p * (c.Board.TreasuresOwned + 1));
+        /// <summary>
+        /// More damage to monsters near the castle (Moat). The share of a board's damage dealt there is a fixed estimate:
+        /// players wind the path round the castle and mass towers there (fourth playtest's board).
+        /// </summary>
+        public Spec DamageNearCastle(double p, double range) => Add(Category.Offense, $"{p:+0%} damage within {range} of the castle", c =>
+            c.Board.All.DamageFactor *= 1 + p * NearCastleShare);
+        public const double NearCastleShare = 0.35;
+        /// <summary>Legion: more damage for every tower owned, up to a cap.</summary>
+        public Spec DamagePerTower(double p, double cap) => Add(Category.Offense, $"+{p:0%} damage per tower (up to {cap:0%})", c =>
+            c.Board.All.DamageFactor *= 1 + Math.Min(cap, p * c.Board.TowerCount));
         public Spec BaseDamagePerTowers(double n, double per) => Add(Category.Offense, $"+{n} damage per {per} towers", c =>
             c.Board.All.BaseDamage += n * Math.Floor(c.Board.TowerCount / per));
         /// <summary>Monolith: damage and attack speed per tower fewer than <paramref name="limit"/>.</summary>

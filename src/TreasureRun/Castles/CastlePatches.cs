@@ -96,9 +96,13 @@ namespace TreasureRun.Castles
             if (B != null) Safe("OnWaveEnded", () => B.OnWaveEnded(__instance.level));
         }
 
+        /// <summary>A monster reached the castle, before any castle handles it (it may still turn the leak into a kill).</summary>
+        public static event System.Action<Enemy> EnemyReachedCastle;
+
         [HarmonyPrefix, HarmonyPatch(typeof(Enemy), nameof(Enemy.AtEnd))]
         private static bool EnemyAtEndPrefix(Enemy __instance)
         {
+            if (!__instance.dead) EnemyReachedCastle?.Invoke(__instance);
             if (B == null || __instance.dead) return true;
             bool handled = false;
             Safe("OnEnemyReachedCastle", () => handled = B.OnEnemyReachedCastle(__instance));

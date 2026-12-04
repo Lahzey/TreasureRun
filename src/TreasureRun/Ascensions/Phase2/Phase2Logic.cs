@@ -42,15 +42,15 @@ namespace TreasureRun.Ascensions.Phase2
 
     /// <summary>
     /// Cluster Munitions (Mortar): at 2/3 of its flight a shell splits into 5 bomblets (+1 per More Bomblets card),
-    /// each with 50% damage and 50% blast radius. They land on a ring of radius 0.6 × bomblet radius around the shell's
+    /// each with 70% damage and 60% blast radius. They land on a ring of radius 0.6 × bomblet radius around the shell's
     /// target point, so the centre is inside every bomblet's blast.
     /// </summary>
     public static class ClusterMunitionsLogic
     {
         public const int BaseBomblets = 5;
         public const int BombletsPerCard = 1;
-        public const float DamageShare = 0.5f;
-        public const float RadiusShare = 0.5f;
+        public const float DamageShare = 0.7f;
+        public const float RadiusShare = 0.6f;
         public const float SplitAt = 2f / 3f;
         public const float RingFactor = 0.6f;
 
@@ -124,9 +124,9 @@ namespace TreasureRun.Ascensions.Phase2
     {
         public const int DefaultRockets = 20;
         public const float LaunchWindow = 1f;
-        public const float DamageFactor = 0.3f;
+        public const float DamageFactor = 0.55f;
         /// <summary>Blast radius around the landing point (a monster counts once its collider touches it).</summary>
-        public const float BlastRadius = 0.6f;
+        public const float BlastRadius = 0.7f;
         /// <summary>Burn per rocket hit (on top of the Cannon's own).</summary>
         public const float Burn = 0.3f;
         /// <summary>Monsters closer than this to the cart cannot be targeted.</summary>
@@ -242,13 +242,13 @@ namespace TreasureRun.Ascensions.Phase2
 
     /// <summary>
     /// Beam Cannon (Particle Cannon): a continuous beam ticking 10× a second on the first monster on the line to its
-    /// target, 1.3× the vanilla damage per second for 1.6× the mana per second. Fractions are carried between ticks.
+    /// target, 1.6× the vanilla damage per second for 1.2× the mana per second. Fractions are carried between ticks.
     /// </summary>
     public static class BeamCannonLogic
     {
         public const int TicksPerSecond = 10;
-        public const float DpsFactor = 1.3f;
-        public const float ManaFactor = 1.6f;
+        public const float DpsFactor = 1.6f;
+        public const float ManaFactor = 1.2f;
 
         /// <summary>Base damage per tick (fractional): vanilla damage per shot / shot interval × factor / ticks.</summary>
         public static float DamagePerTick(int towerDamage, float shotInterval) =>

@@ -38,7 +38,7 @@ namespace TreasureRun.Tests
                 for (int j = i + 1; j < landings.Count; j++)
                     Assert.That((landings[i] - landings[j]).magnitude, Is.GreaterThan(0.05f));
             Assert.That(ClusterMunitionsLogic.Count(3), Is.EqualTo(8));
-            Assert.That(ClusterMunitionsLogic.BombletDamage(21), Is.EqualTo(10).Or.EqualTo(11));
+            Assert.That(ClusterMunitionsLogic.BombletDamage(21), Is.EqualTo(15));
             Assert.That(ClusterMunitionsLogic.BombletDamage(1), Is.EqualTo(1));
         }
 
@@ -74,7 +74,7 @@ namespace TreasureRun.Tests
             // Uniform over the disc: about a quarter land within half the radius.
             float inner = offsets.Count(o => o.magnitude < HwachaLogic.Scatter / 2f) / (float)offsets.Count;
             Assert.That(inner, Is.EqualTo(0.25f).Within(0.04f));
-            Assert.That(HwachaLogic.RocketDamage(20), Is.EqualTo(6));
+            Assert.That(HwachaLogic.RocketDamage(20), Is.EqualTo(11));
         }
 
         // ------------------------------------------------------------------ Bladestorm
@@ -135,8 +135,8 @@ namespace TreasureRun.Tests
                 damage += BeamCannonLogic.Take(ref carry, BeamCannonLogic.DamagePerTick(40, 5f));
                 mana += BeamCannonLogic.Take(ref manaCarry, BeamCannonLogic.ManaPerTick(40, 0.25f, 5f));
             }
-            Assert.That(damage / 100f, Is.EqualTo(40f / 5f * 1.3f).Within(0.1f));
-            Assert.That(mana / 100f, Is.EqualTo(10f / 5f * 1.6f).Within(0.1f));
+            Assert.That(damage / 100f, Is.EqualTo(40f / 5f * 1.6f).Within(0.1f));
+            Assert.That(mana / 100f, Is.EqualTo(10f / 5f * 1.2f).Within(0.1f));
         }
 
         // ------------------------------------------------------------------ Dead Man's Land

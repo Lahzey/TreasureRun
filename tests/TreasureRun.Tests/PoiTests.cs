@@ -487,6 +487,7 @@ namespace TreasureRun.Tests
         public void LizardNestScalesWithTheWave()
         {
             Assert.That(LizardNestLogic.Lizards(1), Is.EqualTo(1));
+            Assert.That(LizardNestLogic.Lizards(10), Is.EqualTo(1), "one lizard through the early game");
             Assert.That(LizardNestLogic.Lizards(LizardNestLogic.RampTo), Is.EqualTo(5));
             Assert.That(LizardNestLogic.Lizards(60), Is.EqualTo(5));
             Assert.That(LizardNestLogic.Brood(1), Is.EqualTo(5));
@@ -495,9 +496,11 @@ namespace TreasureRun.Tests
             {
                 Assert.That(LizardNestLogic.Lizards(w), Is.GreaterThanOrEqualTo(LizardNestLogic.Lizards(w - 1)));
                 Assert.That(LizardNestLogic.Brood(w), Is.GreaterThanOrEqualTo(LizardNestLogic.Brood(w - 1)));
-                // The same strength for its wave whenever it turns up: health a fixed multiple of the wave's average monster.
+                // Health a multiple of the wave's average monster: half size early, full size from GrownAt.
                 double mean = LizardNestLogic.MeanMonster(w);
-                Assert.That(LizardNestLogic.LizardHealthAt(w) / mean, Is.EqualTo(LizardNestLogic.LizardHealth).Within(0.02), $"wave {w}");
+                Assert.That(LizardNestLogic.LizardHealthAt(w) / mean, Is.EqualTo(LizardNestLogic.LizardHealth * LizardNestLogic.Growth(w)).Within(0.02), $"wave {w}");
+                if (w >= LizardNestLogic.GrownAt) Assert.That(LizardNestLogic.Growth(w), Is.EqualTo(1).Within(1e-9));
+                if (w <= LizardNestLogic.GrownFrom) Assert.That(LizardNestLogic.Growth(w), Is.EqualTo(0.5).Within(1e-9));
                 Assert.That(LizardNestLogic.LizardArmorAt(w), Is.LessThan(LizardNestLogic.LizardHealthAt(w) / 5), "only a little armor");
                 Assert.That(LizardNestLogic.HatchlingHealthAt(w) / mean, Is.EqualTo(LizardNestLogic.HatchlingHealth).Within(0.05), $"wave {w}");
                 Assert.That(LizardNestLogic.LizardGoldAt(w), Is.GreaterThan(LizardNestLogic.HatchlingGold));

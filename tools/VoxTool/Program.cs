@@ -29,6 +29,7 @@ namespace VoxTool
                     case "info": return Info(args.Skip(1).ToArray());
                     case "slices": return Slices(args.Skip(1).ToArray());
                     case "build": return Build(args.Skip(1).ToArray());
+                    case "compose": return Compose(args.Skip(1).ToArray());
                     case "morph":
                         VoxTool.Recipes.AscensionRecipes.VoxelsRoot = Path.GetFullPath(Path.Combine(args[1], "..", "..", "Voxels"));
                         VoxTool.Recipes.AcceleratorMorph.Write(args[1], args.Length > 2 ? args[2] : null);
@@ -222,6 +223,8 @@ namespace VoxTool
             VoxTool.Recipes.AscensionRecipes.VoxelsRoot = Path.GetFullPath(Path.Combine(modelsDir, "..", "..", "Voxels"));
             foreach (var (name, recipe) in VoxTool.Recipes.AscensionRecipes.All())
                 if (!RecipeTable.ContainsKey(name)) RecipeTable[name] = recipe;
+            foreach (var kv in VoxTool.Recipes.BearerRecipes.Parts)
+                if (!RecipeTable.ContainsKey(kv.Key)) RecipeTable[kv.Key] = kv.Value;
             foreach (var kv in RecipeTable)
             {
                 if (which != "all" && !kv.Key.StartsWith(which, StringComparison.OrdinalIgnoreCase)) continue;
@@ -242,6 +245,23 @@ namespace VoxTool
             // The Particle Accelerator's capacitor ⇄ core transformation is computed from its finished models.
             if (which == "all" || "ascensions/particle/".StartsWith(which, StringComparison.OrdinalIgnoreCase) || which.StartsWith("ascensions/particle", StringComparison.OrdinalIgnoreCase))
                 VoxTool.Recipes.AcceleratorMorph.Write(modelsDir);
+            return 0;
+        }
+
+        /// <summary>compose &lt;outDir&gt; [voxelsRoot]: the bearer monsters assembled with the chest, as .vox and previews (not shipped).</summary>
+        private static int Compose(string[] args)
+        {
+            if (args.Length < 1) return Usage();
+            Directory.CreateDirectory(args[0]);
+            VoxTool.Recipes.AscensionRecipes.VoxelsRoot = args.Length > 1 ? args[1] : Path.GetFullPath(Path.Combine("..", "..", "..", "Voxels"));
+            foreach (var (name, m) in VoxTool.Recipes.BearerRecipes.Composites())
+            {
+                string path = Path.Combine(args[0], name + ".vox");
+                VoxFile.Write(path, m);
+                Preview.Render(m).SavePng(Path.ChangeExtension(path, ".png"));
+                Preview.RenderGame(m).SavePng(Path.Combine(args[0], name + "_game.png"));
+                Console.WriteLine($"{name,-20} {m.SizeX}x{m.SizeY}x{m.SizeZ} -> {path}");
+            }
             return 0;
         }
 

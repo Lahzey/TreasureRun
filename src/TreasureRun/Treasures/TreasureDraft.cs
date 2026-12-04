@@ -42,25 +42,22 @@ namespace TreasureRun.Treasures
         }
 
         /// <summary>
-        /// Prism of Ascendance: one random slot (per Prism owned) is replaced by a treasure one rarity higher.
-        /// This is the only natural source of Mythical treasures.
+        /// Prism of Ascendance: every slot of the offer (chests, level-up treasure slots, cards that grant a treasure) is
+        /// replaced by a treasure one rarity higher, once per Prism owned. The merchant's stock is rolled without it, so it
+        /// is the only place a Prism owner still finds Commons. This is the only natural source of Mythical treasures.
         /// </summary>
         private static void ApplyPrism(List<TreasureDef> offer, RunState run)
         {
             int prisms = TreasureInventory.CountOf(Effects.MetaTreasures.PrismId);
-            var upgraded = new HashSet<int>();
-            for (int p = 0; p < prisms && upgraded.Count < offer.Count; p++)
-            {
-                int idx;
-                do idx = Luck.RawRange(0, offer.Count); while (upgraded.Contains(idx));
-                upgraded.Add(idx);
-
-                TreasureDef current = offer[idx];
-                if (current.Rarity >= Rarity.Mythical) continue;
-                var others = offer.Where((t, i) => i != idx).ToList();
-                TreasureDef better = PickWeighted(Available(current.Rarity + 1, run, others));
-                if (better != null) offer[idx] = better;
-            }
+            for (int p = 0; p < prisms; p++)
+                for (int idx = 0; idx < offer.Count; idx++)
+                {
+                    TreasureDef current = offer[idx];
+                    if (current.Rarity >= Rarity.Mythical) continue;
+                    var others = offer.Where((t, i) => i != idx).ToList();
+                    TreasureDef better = PickWeighted(Available(current.Rarity + 1, run, others));
+                    if (better != null) offer[idx] = better;
+                }
         }
 
         public static Rarity RollRarity(int level, Rarity minimum)

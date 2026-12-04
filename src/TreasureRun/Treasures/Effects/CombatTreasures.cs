@@ -12,45 +12,46 @@ namespace TreasureRun.Treasures.Effects
         {
             // ----- Common -----
             Add("first_strike", "First Strike", Rarity.Common,
-                "The first hit against each enemy deals double damage.", tags: new[] { "damage" });
+                "The first hit against each enemy deals 50% more damage.", tags: new[] { "damage" });
             Add("cryo_conductor", "Cryo Conductor", Rarity.Common,
-                "Slowed enemies take +1 damage from direct hits for every 15% slow on them.", tags: new[] { "slow", "damage" });
+                "Slowed enemies take +2 damage from direct hits for every 15% slow on them.", tags: new[] { "slow", "damage" });
             Add("permafrost", "Permafrost", Rarity.Common,
-                "Freezes last 50% longer and no longer get shorter when an enemy is frozen repeatedly.", tags: new[] { "freeze" });
+                "Every direct hit chills (3% slow per 100 damage). Freezes last 50% longer and no longer get shorter when an enemy is frozen repeatedly.",
+                tags: new[] { "freeze", "slow" });
 
             // ----- Uncommon -----
             Add("bloodthirst", "Bloodthirst", Rarity.Uncommon,
-                "Towers gain +1% crit chance for every enemy killed this wave (max +30%).", tags: new[] { "crit" });
+                "Towers gain +2% crit chance for every enemy killed this wave (max +30%).", tags: new[] { "crit" });
             Add("hemorrhage", "Hemorrhage", Rarity.Uncommon,
-                "Critical hits apply bleed equal to 50% of the damage they dealt.", tags: new[] { "crit", "bleed" });
-            Add("witchs_brew", "Witch's Brew", Rarity.Uncommon,
-                "Direct hits on poisoned enemies also apply burn equal to 25% of the damage.", tags: new[] { "poison", "burn" });
+                "Critical hits apply bleed equal to 175% of the damage they dealt.", tags: new[] { "crit", "bleed" });
+            Add("witchs_brew", "Witch's Brew", Rarity.Common,
+                "Direct hits on poisoned enemies also apply burn equal to 125% of the damage.", tags: new[] { "poison", "burn" });
 
             // ----- Rare -----
             Add("executioner", "Executioner", Rarity.Rare,
-                "Enemies below 20% health take double damage from everything.", tags: new[] { "damage" });
+                "Enemies below 20% health take 3.5x damage from everything.", tags: new[] { "damage" });
             Add("shatter", "Shatter", Rarity.Rare,
-                "Frozen enemies take triple damage from direct hits.", tags: new[] { "freeze", "damage" });
+                "Slowed or frozen enemies take 30% more damage from direct hits.", tags: new[] { "freeze", "slow", "damage" });
             Add("static_arc", "Static Arc", Rarity.Rare,
-                "Direct hits have a 12% chance to arc to 2 nearby enemies, repeating the hit on them.", tags: new[] { "proc", "chain" });
+                "Direct hits have a 14% chance to arc to 2 nearby enemies, repeating the hit on them.", tags: new[] { "proc", "chain" });
             Add("overkill", "Overkill", Rarity.Rare,
-                "Excess damage from a killing blow hits the nearest enemy within 3 range.", tags: new[] { "on-death", "chain" });
+                "Towers deal 12% more damage, and excess damage from a killing blow hits the nearest enemy within 3 range.", tags: new[] { "on-death", "chain" });
             Add("frost_nova", "Frost Nova", Rarity.Rare,
-                "Freezing an enemy slows all enemies within 2 range by 25%.", tags: new[] { "freeze", "slow" });
+                "Every direct hit chills (6.5% slow per 100 damage), and freezing an enemy slows all enemies within 2 range by 25%.", tags: new[] { "freeze", "slow" });
             Add("arcane_overflow", "Arcane Overflow", Rarity.Rare,
-                "While your mana is above 90%, mana-using towers deal 50% more damage.", tags: new[] { "mana", "damage" });
+                "While your mana is above 90%, mana-using towers deal 75% more damage.", tags: new[] { "mana", "damage" });
 
             // ----- Epic -----
             Add("volatile_corpses", "Volatile Corpses", Rarity.Epic,
-                "Enemies explode on death, dealing 10% of their maximum health to enemies within 1.5 range.", tags: new[] { "on-death", "chain" });
+                "Enemies explode on death, dealing 35% of their maximum health to enemies within 1.5 range.", tags: new[] { "on-death", "chain" });
             Add("contagion", "Contagion", Rarity.Epic,
-                "When an enemy dies, its bleed, burn and poison spread to up to 2 nearby enemies.", tags: new[] { "on-death", "bleed", "burn", "poison" });
+                "When an enemy dies, its bleed, burn and poison spread to up to 6 nearby enemies.", tags: new[] { "on-death", "bleed", "burn", "poison" });
             Add("hex_of_frailty", "Hex of Frailty", Rarity.Epic,
-                "Your first hit on an enemy hexes it. Hexed enemies take +1 to every damage multiplier.", tags: new[] { "damage" });
+                "Your first hit on an enemy hexes it. Hexed enemies take +4 to every damage multiplier.", tags: new[] { "damage" });
             Add("triple_threat", "Triple Threat", Rarity.Epic,
-                "Enemies suffering from bleed, burn and poison at the same time take double damage.", tags: new[] { "bleed", "burn", "poison" });
+                "Enemies suffering from bleed, burn and poison at the same time take 2.5x damage.", tags: new[] { "bleed", "burn", "poison" });
             Add("glass_cannon", "Glass Cannon", Rarity.Epic,
-                "All towers deal 50% more damage. Your castle's maximum health is halved.",
+                "All towers deal 70% more damage. Your castle's maximum health is halved.",
                 (run, restoring) =>
                 {
                     if (!restoring) Cards.HealthCost.Pay(GlassCannonCost());
@@ -61,11 +62,11 @@ namespace TreasureRun.Treasures.Effects
 
             // ----- Legendary -----
             Add("domino_effect", "Domino Effect", Rarity.Legendary,
-                "On-death effects deal 50% more damage, and kills caused by them trigger on-death effects again.",
+                "On-death effects deal 4x damage, and kills caused by them trigger on-death effects again.",
                 tags: new[] { "on-death", "chain" },
                 available: _ => Has("volatile_corpses") || Has("overkill") || Has("contagion"));
             Add("master_of_elements", "Master of Elements", Rarity.Legendary,
-                "Every direct hit also applies 10% bleed, burn and poison.", tags: new[] { "bleed", "burn", "poison" });
+                "Every direct hit also applies 25% bleed, burn and poison.", tags: new[] { "bleed", "burn", "poison" });
         }
 
         /// <summary>Half the current max health (displayed points).</summary>
@@ -85,7 +86,14 @@ namespace TreasureRun.Treasures.Effects
             Combat.EnemyKilled += OnKilled;
             Combat.EnemyFrozen += OnFrozen;
 
-            StatLayer.Register("glass_cannon", (t, b) => { if (Has("glass_cannon")) b.Multiply(TowerStat.Damage, 1.5f); });
+            StatLayer.Register("glass_cannon", (t, b) => { if (Has("glass_cannon")) b.Multiply(TowerStat.Damage, 1.7f); });
+            StatLayer.Register("overkill", (t, b) => { if (Has("overkill")) b.Percent(TowerStat.Damage, 0.12f * Count("overkill")); });
+            StatLayer.Register("chill", (t, b) =>
+            {
+                // Slow per hit (vanilla slowPercent): a hit dealing d damage slows by d x value %. Permafrost 0.03 (3% per 100 damage), Frost Nova 0.065.
+                if (Has("permafrost")) b.Flat(TowerStat.Slow, 0.03f * Count("permafrost"));
+                if (Has("frost_nova")) b.Flat(TowerStat.Slow, 0.065f * Count("frost_nova"));
+            });
         }
 
         private static void ModifyHit(HitContext h)
@@ -95,27 +103,28 @@ namespace TreasureRun.Treasures.Effects
 
             if (h.IsDirect && !h.IsNested)
             {
-                if (Has("first_strike") && struck.Add(e)) h.MultiplyDamage(2f);
+                if (Has("first_strike") && struck.Add(e)) h.MultiplyDamage(1.5f);
 
                 if (Has("hex_of_frailty"))
                 {
-                    if (hexed.Contains(e)) { h.HealthMult++; h.ArmorMult++; h.ShieldMult++; }
+                    if (hexed.Contains(e)) { h.HealthMult += 4; h.ArmorMult += 4; h.ShieldMult += 4; }
                     else hexed.Add(e);
                 }
 
-                if (Has("cryo_conductor")) h.BaseDamage += Mathf.FloorToInt(e.currentSlowPercentage / 0.15f);
-                if (Has("shatter") && e.freezeTime > 0f) h.MultiplyDamage(3f);
-                if (Has("bloodthirst")) h.Crit += Mathf.Min(0.3f, 0.01f * Combat.KillsThisWave);
-                if (Has("witchs_brew") && e.poisoned) h.Burn += 0.25f;
-                if (Has("master_of_elements")) { h.Bleed += 0.1f; h.Burn += 0.1f; h.Poison += 0.1f; }
+                if (Has("cryo_conductor")) h.BaseDamage += 2 * Mathf.FloorToInt(e.currentSlowPercentage / 0.15f);
+                if (Has("shatter") && (e.freezeTime > 0f || e.currentSlowPercentage > 0f)) h.MultiplyDamage(1.3f);
+                if (Has("bloodthirst")) h.Crit += Mathf.Min(0.3f, 0.02f * Combat.KillsThisWave);
+                if (Has("witchs_brew") && e.poisoned) h.Burn += 1.25f;
+                if (Has("master_of_elements")) { h.Bleed += 0.25f; h.Burn += 0.25f; h.Poison += 0.25f; }
 
                 if (Has("arcane_overflow") && UsesMana(h.Source) && ResourceManager.instance != null
                     && ResourceManager.instance.mana >= 0.9f * ResourceManager.instance.maxMana)
-                    h.MultiplyDamage(1.5f);
+                    h.MultiplyDamage(1.75f);
             }
 
-            if (Has("executioner") && e.CurrentHealth() < 0.2f) h.MultiplyDamage(2f);
-            if (Has("triple_threat") && e.bleeding && e.burning && e.poisoned) h.MultiplyDamage(2f);
+            if (Has("executioner") && e.CurrentHealth() < 0.2f) h.MultiplyDamage(3.5f);
+            if (Has("moat") && BuildTreasures.InMoat(e)) h.MultiplyDamage(1f + BuildTreasures.MoatBonus * Count("moat"));
+            if (Has("triple_threat") && e.bleeding && e.burning && e.poisoned) h.MultiplyDamage(2.5f);
         }
 
         private static void OnDamaged(HitResult r)
@@ -124,9 +133,9 @@ namespace TreasureRun.Treasures.Effects
             Enemy e = r.Enemy;
 
             if (r.WasCrit && !r.Killed && Has("hemorrhage") && !e.bleedImmune && r.DamageDealt > 0)
-                e.bleed += r.DamageDealt / 2;
+                e.bleed += r.DamageDealt * 7 / 4;
 
-            if (r.CanProc && Has("static_arc") && Luck.Check(LuckCategory.Proc, 0.12f))
+            if (r.CanProc && Has("static_arc") && Luck.Check(LuckCategory.Proc, 0.14f))
             {
                 Vector3 from = e.transform.position;
                 foreach (Enemy target in Combat.NearestEnemies(from, 2.5f, 2, e))
@@ -142,7 +151,7 @@ namespace TreasureRun.Treasures.Effects
             if (!TreasureRunMode.Active) return;
             bool domino = Has("domino_effect");
             if (deathEffectDepth > 0 && !domino) return; // without Domino, on-death kills don't chain
-            float mult = domino ? 1.5f : 1f;
+            float mult = domino ? 4f : 1f;
 
             deathEffectDepth++;
             try
@@ -162,7 +171,7 @@ namespace TreasureRun.Treasures.Effects
 
                 if (Has("volatile_corpses"))
                 {
-                    int dmg = Mathf.Max(1, Mathf.RoundToInt(k.MaxHp * 0.1f * mult));
+                    int dmg = Mathf.Max(1, Mathf.RoundToInt(k.MaxHp * 0.35f * mult));
                     Boom(k.Position, 0.6f);
                     foreach (Enemy target in Combat.EnemiesInRadius(k.Position, 1.5f, k.Enemy))
                         Combat.TrueDamage(target, dmg);
@@ -175,7 +184,7 @@ namespace TreasureRun.Treasures.Effects
         {
             int bleed = Mathf.RoundToInt(source.bleed * mult), burn = Mathf.RoundToInt(source.burn * mult), poison = Mathf.RoundToInt(source.poison * mult);
             if (bleed + burn + poison <= 0) return;
-            List<Enemy> targets = Combat.NearestEnemies(source.transform.position, 2.5f, 2, source);
+            List<Enemy> targets = Combat.NearestEnemies(source.transform.position, 2.5f, 6, source);
             if (targets.Count == 0) return;
             foreach (Enemy t in targets)
             {
