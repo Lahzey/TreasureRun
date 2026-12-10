@@ -11,7 +11,8 @@ namespace TreasureRun.UI
     /// Ascension look for a card slot of the vanilla card panel (docs/ascension-plan.md §1.2), inspired by the type
     /// line of card games:
     /// <list type="bullet">
-    /// <item>a banner below the title, "BALLISTA ASCENSION", in the tower's colour, with the tower's build icon as crest</item>
+    /// <item>a banner below the title, "BALLISTA ASCENSION", in the tower's colour</item>
+    /// <item>the tower's build icon as a crest in the card's top right corner</item>
     /// <item>a render of the ascension's model as card art</item>
     /// <item>a double frame behind the card (rarity colour outside, gold inside) that shimmers</item>
     /// <item>a first description line: rarity · how it changes the attack; an "Excludes" line at the end</item>
@@ -28,6 +29,9 @@ namespace TreasureRun.UI
         /// <summary>Card-local layout (vanilla card: 174 x 230, title at y 94, image 100x100 at y 22).</summary>
         private const float BannerY = 66f, BannerWidth = 150f, BannerHeight = 17f;
         private const float ArtY = 14f, ArtSize = 84f;
+        /// <summary>The crest in the card's top right corner (card half size 87 x 115).</summary>
+        private static readonly Vector2 CrestPos = new Vector2(87f - 17f, 115f - 17f);
+        private const float CrestSize = 26f;
 
         private sealed class Slot
         {
@@ -137,12 +141,12 @@ namespace TreasureRun.UI
             s.Banner.gameObject.AddComponent<Outline>().effectColor = new Color(0f, 0f, 0f, 0.35f);
 
             s.BannerText = NewText("TypeLine", bannerRt, titleTemplate, 9.5f, TextAnchor.MiddleCenter, FontStyle.Bold);
-            Place((RectTransform)s.BannerText.transform, new Vector2(8f, 0f), new Vector2(BannerWidth - 20f, BannerHeight));
+            Place((RectTransform)s.BannerText.transform, Vector2.zero, new Vector2(BannerWidth - 8f, BannerHeight));
             s.BannerText.color = Color.white;
             s.BannerText.gameObject.AddComponent<Shadow>().effectColor = new Color(0f, 0f, 0f, 0.6f);
 
             s.Crest = NewImage("Crest", s.Root, null);
-            Place((RectTransform)s.Crest.transform, new Vector2(-BannerWidth / 2f + 8f, BannerY + 1f), new Vector2(30f, 30f));
+            Place((RectTransform)s.Crest.transform, CrestPos, new Vector2(CrestSize, CrestSize));
             s.Crest.preserveAspect = true;
 
             slots[i] = s;

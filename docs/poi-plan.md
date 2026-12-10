@@ -208,7 +208,7 @@ Three POIs share the code, each with its own omen icon, wagon and shop skin:
 |---|---|---|---|---|
 | **Wandering Merchant** (`merchant`) | 3 treasures, no ascensions (rarity rolled like an offer, luck counts; no pity, no Prism) | once all 3 are bought | 1 | 2 |
 | **Legendary Merchant** (`legendary_merchant`) | 3 Legendary treasures | once all 3 are bought | 0.1 | 6 |
-| **Ascension Merchant** (`ascension_merchant`) | 3 ascensions of towers in play (built towers, unlocked buildings); several may be for the same tower, since only one can be bought | after the first purchase | 0.3 | 6 |
+| **Ascension Merchant** (`ascension_merchant`) | 3 ascensions; several may be for the same tower, since only one can be bought. Towers and buildings the player has weigh 4x (`MerchantStock.OwnedTargetWeight`); an ascension of one still locked comes with it for free (it is unlocked on purchase; a green "+ Free …" tag on the offer) | after the first purchase | 0.3 | 6 |
 
 - An omen only rolls when the kind has enough to offer (3 treasures, or 2 Legendaries or ascensions).
 - **One random offer is 40% off.** An offer that becomes unavailable (you got the treasure elsewhere, its tower was ascended) shows why and no longer counts towards "all bought".

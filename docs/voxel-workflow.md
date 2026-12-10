@@ -49,6 +49,15 @@ Notable extracted models:
 
 Terrain tiles and the platonic-solid enemies aren't voxel art and come out without colours.
 
+## Models edited by hand
+
+A rebuild overwrites the `.vox` files from the recipes, so a model edited by hand (MagicaVoxel) must go back into its recipe:
+1. Copy the edited `.vox` somewhere safe before rebuilding.
+2. Change the recipe (prefer the rules behind the edit: mirrored braces, a flood-filled deck, ... over voxel lists).
+3. Rebuild the model and compare: `dotnet run -c Release -- diff <edited.vox> ../../models/<name>.vox` lists every voxel added, removed or recoloured (by colour, so palette order doesn't matter) and ends with `0 added, 0 removed, 0 recoloured` (exit code 0) once the recipe reproduces the edit.
+
+Example: the Cluster Munitions mortar (`AscensionRecipes.ClusterMortar`), designed by hand and reproduced voxel for voxel.
+
 ## The .json sidecar
 
 ```json

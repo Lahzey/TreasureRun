@@ -14,6 +14,11 @@ namespace TreasureRun.UI
     [HarmonyPatch]
     internal static class SpeedControl
     {
+        /// <summary>The button in the bottom right corner (reference pixels, 1920 x 1080): its margin to the edges and size.</summary>
+        public const float Margin = 24f, Width = 84f, Height = 48f;
+        /// <summary>Screen height the button takes from the bottom (the treasure list stops above it), 0 when it is off.</summary>
+        public static float ReservedBottom => ModConfig.SpeedButton.Value ? Margin + Height : 0f;
+
         public static readonly float[] Levels = { 1f, 2f, 5f };
 
         /// <summary>The speed the player chose.</summary>
@@ -68,8 +73,8 @@ namespace TreasureRun.UI
 
             RectTransform button = MenuKit.Rect("Button", root.transform);
             button.anchorMin = button.anchorMax = button.pivot = new Vector2(1f, 0f);
-            button.anchoredPosition = new Vector2(-24f, 24f);
-            button.sizeDelta = new Vector2(84f, 48f);
+            button.anchoredPosition = new Vector2(-Margin, Margin);
+            button.sizeDelta = new Vector2(Width, Height);
             var bg = button.gameObject.AddComponent<Image>();
             bg.sprite = cardBg != null ? cardBg.sprite : null;
             bg.type = bg.sprite != null ? Image.Type.Sliced : Image.Type.Simple;

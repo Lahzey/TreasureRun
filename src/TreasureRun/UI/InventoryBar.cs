@@ -11,7 +11,8 @@ namespace TreasureRun.UI
     /// <summary>
     /// Owned treasures along the right screen edge (uGUI, game font and panel sprite), laid out like CSS
     /// flex-direction: column + flex-wrap: wrap-reverse: top to bottom, then further columns to the left. The margin to
-    /// the screen edges equals the gap between slots. Hovering a slot shows name, rarity and description.
+    /// the screen edges equals the gap between slots; columns end above the speed button. Hovering a slot shows name,
+    /// rarity and description.
     /// Created per GameScene during a Treasure Run.
     /// </summary>
     internal static class InventoryBar
@@ -110,7 +111,8 @@ namespace TreasureRun.UI
         internal static void Layout()
         {
             if (bar == null) return;
-            float height = bar.rect.height;
+            // Columns stop above the speed button in the bottom right corner.
+            float height = bar.rect.height - SpeedControl.ReservedBottom;
             int perColumn = Mathf.Max(1, Mathf.FloorToInt((height - Gap) / (SlotSize + Gap)));
             int i = 0;
             foreach (Transform child in bar)

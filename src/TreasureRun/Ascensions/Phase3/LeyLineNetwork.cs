@@ -73,7 +73,8 @@ namespace TreasureRun.Ascensions.Phase3
             {
                 Id = Id, Name = "Ley Line Network", TowerName = "Ley Siphon", Rarity = Rarity.Legendary, Kind = AscensionKind.Augment,
                 Target = AscensionTarget.ManaSiphon, Component = typeof(LeySiphon), CardModel = "ascensions/siphon/ley_card",
-                Description = "Connect your siphons into one large network. Siphons next to each other link up with arcane pipes. " +
+                Description = "Connect your siphons into one large network. Siphons next to each other link up with arcane pipes, " +
+                              "and the network runs on through mana crystals. " +
                               "A siphon next to a mana crystal gathers 1 mana per second, plus half a mana for every other " +
                               "crystal its network touches; siphons without a crystal of their own connect the network.",
                 OnAcquire = (run, restoring) => LeyNetwork.Ensure(),

@@ -72,6 +72,14 @@ Ascensions are treasures with extra rules (`docs/ascension-plan.md`, code `src/T
   - availability: the target tower was built in this run (buildings: unlocked)
 - **Follow-up cards** of an ascension (More Bomblets, More Chains, …) use `CustomCards.AscensionChain(ascensionId, ...)`, so they are only drawable while the ascension is owned. They stay tame (§3).
 - The other content rules (max-health costs, tags, castle exclusivity) apply to ascensions like to any treasure.
+- **How often they show up:** in every rarity's pool the ascensions together hold 8% of the weight (`TreasureWeightLogic.AscensionShare`), whatever the numbers of ascensions and normal treasures in it, so they are equally rare at every rarity: about 2 a run from chests. The Ascension Merchant also offers ascensions of towers the player doesn't have (they come with the tower).
+
+## 6b. Treasure weights
+
+A treasure's chance within its rarity follows `Treasures/TreasureWeights` (every draft: chests, level-up slots, the Prism, merchants):
+- its own weight: `TreasureDef.Weight`, or `WeightFor(run)` when it depends on the run;
+- times `Boosts(other)` of every owned treasure, once per copy: a treasure can make specific others likelier (e.g. its tower's treasures) or rarer (a factor below 1);
+- then the ascensions' fixed share of the pool (§6).
 
 ## 7. Points of Interest
 

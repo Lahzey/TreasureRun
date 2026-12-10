@@ -144,19 +144,59 @@ namespace VoxTool.Recipes
 
         // ------------------------------------------------------------------ Mortar
 
-        /// <summary>Mortar with racks of bomblets on its rim.</summary>
+        /// <summary>
+        /// Cluster Munitions (designed by hand in MagicaVoxel, reproduced here voxel for voxel): the vanilla mortar with a
+        /// wooden deck at the drum's rim height filling the whole square outside the rim (light wood, a dark border and
+        /// dark accents along the rim's curve), eight diagonal braces from the drum's foot out to the deck's edges, and a
+        /// pile of bomblets in each corner like the Carpet Bomber's depot: two 3-long bomblets side by side with a gap,
+        /// one on top, red tips towards the middle, each corner turned a quarter from the last.
+        /// </summary>
         public static VoxModel ClusterMortar()
         {
             var c = FromVanilla(MortarBase, 3);
-            foreach (var (x, y) in new[] { (5, 1), (10, 1), (5, 14), (10, 14), (1, 5), (1, 10), (14, 5), (14, 10) })
-            {
-                int top = TopZ(c, x, y);
-                if (top < 0) continue;
-                c.Set(x, y, top + 1, ShellGrey);
-                c.Set(x, y, top + 2, BandRed);
-                c.Set(x, y, top + 3, ShellGrey);
-            }
             c.Recolor((x, y, z, col) => col == C(170, 57, 57), BandRed);
+            uint wood = C(128, 92, 21), woodDark = C(85, 57, 0);
+            const int deck = 9, n = 16;
+
+            // Braces: on each side two diagonals rising outwards, from (5, 0, 4) to (1, 0, 8) and their mirror images.
+            for (int k = 0; k <= 4; k++)
+            {
+                int o = 5 - k, z = 4 + k;
+                foreach (var (x, y) in new[] { (o, 0), (n - 1 - o, 0), (0, o), (0, n - 1 - o), (n - 1, o), (n - 1, n - 1 - o), (o, n - 1), (n - 1 - o, n - 1) })
+                    c.Set(x, y, z, woodDark);
+            }
+
+            // The deck: every empty cell outside the rim (reached from the border without crossing a voxel, 4 neighbours).
+            var accents = new HashSet<(int, int)>();
+            foreach (var (x, y) in new[] { (5, 2), (3, 3), (2, 5) })
+                foreach (var (mx, my) in new[] { (x, y), (n - 1 - x, y), (x, n - 1 - y), (n - 1 - x, n - 1 - y) }) accents.Add((mx, my));
+            var outside = new bool[n, n];
+            var queue = new Queue<(int, int)>();
+            for (int i = 0; i < n; i++)
+                foreach (var (x, y) in new[] { (i, 0), (i, n - 1), (0, i), (n - 1, i) })
+                    if (!outside[x, y] && c.Get(x, y, deck) == 0) { outside[x, y] = true; queue.Enqueue((x, y)); }
+            while (queue.Count > 0)
+            {
+                var (x, y) = queue.Dequeue();
+                foreach (var (nx, ny) in new[] { (x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1) })
+                    if (nx >= 0 && ny >= 0 && nx < n && ny < n && !outside[nx, ny] && c.Get(nx, ny, deck) == 0) { outside[nx, ny] = true; queue.Enqueue((nx, ny)); }
+            }
+            for (int x = 0; x < n; x++)
+                for (int y = 0; y < n; y++)
+                    if (outside[x, y])
+                        c.Set(x, y, deck, x == 0 || y == 0 || x == n - 1 || y == n - 1 || accents.Contains((x, y)) ? woodDark : wood);
+
+            // The piles, on each corner's inner 3 x 3: (corner x, corner y, along y?, tip at the low end?).
+            foreach (var (x0, y0, alongY, tipLow) in new[] { (1, 1, true, false), (12, 1, false, true), (1, 12, false, false), (12, 12, true, true) })
+            {
+                foreach (var (side, z) in new[] { (0, deck + 1), (2, deck + 1), (1, deck + 2) })
+                    for (int s = 0; s < 3; s++)
+                    {
+                        bool tip = tipLow ? s == 0 : s == 2;
+                        int x = alongY ? x0 + side : x0 + s, y = alongY ? y0 + s : y0 + side;
+                        c.Set(x, y, z, tip ? BandRed : ShellGrey);
+                    }
+            }
             return c.ToModel("cluster_mortar");
         }
 

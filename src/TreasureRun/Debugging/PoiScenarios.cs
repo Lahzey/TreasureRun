@@ -393,9 +393,11 @@ namespace TreasureRun.Debugging
                 yield return c.Wait(0.4f);
                 c.Shot("shop_legendary");
                 yield return c.Wait(0.3f);
-                MerchantShopUI.Press("buy 0");
+                // The first offer that can be bought (a unique treasure the Wandering Merchant just sold is blocked here).
+                int open = Enumerable.Range(0, legendary.Stock.Count).FirstOrDefault(i => legendary.Blocked(i) == null);
+                MerchantShopUI.Press("buy " + open);
                 yield return c.Wait(0.2f);
-                c.Expect(legendary.Bought(0) && !legendary.Closed, "Legendary: bought one, the merchant stays");
+                c.Expect(legendary.Bought(open) && !legendary.Closed, $"Legendary: bought one (slot {open}), the merchant stays");
                 MerchantShopUI.Close();
             }
 
@@ -406,6 +408,8 @@ namespace TreasureRun.Debugging
                 yield return c.Wait(0.4f);
                 c.Shot("shop_ascension");
                 yield return c.Wait(0.3f);
+                c.Info("Ascension stock: " + string.Join(", ", ascension.Stock.Select(t => t.Id + (MerchantStock.ComesWithTarget(t) ? " (+ free tower)" : ""))));
+                bool free = MerchantStock.ComesWithTarget(ascension.Stock[1]);
                 MerchantShopUI.Press("buy 1");
                 yield return c.Wait(0.15f);
                 c.Expect(!ascension.Bought(1), "Ascension: the first press asks (the merchant leaves after one purchase)");
@@ -413,6 +417,7 @@ namespace TreasureRun.Debugging
                 yield return c.Wait(0.3f);
                 c.Expect(ascension.Bought(1) && ascension.Closed, "Ascension: bought one, the merchant packs up");
                 Ascensions.AscensionDef bought = Ascensions.AscensionRegistry.ForTreasure(ascension.Stock[1]);
+                if (free && bought != null) c.Expect(Ascensions.AscensionTargets.Owned(bought.Target), $"the {bought.TargetName} came with its ascension");
                 if (bought != null) Ascensions.AscensionRegistry.Revoke(bought);
                 ZoomOn(ascension, 2.6f);
                 yield return c.Wait(0.25f);

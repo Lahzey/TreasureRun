@@ -345,7 +345,7 @@ namespace TreasureRun.Debugging
             Waves.BlueprintPickup blueprint = Waves.BlueprintPickup.All.FirstOrDefault(b => b != null);
             if (blueprint != null && !CardManager.instance.drawingCards && !TreasureOfferUI.IsShowing)
             {
-                blueprint.SpawnUI();
+                blueprint.Use();
                 return true;
             }
             TreasureChest chest = FindObjectsOfType<TreasureChest>().FirstOrDefault();

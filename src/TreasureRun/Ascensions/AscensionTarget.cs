@@ -157,6 +157,42 @@ namespace TreasureRun.Ascensions
             return button != null && Unlocked(button.gameObject);
         }
 
+        /// <summary>The target's build button is unlocked in this run (the player has the tower or building).</summary>
+        public static bool Owned(AscensionTarget t)
+        {
+            BuildButtonUI button = BuildButton(t);
+            return button != null && Unlocked(button.gameObject);
+        }
+
+        private static readonly HarmonyLib.AccessTools.FieldRef<TowerUnlockCard, GameObject> UnlockObject =
+            HarmonyLib.AccessTools.FieldRefAccess<TowerUnlockCard, GameObject>("towerUIObject");
+
+        /// <summary>
+        /// The card that unlocks this target (vanilla TowerUnlockCard for its build button), if it is still to be had: in
+        /// the card pool, or anywhere in the scene's cards; never one the castle bans. Null when owned or none exists.
+        /// </summary>
+        public static UpgradeCard UnlockCard(AscensionTarget t)
+        {
+            BuildButtonUI button = BuildButton(t);
+            CardManager cm = CardManager.instance;
+            if (button == null || cm == null || Unlocked(button.gameObject)) return null;
+            bool Unlocks(UpgradeCard c) =>
+                c is TowerUnlockCard u && UnlockObject(u) is GameObject o && o != null
+                && (o == button.gameObject || button.transform.IsChildOf(o.transform));
+            UpgradeCard card = cm.availableCards.FirstOrDefault(c => c != null && Unlocks(c))
+                ?? Resources.FindObjectsOfTypeAll<TowerUnlockCard>().FirstOrDefault(c => c != null && c.gameObject.scene.IsValid() && Unlocks(c));
+            return card != null && !Cards.CardRules.IsBanned(card) ? card : null;
+        }
+
+        /// <summary>Unlocks the target if the player doesn't have it yet (an ascension bought for it brings it along).</summary>
+        public static void EnsureOwned(AscensionTarget t)
+        {
+            UpgradeCard card = UnlockCard(t);
+            if (card == null) return;
+            Cards.CardRules.Grant(card);
+            Plugin.Log.LogInfo($"{DisplayName(t)} unlocked with its ascension.");
+        }
+
         /// <summary>Is this build button unlocked in the current run?</summary>
         public static bool Unlocked(GameObject button)
         {

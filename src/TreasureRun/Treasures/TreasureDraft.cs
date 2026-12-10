@@ -92,7 +92,8 @@ namespace TreasureRun.Treasures
             return null;
         }
 
-        public static List<TreasureDef> Available(Rarity rarity, RunState run, List<TreasureDef> alreadyOffered)
+        /// <param name="available">Replaces each treasure's own <see cref="TreasureDef.IsAvailable"/> (the Ascension Merchant's rule).</param>
+        public static List<TreasureDef> Available(Rarity rarity, RunState run, List<TreasureDef> alreadyOffered, System.Func<TreasureDef, bool> available = null)
         {
             var ownedGroups = new HashSet<string>(run.OwnedTreasures
                 .Select(TreasureRegistry.Get)
@@ -105,7 +106,7 @@ namespace TreasureRun.Treasures
                 && !alreadyOffered.Contains(d)
                 && !(d.Unique && run.OwnedTreasures.Contains(d.Id))
                 && (d.ExclusionGroup == null || (!ownedGroups.Contains(d.ExclusionGroup) && !offeredGroups.Contains(d.ExclusionGroup)))
-                && (d.IsAvailable == null || d.IsAvailable(run))
+                && (available != null ? available(d) : d.IsAvailable == null || d.IsAvailable(run))
                 && IsOfferable(d)
             ).ToList();
         }
@@ -119,15 +120,18 @@ namespace TreasureRun.Treasures
             return Cards.HealthCost.CanPay(Cards.HealthCost.Of(d));
         }
 
+        /// <summary>One treasure of a rarity's pool by its weights (TreasureWeights: own weight, boosts, the ascensions' share).</summary>
         private static TreasureDef PickWeighted(List<TreasureDef> candidates)
         {
             if (candidates.Count == 0) return null;
-            float total = candidates.Sum(c => c.Weight);
+            float[] weights = TreasureWeights.ForPool(candidates, TreasureRunMode.Run);
+            float total = weights.Sum();
+            if (total <= 0f) return candidates[Luck.RawRange(0, candidates.Count)];
             float roll = Luck.Raw01() * total;
-            foreach (var c in candidates)
+            for (int i = 0; i < candidates.Count; i++)
             {
-                roll -= c.Weight;
-                if (roll < 0f) return c;
+                roll -= weights[i];
+                if (roll < 0f) return candidates[i];
             }
             return candidates[candidates.Count - 1];
         }

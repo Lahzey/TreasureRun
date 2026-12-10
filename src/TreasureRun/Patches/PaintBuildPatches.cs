@@ -26,7 +26,8 @@ namespace TreasureRun.Patches
         [HarmonyPostfix, HarmonyPatch(typeof(BuildingManager), "Update")]
         private static void UpdatePostfix(BuildingManager __instance)
         {
-            if (!ModConfig.DragToBuild.Value || !__instance.buildMode || !Shift || !Input.GetMouseButton(0)) { painting = false; return; }
+            if (!ModConfig.DragToBuild.Value || !__instance.buildMode || !Shift || !Input.GetMouseButton(0)
+                || (Input.GetMouseButtonDown(0) && UI.ClickPriority.PointerOverUi())) { painting = false; return; }
             Vector2Int? cell = Hovered(__instance);
             if (cell == null) return;
             if (!painting || Input.GetMouseButtonDown(0))
@@ -75,6 +76,7 @@ namespace TreasureRun.Patches
         /// <summary>The position to build on a cell, or null if it isn't free grass.</summary>
         private static Vector3? FreeCell(Vector2Int c, LayerMask mask)
         {
+            if (Ascensions.Phase3.MegaMortarPatches.UnderMega(c.x, c.y)) return null;
             if (!Physics.Raycast(new Vector3(c.x, 40f, c.y), Vector3.down, out RaycastHit hit, 80f, mask, QueryTriggerInteraction.Ignore)) return null;
             if (hit.collider.gameObject.layer != LayerMask.NameToLayer("Grass")) return null;
             var pos = new Vector3(c.x, Mathf.Round(3f * hit.point.y) / 3f, c.y);

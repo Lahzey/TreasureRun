@@ -51,6 +51,18 @@ namespace TreasureRun.Ascensions.Phase3
         internal GameObject Plinth => plinth;
         private bool shellFired;
 
+        /// <summary>
+        /// See-through while the player builds (alpha of its materials: base, barrel, plinth), see <see cref="SetGhosted"/>.
+        /// Unlit alpha-blended copies (Fx.GhostMaterial, the Necropolis ghosts' technique): the Standard shader's Fade
+        /// variant is stripped from the game build, so a Fade copy only rendered lighter, not see-through.
+        /// </summary>
+        public const float GhostAlpha = 0.35f;
+        private bool ghosted;
+        private readonly Dictionary<Renderer, Material[]> solid = new Dictionary<Renderer, Material[]>();
+        private static readonly Dictionary<Material, Material> fadeCopies = new Dictionary<Material, Material>();
+        /// <summary>Whether it is see-through right now (the player is building), for tests.</summary>
+        public bool Ghosted => ghosted;
+
         /// <summary>Modules hidden inside Mega Mortars (each Mega Mortar is one tower but Size² modules).</summary>
         public static int ExtraModules => All.Where(m => m != null && !m.Dissolved && m.IsMega).Sum(m => m.Size * m.Size - 1);
 
@@ -89,6 +101,7 @@ namespace TreasureRun.Ascensions.Phase3
 
         protected override void OnDestroy()
         {
+            SetGhosted(false);
             All.Remove(this);
             if (plinth != null) Destroy(plinth);
             if (box != null) { box.size = boxSize; box.center = boxCenter; }
@@ -111,6 +124,7 @@ namespace TreasureRun.Ascensions.Phase3
         /// <summary>Turns this tower into the Mega Mortar of a fused square: moves, grows, takes the averaged progress.</summary>
         internal void BecomeMega(MortarSquare square, float lowY, float topY, MortarProgress p)
         {
+            SetGhosted(false); // new models and collider; Update turns it see-through again while building
             Size = square.Size;
             (originX, originZ) = (square.X, square.Z);
             LowY = lowY;
@@ -213,9 +227,50 @@ namespace TreasureRun.Ascensions.Phase3
             return list;
         }
 
-        /// <summary>Barrel recoil: pushed in fast (0.06 s), eases back out (0.45 s).</summary>
+        /// <summary>
+        /// While the player builds, a Mega Mortar turns see-through (every renderer of it: base, barrel, plinth), so the
+        /// cells behind it can be seen; the placement ray passes through it and its square (<see cref="MegaMortarPatches"/>).
+        /// </summary>
+        private void SetGhosted(bool on)
+        {
+            if (on == ghosted) return;
+            ghosted = on;
+            if (on)
+            {
+                solid.Clear();
+                foreach (MeshRenderer r in GetComponentsInChildren<MeshRenderer>())
+                {
+                    if (r == null) continue;
+                    Material[] mats = r.sharedMaterials;
+                    solid[r] = mats;
+                    var faded = new Material[mats.Length];
+                    for (int i = 0; i < mats.Length; i++)
+                    {
+                        Material m = mats[i];
+                        if (m == null) continue;
+                        if (!fadeCopies.TryGetValue(m, out Material f) || f == null)
+                        {
+                            Color tint = m.mainTexture != null ? new Color(0.85f, 0.85f, 0.85f) : (m.HasProperty("_Color") ? m.color : Color.grey);
+                            fadeCopies[m] = f = Fx.GhostMaterial(m.mainTexture, new Color(tint.r, tint.g, tint.b, GhostAlpha)) ?? m;
+                        }
+                        faded[i] = f;
+                    }
+                    r.sharedMaterials = faded;
+                }
+            }
+            else
+            {
+                foreach (var kv in solid)
+                    if (kv.Key != null) kv.Key.sharedMaterials = kv.Value;
+                solid.Clear();
+            }
+        }
+
+        /// <summary>Barrel recoil: pushed in fast (0.06 s), eases back out (0.45 s); see-through while building.</summary>
         private void Update()
         {
+            bool building = IsMega && !Dissolved && BuildingManager.instance != null && BuildingManager.instance.buildMode;
+            if (building != ghosted) SetGhosted(building);
             if (recoil < 0f || barrel == null) return;
             recoil += Time.deltaTime;
             const float kick = 0.06f, back = 0.45f;
@@ -518,6 +573,49 @@ namespace TreasureRun.Ascensions.Phase3
             f.currentPrice = f.basePrice + owned * f.priceIncrease;
             f.sellPrice = f.basePrice + (owned - 1) * f.priceIncrease;
             if (f.myBuildButton != null) f.myBuildButton.UpdatePriceText();
+        }
+
+        /// <summary>Is this cell under a Mega Mortar?</summary>
+        internal static bool UnderMega(int x, int z) =>
+            MortarModule.All.Any(m => m != null && m.IsMega && !m.Dissolved && m.Square.Contains(x, z));
+
+        /// <summary>
+        /// Build mode: the hover ray passes through Mega Mortars and the cells they stand on (their colliders and the
+        /// terrain of their square), so the cell behind one is the one picked: from the slanted camera a big Mega Mortar
+        /// and its raised tiles would otherwise hide the cells behind it. The cells of the square are never offered.
+        /// Runs after the War Blimp's deck hook and leaves a deck to it; only steps in when something was skipped.
+        /// </summary>
+        [HarmonyPrefix, HarmonyPatch(typeof(BuildingManager), nameof(BuildingManager.SamplePoint)), HarmonyPriority(Priority.LowerThanNormal)]
+        private static bool SamplePointPrefix(BuildingManager __instance, ref bool __result)
+        {
+            if (Camera.main == null || BlimpDeckPatches.OverDeck || !MortarModule.All.Any(m => m != null && m.IsMega && !m.Dissolved)) return true;
+            Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
+            RaycastHit[] hits = Physics.RaycastAll(ray, 2000f, __instance.buildableMask, QueryTriggerInteraction.Ignore);
+            if (hits.Length == 0) return true;
+            System.Array.Sort(hits, (a, b) => a.distance.CompareTo(b.distance));
+            int grass = LayerMask.NameToLayer("Grass");
+            int first = -1;
+            for (int i = 0; i < hits.Length; i++)
+            {
+                Collider col = hits[i].collider;
+                MortarModule m = col.GetComponentInParent<MortarModule>();
+                if (m != null && m.IsMega) continue;
+                // A point exactly on a cell border belongs to neither side: nudge it along the ray before rounding.
+                Vector3 p = hits[i].point + ray.direction * 0.01f;
+                if (col.gameObject.layer == grass && UnderMega(Mathf.RoundToInt(p.x), Mathf.RoundToInt(p.z))) continue;
+                first = i;
+                break;
+            }
+            if (first == 0) return true; // nothing in the way: vanilla's own sampling
+            __result = false;
+            if (first < 0) { __instance.HideGhost(); return false; }
+            RaycastHit hit = hits[first];
+            if (hit.collider.gameObject.layer != grass) { __instance.HideGhost(); return false; }
+            var cell = new Vector3(Mathf.Round(hit.point.x), Mathf.Round(3f * hit.point.y) / 3f, Mathf.Round(hit.point.z));
+            if (Vector3.SqrMagnitude(hit.point - cell) >= 0.25f) { __instance.HideGhost(); return false; }
+            __instance.DisplayGhost(cell, cell.y > 0.34f ? "+" + (Mathf.RoundToInt(cell.y * 3f) - 1) : "");
+            __result = true;
+            return false;
         }
 
         [HarmonyPostfix, HarmonyPatch(typeof(Tower), nameof(Tower.SetStats))]

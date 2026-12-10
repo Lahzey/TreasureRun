@@ -324,6 +324,14 @@ namespace TreasureRun.Pois
                 btn.onClick.AddListener(() => ClickBuy(s));
                 offers.Add(new OfferWidget { Slot = slot, Button = btn, ButtonImage = btnImg, Label = label });
 
+                if (asc != null && !sold && MerchantStock.ComesWithTarget(t))
+                {
+                    // The tower comes free with the ascension: a green tag across the card's top left corner.
+                    RectTransform tag = Place(MenuKit.Rect("FreeTower", card), 0f, 1f, 0f, 1f, -8f, -6f, 172f, 30f);
+                    tag.localRotation = Quaternion.Euler(0f, 0f, 8f);
+                    Frame(tag, new Color(0.08f, 0.32f, 0.1f), new Color(0.24f, 0.66f, 0.28f), 2f);
+                    Label(tag, $"+ Free {asc.TargetName}", 18, Color.white, TextAnchor.MiddleCenter, FontStyle.Bold);
+                }
                 if (slot == m.DiscountSlot && !sold)
                 {
                     RectTransform ribbon = Place(MenuKit.Rect("Discount", card), 1f, 1f, 1f, 1f, -104f, -6f, 8f, 30f);

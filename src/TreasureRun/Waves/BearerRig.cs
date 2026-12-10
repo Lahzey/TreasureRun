@@ -24,10 +24,14 @@ namespace TreasureRun.Waves
         private static readonly Dictionary<BearerKind, Layout> Layouts = new Dictionary<BearerKind, Layout>
         {
             { BearerKind.Architect, new Layout { Folder = "monsters/architect", SizeX = 24, SizeY = 26, Scale = 0.3f, Stride = 0.32f } },
-            { BearerKind.TreasureTroll, new Layout { Folder = "monsters/treasure_troll", SizeX = 30, SizeY = 34, Scale = 0.46875f, Stride = 0.7f } },
+            // The troll's cycle is two of the vanilla Troll's 0.75 strides (one rock from side to side, two hops).
+            { BearerKind.TreasureTroll, new Layout { Folder = "monsters/treasure_troll", SizeX = 30, SizeY = 34, Scale = 0.46875f, Stride = 1.5f } },
             { BearerKind.TreasureTurtle, new Layout { Folder = "monsters/treasure_turtle", SizeX = 26, SizeY = 40, Scale = 0.46875f, Stride = 0.5f } },
             { BearerKind.ArcaneThief, new Layout { Folder = "monsters/arcane_thief", SizeX = 38, SizeY = 30, Scale = 0.46875f, Stride = 0.75f } },
         };
+
+        /// <summary>The Treasure Troll's walk, from the vanilla Troll's WalkAnimator: hop height and side-to-side sway (degrees).</summary>
+        public const float TrollHop = 0.1f, TrollSway = 10f;
 
         public static Vector3 ColliderSize(BearerKind k)
         {
@@ -218,15 +222,10 @@ namespace TreasureRun.Waves
             switch (Kind)
             {
                 case BearerKind.TreasureTroll:
-                    // A heavy, rolling stomp: the body sways onto each leg, the arms swing against the legs, the club bobs.
-                    parts["leg_left"].localRotation = R(28f * s, 0f, 0f);
-                    parts["leg_right"].localRotation = R(-28f * s, 0f, 0f);
-                    parts["body"].localRotation = R(4f + 1.5f * breathe, 4f * s, 5f * s);
-                    parts["arm_left"].localRotation = R(-24f * s, 0f, -4f);
-                    parts["arm_right"].localRotation = R(12f * s - 6f + 3f * breathe, 0f, 4f);
-                    parts["head"].localRotation = R(-3f + 3f * Mathf.Sin(age * 1.3f), -3f * s + 6f * Mathf.Sin(age * 0.6f), 0f);
-                    parts["club"].localRotation = R(8f * Mathf.Sin(Tau * phase + 1f), 0f, 0f);
-                    lift.localPosition = new Vector3(0f, 0.025f * Mathf.Abs(s2), 0f);
+                    // Like a vanilla monster (WalkAnimator): the whole troll stays still in itself, hops with every step
+                    // and rocks from side to side, one full rock every two steps. The vanilla Troll's sway and hop.
+                    lift.localPosition = new Vector3(0f, TrollHop * Mathf.Abs(c), 0f);
+                    lift.localRotation = R(0f, 0f, TrollSway * s);
                     break;
                 case BearerKind.TreasureTurtle:
                     // Slow diagonal paddling; the shell rocks; the head pokes out and draws back.

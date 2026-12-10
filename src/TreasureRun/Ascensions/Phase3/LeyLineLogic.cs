@@ -58,7 +58,8 @@ namespace TreasureRun.Ascensions.Phase3
     }
 
     /// <summary>
-    /// Ley Line Network (Mana Siphon, Legendary): siphons next to each other (4 neighbours, any height) form a network.
+    /// Ley Line Network (Mana Siphon, Legendary): siphons next to each other (4 neighbours, any height) form a network,
+    /// and it continues through a crystal as through a siphon (siphons on either side of a crystal are one network).
     /// Only siphons that touch a crystal themselves ("taps") gather; the others just connect. Each tap gathers its rate ×
     /// (1 + ½ per further crystal in the network), rounded down: with C crystals, rate × (C + 1) / 2. Linking distant
     /// crystals raises every tap; adding siphons doesn't (at most 4 taps per crystal).
@@ -99,6 +100,11 @@ namespace TreasureRun.Ascensions.Phase3
                     if (i != j && siphons[i].Touches(siphons[j])) neighbours[i].Add(j);
             }
 
+            // Crystals are nodes of the network too: siphons on either side of a crystal (or of crystals touching each
+            // other) are one network. Nodes 0..n-1 are siphons, n.. are crystals.
+            int m = crystals.Count;
+            var crystalOf = new int[m];
+            for (int c = 0; c < m; c++) crystalOf[c] = -1;
             var queue = new Queue<int>();
             for (int start = 0; start < n; start++)
             {
@@ -110,14 +116,26 @@ namespace TreasureRun.Ascensions.Phase3
                 queue.Enqueue(start);
                 while (queue.Count > 0)
                 {
-                    int s = queue.Dequeue();
-                    net.Siphons.Add(s);
-                    foreach (int t in neighbours[s])
-                        if (r.NetworkOf[t] < 0) { r.NetworkOf[t] = id; queue.Enqueue(t); }
+                    int node = queue.Dequeue();
+                    LeyCell at;
+                    if (node < n)
+                    {
+                        net.Siphons.Add(node);
+                        at = siphons[node];
+                        foreach (int t in neighbours[node])
+                            if (r.NetworkOf[t] < 0) { r.NetworkOf[t] = id; queue.Enqueue(t); }
+                    }
+                    else
+                    {
+                        net.Crystals.Add(node - n);
+                        at = crystals[node - n];
+                        for (int s = 0; s < n; s++)
+                            if (r.NetworkOf[s] < 0 && at.Touches(siphons[s])) { r.NetworkOf[s] = id; queue.Enqueue(s); }
+                    }
+                    for (int c = 0; c < m; c++)
+                        if (crystalOf[c] < 0 && at.Touches(crystals[c])) { crystalOf[c] = id; queue.Enqueue(n + c); }
                 }
-                for (int c = 0; c < crystals.Count; c++)
-                    foreach (int s in net.Siphons)
-                        if (siphons[s].Touches(crystals[c])) { net.Crystals.Add(c); break; }
+                net.Crystals.Sort();
                 net.IncomePerTap = TapIncome(net.Crystals.Count, ratePerCrystal);
                 foreach (int s in net.Siphons)
                 {

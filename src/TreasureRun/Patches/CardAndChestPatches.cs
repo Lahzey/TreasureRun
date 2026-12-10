@@ -36,6 +36,9 @@ namespace TreasureRun.Patches
         [HarmonyPrefix, HarmonyPatch(typeof(TreasureUI), nameof(TreasureUI.Open))]
         private static bool TreasureUIOpenPrefix(TreasureUI __instance)
         {
+            // The Goblin Architect's blueprint uses the chest's popup.
+            Waves.BlueprintPickup blueprint = __instance.myChest != null ? __instance.myChest.GetComponent<Waves.BlueprintPickup>() : null;
+            if (blueprint != null) { blueprint.OpenFrom(__instance); return false; }
             if (!TreasureRunMode.Active) return true;
 
             SFXManager.instance.PlaySound(Sound.CritBig, __instance.myChest.transform.position);

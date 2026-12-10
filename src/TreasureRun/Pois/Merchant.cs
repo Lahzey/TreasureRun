@@ -254,6 +254,9 @@ namespace TreasureRun.Pois
             rm.Spend(price);
             Record.Set("bought" + slot, 1f);
             Record.Set("spent", Record.Get("spent") + price);
+            // An ascension of a tower or building the player doesn't have brings it along (MerchantStock).
+            AscensionDef asc = AscensionRegistry.ForTreasure(Stock[slot]);
+            if (asc != null) AscensionTargets.EnsureOwned(asc.Target);
             TreasureInventory.Grant(Stock[slot]);
             SoundLibrary.PlayUi(SoundBuy, 0.9f);
             Plugin.Log.LogInfo($"{Def.Name}: bought {Stock[slot].Name} for {price} gold.");
@@ -289,10 +292,14 @@ namespace TreasureRun.Pois
     /// <summary>What a merchant offers: three distinct treasures that could be offered right now, by kind.</summary>
     public static class MerchantStock
     {
+        /// <summary>Weight of an ascension of a tower or building the player already has, against one that comes with it.</summary>
+        public const float OwnedTargetWeight = 4f;
+
         /// <summary>
         /// All treasures a merchant of this kind could offer now (no duplicates of <paramref name="taken"/>). The Ascension
-        /// Merchant may offer several ascensions of the same tower (only one can be bought anyway); the others keep offers
-        /// of one exclusion group apart, as treasure offers do.
+        /// Merchant may offer several ascensions of the same tower (only one can be bought anyway), and ascensions of towers
+        /// and buildings the player doesn't have yet: bought, they bring the tower along (<see cref="ComesWithTarget"/>).
+        /// The others keep offers of one exclusion group apart, as treasure offers do.
         /// </summary>
         public static List<TreasureDef> Candidates(MerchantKind kind, List<TreasureDef> taken)
         {
@@ -304,10 +311,25 @@ namespace TreasureRun.Pois
             {
                 if (kind == MerchantKind.Legendary && r != Rarity.Legendary) continue;
                 if (r == Rarity.Mythical && RarityInfo.Weight(Rarity.Mythical, 1) <= 0f) continue;
-                all.AddRange(TreasureDraft.Available(r, run, asc ? new List<TreasureDef>() : taken)
+                all.AddRange(TreasureDraft.Available(r, run, asc ? new List<TreasureDef>() : taken, asc ? (System.Func<TreasureDef, bool>)AscensionOnSale : null)
                     .Where(t => Merchant.IsAscension(t) == asc && !taken.Contains(t)));
             }
             return all;
+        }
+
+        /// <summary>The Ascension Merchant's rule: the tower is in play, owned, or can still be unlocked.</summary>
+        private static bool AscensionOnSale(TreasureDef t)
+        {
+            AscensionDef def = AscensionRegistry.ForTreasure(t);
+            if (def == null) return t.IsAvailable == null || t.IsAvailable(TreasureRunMode.Run);
+            return AscensionTargets.InPlay(def.Target) || AscensionTargets.Owned(def.Target) || AscensionTargets.UnlockCard(def.Target) != null;
+        }
+
+        /// <summary>An ascension whose tower or building the player doesn't have yet: buying it unlocks that too.</summary>
+        public static bool ComesWithTarget(TreasureDef t)
+        {
+            AscensionDef def = AscensionRegistry.ForTreasure(t);
+            return def != null && !AscensionTargets.InPlay(def.Target) && !AscensionTargets.Owned(def.Target);
         }
 
         public static List<TreasureDef> Roll(MerchantKind kind, int level)
@@ -332,16 +354,21 @@ namespace TreasureRun.Pois
                 foreach (int r in new[] { (int)rolled - d, (int)rolled + d })
                 {
                     List<TreasureDef> pool = all.Where(t => (int)t.Rarity == r).ToList();
-                    if (pool.Count > 0) return Weighted(pool, t => t.Weight);
+                    if (pool.Count > 0) return Weighted(pool, t => TreasureWeights.Own(t, TreasureRunMode.Run));
                 }
             return null;
         }
 
-        /// <summary>Legendary / Ascension: weighted by the rarity weights of the wave and the treasure's own weight.</summary>
+        /// <summary>
+        /// Legendary / Ascension: weighted by the rarity weights of the wave and the treasure's own weight; ascensions of
+        /// towers the player has count <see cref="OwnedTargetWeight"/> times.
+        /// </summary>
         private static TreasureDef RollWeighted(MerchantKind kind, int level, List<TreasureDef> taken)
         {
             List<TreasureDef> pool = Candidates(kind, taken);
-            return pool.Count == 0 ? null : Weighted(pool, t => t.Weight * Mathf.Max(0.01f, RarityInfo.Weight(t.Rarity, level)));
+            RunState run = TreasureRunMode.Run;
+            return pool.Count == 0 ? null : Weighted(pool, t => TreasureWeights.Own(t, run) * Mathf.Max(0.01f, RarityInfo.Weight(t.Rarity, level))
+                                                                * (kind == MerchantKind.Ascension && !ComesWithTarget(t) ? OwnedTargetWeight : 1f));
         }
 
         private static TreasureDef Weighted(List<TreasureDef> pool, System.Func<TreasureDef, float> weight)

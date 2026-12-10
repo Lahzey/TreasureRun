@@ -232,9 +232,16 @@ namespace TreasureRun.Tests
             Assert.That(r.Networks.Count, Is.EqualTo(1));
             Assert.That(r.Income, Is.EqualTo(new[] { 0, 1 }));
 
-            // Two separate networks share a crystal: it counts for both. No crystal: no income.
+            // The network continues through a crystal as through a siphon: siphons on either side of it are one network.
+            // No crystal: no income.
             r = LeyLineLogic.Solve(Cells((0, 0), (2, 0), (9, 9)), Cells((1, 0)));
             Assert.That(r.Income, Is.EqualTo(new[] { 1, 1, 0 }));
+            Assert.That(r.NetworkOf[0], Is.EqualTo(r.NetworkOf[1]), "linked through the crystal");
+            Assert.That(r.Networks[r.NetworkOf[0]].Crystals.Count, Is.EqualTo(1));
+            // Linked through the middle crystal, each tap sees all three crystals (2 each, not 1 + 1 as two networks).
+            r = LeyLineLogic.Solve(Cells((0, 0), (2, 0)), Cells((-1, 0), (1, 0), (3, 0)));
+            Assert.That(r.Networks.Count, Is.EqualTo(1));
+            Assert.That(r.Income, Is.EqualTo(new[] { 2, 2 }));
         }
 
         [Test]

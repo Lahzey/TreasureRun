@@ -27,6 +27,7 @@ namespace VoxTool
                     case "extract": return Extract(args.Skip(1).ToArray());
                     case "preview": return PreviewCmd(args.Skip(1).ToArray());
                     case "info": return Info(args.Skip(1).ToArray());
+                    case "diff": return Diff(args.Skip(1).ToArray());
                     case "slices": return Slices(args.Skip(1).ToArray());
                     case "build": return Build(args.Skip(1).ToArray());
                     case "compose": return Compose(args.Skip(1).ToArray());
@@ -49,6 +50,7 @@ namespace VoxTool
             Console.WriteLine("VoxTool extract <rippedAssetsDir> <outDir> [--filter text] [--scene SceneName] [--no-preview]");
             Console.WriteLine("VoxTool preview <file.vox> [out.png]");
             Console.WriteLine("VoxTool info <file.vox>");
+            Console.WriteLine("VoxTool diff <a.vox> <b.vox>   (voxels added, removed or recoloured from a to b; 0 when a recipe reproduces a hand-edited model)");
             return 2;
         }
 
@@ -307,6 +309,32 @@ namespace VoxTool
                 Console.WriteLine($"{m.Name}: {m.SizeX}x{m.SizeY}x{m.SizeZ}, {m.CountFilled()} voxels, {used.Count} colours");
             }
             return 0;
+        }
+
+        /// <summary>
+        /// Voxel by voxel comparison of two models (by colour, so palette order doesn't matter): what b adds, removes or
+        /// recolours against a. After a model was edited by hand, change its recipe until this prints no differences.
+        /// </summary>
+        private static int Diff(string[] args)
+        {
+            if (args.Length < 2) return Usage();
+            VoxModel a = VoxFile.Read(args[0])[0], b = VoxFile.Read(args[1])[0];
+            Console.WriteLine($"sizes {a.SizeX}x{a.SizeY}x{a.SizeZ} / {b.SizeX}x{b.SizeY}x{b.SizeZ}, voxels {a.CountFilled()} / {b.CountFilled()}");
+            string Rgb(VoxModel m, byte i) { uint c = m.Palette[i]; return $"rgb({c & 0xFF},{(c >> 8) & 0xFF},{(c >> 16) & 0xFF})"; }
+            int sx = Math.Max(a.SizeX, b.SizeX), sy = Math.Max(a.SizeY, b.SizeY), sz = Math.Max(a.SizeZ, b.SizeZ);
+            int added = 0, removed = 0, recoloured = 0;
+            for (int z = 0; z < sz; z++)
+                for (int y = 0; y < sy; y++)
+                    for (int x = 0; x < sx; x++)
+                    {
+                        byte ca = a.Get(x, y, z), cb = b.Get(x, y, z);
+                        if (ca == 0 && cb == 0) continue;
+                        if (ca == 0) { added++; Console.WriteLine($"+ {x},{y},{z} {Rgb(b, cb)}"); }
+                        else if (cb == 0) { removed++; Console.WriteLine($"- {x},{y},{z} {Rgb(a, ca)}"); }
+                        else if (Rgb(a, ca) != Rgb(b, cb)) { recoloured++; Console.WriteLine($"~ {x},{y},{z} {Rgb(a, ca)} -> {Rgb(b, cb)}"); }
+                    }
+            Console.WriteLine($"{added} added, {removed} removed, {recoloured} recoloured");
+            return added + removed + recoloured == 0 ? 0 : 1;
         }
 
         private static string Sanitize(string s)

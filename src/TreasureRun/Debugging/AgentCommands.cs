@@ -380,7 +380,7 @@ namespace TreasureRun.Debugging
             if (blueprint != null)
             {
                 if (CardManager.instance.drawingCards || TreasureOfferUI.IsShowing) return "pick the open choice first";
-                blueprint.SpawnUI();
+                blueprint.Use();
                 return "opened a blueprint: a choice of tower unlocks (see 'agent look'); run 'agent chests' again for the rest";
             }
             TreasureChest[] chests = UnityEngine.Object.FindObjectsOfType<TreasureChest>();

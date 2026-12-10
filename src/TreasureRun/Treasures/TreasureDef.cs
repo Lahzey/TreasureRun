@@ -18,8 +18,17 @@ namespace TreasureRun.Treasures
         /// <summary>Extra availability condition (e.g. "Radar unlocked"). Null = always available.</summary>
         public Func<RunState, bool> IsAvailable;
 
-        /// <summary>Relative weight within its rarity.</summary>
+        /// <summary>Relative weight within its rarity (see <see cref="TreasureWeights"/>).</summary>
         public float Weight = 1f;
+
+        /// <summary>A weight that depends on the run, in place of <see cref="Weight"/> (null: the fixed weight).</summary>
+        public Func<RunState, float> WeightFor;
+
+        /// <summary>
+        /// While this treasure is owned, other treasures' weights are multiplied by this (1: unchanged), once per copy:
+        /// e.g. making the treasures of one tower likelier. Null: no effect on others.
+        /// </summary>
+        public Func<TreasureDef, float> Boosts;
 
         /// <summary>Unique treasures can be owned once; non-unique ones stack.</summary>
         public bool Unique = true;

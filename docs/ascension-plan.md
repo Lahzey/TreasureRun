@@ -213,7 +213,7 @@ For checks of the form "set up a situation, expect an outcome", a deterministic 
 | Nest of Bats | Bats retarget when their target dies or leaves range; nearer targets are picked more often |
 | Ritual of the Sun | Ring detection: triangle, square and 6-ring found; a chain without a cycle isn't; 2-cycles prevented. **Built** (4 tests): also a straight row isn't a ring (the middle obelisk blocks the end-to-end beam), the larger range counts, two beams per obelisk, the same links for any build order, centroid and radius, averaged stats with 100% burn, Focus Fire |
 | Particle Accelerator | Charges in 30 s with enough mana and never faster without Ley Lines; stops below 25%; only Ley networks plugged into the core shorten it |
-| Ley Line Network | Flood fill networks; income = siphons × crystals touched |
+| Ley Line Network | Flood fill networks through siphons and crystals (a crystal links the siphons on either side of it); income = siphons × crystals touched |
 
 The balance framework ([balance-framework.md](balance-framework.md)) writes the **balance report** ([balance-report.md](balance-report.md), dev command `balance report`). Each ascension has a spec in `Balance/Specs/ContentSpecs.cs`, mostly a proxy marked for the M8 simulation.
 

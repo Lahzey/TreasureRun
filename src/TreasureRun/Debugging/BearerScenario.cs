@@ -179,7 +179,13 @@ namespace TreasureRun.Debugging
             CardManager cm = CardManager.instance;
             int unlocks = BlueprintOffer.Unlocks(cm).Count;
             c.Info($"{unlocks} unlocks to choose from");
+            c.Expect(bp.transform.Find("TR_BlueprintSparkles") != null, "it sparkles like a chest");
             bp.SpawnUI();
+            yield return c.Wait(0.2f);
+            TreasureUI popup = Object.FindObjectsOfType<TreasureUI>().FirstOrDefault(u => u.myChest == bp.gameObject);
+            c.Expect(popup != null && popup.GetComponentsInChildren<UnityEngine.UI.Text>(true).Any(t => t.text == BlueprintPickup.Title),
+                     "a click shows the chest's popup, titled for the blueprint");
+            if (popup != null) popup.Open(); else bp.Use();
             yield return c.Wait(0.3f);
             int shown = Mathf.Min(Mathf.Max(1, cm.baseCardDraw), unlocks);
             c.Expect(cm.drawingCards, "it opens a card choice");

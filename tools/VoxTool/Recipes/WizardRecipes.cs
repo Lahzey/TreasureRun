@@ -21,9 +21,11 @@ namespace VoxTool.Recipes
         private static readonly uint Ice = C(168, 228, 255), IceWhite = C(232, 250, 255), IceDeep = C(104, 184, 238);
         private static readonly uint Bone = C(232, 226, 204), Ghoul = C(120, 255, 150), GhoulDark = C(46, 128, 76);
         private static readonly uint Copper = C(186, 116, 52), CopperDark = C(136, 80, 34);
-        private static readonly uint Arcane = C(74, 52, 104), ArcaneDark = C(52, 36, 76), Rune = C(255, 150, 60), RuneHot = C(255, 214, 120), Ember = C(255, 124, 40);
+        private static readonly uint Rune = C(255, 150, 60), RuneHot = C(255, 214, 120), Ember = C(255, 124, 40);
         private static readonly uint Orb = C(150, 220, 255), OrbWhite = C(236, 252, 255);
         private static readonly uint Cloth = C(226, 222, 210);
+        /// <summary>The tower's stone with a purple cast: the chimney is built of it, so it blends in yet stays arcane.</summary>
+        private static readonly uint ArcaneStone = C(112, 100, 130), ArcaneStoneDark = C(88, 78, 108);
 
         // ------------------------------------------------------------------ the tower
 
@@ -95,20 +97,24 @@ namespace VoxTool.Recipes
 
         // ------------------------------------------------------------------ fire: the arcane chimney
 
-        /// <summary>A plain chimney segment: a round ring of arcane stone, 5 across, 2 high (the game stacks them from the ground up).</summary>
+        /// <summary>
+        /// A plain chimney segment: a round ring of the tower's stone, 5 across, 2 high (the game stacks them from the
+        /// ground up), with purple-cast stones checkered into its upper course.
+        /// </summary>
         public static VoxModel ChimneyRing()
         {
             var c = new VoxCanvas(5, 5, 2);
-            c.Cylinder(2f, 2f, 0, 1, 2.45f, Arcane);
-            c.Recolor((x, y, z, col) => z == 1 && (x + y) % 2 == 0, ArcaneDark);
+            c.Cylinder(2f, 2f, 0, 1, 2.45f, Stone);
+            c.Recolor((x, y, z, col) => z == 0 && (x + y) % 3 == 0, StoneDark);
+            c.Recolor((x, y, z, col) => z == 1 && (x + y) % 2 == 0, ArcaneStone);
             return c.ToModel("chimney_ring");
         }
 
-        /// <summary>A rune segment: dark arcane stone with a glowing rune on each of four sides.</summary>
+        /// <summary>A rune segment: darker, purple-cast stone with a glowing rune on each of four sides.</summary>
         public static VoxModel ChimneyRune()
         {
             var c = new VoxCanvas(5, 5, 2);
-            c.Cylinder(2f, 2f, 0, 1, 2.45f, ArcaneDark);
+            c.Cylinder(2f, 2f, 0, 1, 2.45f, ArcaneStoneDark);
             foreach (var (x, y) in new[] { (2, 0), (2, 4), (0, 2), (4, 2) }) { c.Set(x, y, 0, Rune); c.Set(x, y, 1, RuneHot); }
             return c.ToModel("chimney_rune");
         }
@@ -117,9 +123,9 @@ namespace VoxTool.Recipes
         public static VoxModel ChimneyCrown()
         {
             var c = new VoxCanvas(7, 7, 4);
-            c.Cylinder(3f, 3f, 0, 0, 2.5f, Arcane);
-            c.Cylinder(3f, 3f, 1, 1, 3.0f, Arcane);
-            c.Cylinder(3f, 3f, 2, 2, 3.4f, ArcaneDark, hollow: true, wall: 1.1f);
+            c.Cylinder(3f, 3f, 0, 0, 2.5f, Stone);
+            c.Cylinder(3f, 3f, 1, 1, 3.0f, ArcaneStone);
+            c.Cylinder(3f, 3f, 2, 2, 3.4f, ArcaneStoneDark, hollow: true, wall: 1.1f);
             c.Cylinder(3f, 3f, 3, 3, 3.5f, Gold, hollow: true, wall: 1.0f);
             c.Cylinder(3f, 3f, 2, 2, 2.2f, Ember);
             c.Set(3, 3, 2, RuneHot);

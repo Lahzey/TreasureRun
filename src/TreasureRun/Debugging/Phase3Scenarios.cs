@@ -183,6 +183,28 @@ namespace TreasureRun.Debugging
             c.Expect(Vector3.Distance(new Vector3(mega.transform.position.x, 0f, mega.transform.position.z), center) < 0.01f, "the Mega Mortar stands in the middle of its square");
             c.Expect(c.BuildAt("Morter", ox + 1, oz + 1) == null, "its tiles can't be built on");
 
+            // In build mode it turns see-through (unlit alpha-blended copies of every part), and back afterwards.
+            BuildButtonUI mortarButton = Resources.FindObjectsOfTypeAll<BuildButtonUI>()
+                .FirstOrDefault(b => b != null && b.gameObject.scene.IsValid() && b.myTowerType == TowerType.Morter);
+            if (mortarButton != null)
+            {
+                BuildingManager bm = BuildingManager.instance;
+                bm.EnterBuildMode(mortarButton.tower, fly.currentPrice, fly.priceIncrease, TowerType.Morter);
+                yield return c.Wait(0.2f);
+                var parts = mega.GetComponentsInChildren<MeshRenderer>();
+                c.Expect(mega.Ghosted && parts.Length > 0 && parts.All(r => r.sharedMaterials.All(m => m != null && m.shader.name == "Sprites/Default" && m.color.a < 0.5f)),
+                         $"see-through while building ({parts.Length} parts, all alpha-blended)");
+                Vector3 at = mega.transform.position;
+                DevConsole.Execute(string.Format(System.Globalization.CultureInfo.InvariantCulture, "zoom 2.6 {0:0.##} {1:0.##}", at.x, at.z));
+                yield return c.Wait(0.3f);
+                c.Shot("mega_building");
+                bm.ExitBuildMode();
+                yield return c.Wait(0.2f);
+                c.Expect(!mega.Ghosted && parts.All(r => r == null || r.sharedMaterials.All(m => m != null && m.shader.name != "Sprites/Default")),
+                         "solid again after building");
+            }
+            else c.Info("no Mortar build button: build-mode look not checked");
+
             Tower a = mega.Tower, single = loose.Tower;
             if (a.heightBonus == single.heightBonus)
             {
