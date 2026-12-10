@@ -20,6 +20,8 @@ namespace TreasureRun.Debugging
         public abstract string Description { get; }
         /// <summary>True if the scenario changes the run for good (e.g. grants a treasure); such scenarios run last.</summary>
         public virtual bool Permanent => false;
+        /// <summary>Only run by name (long measurements), not by <c>scenario all</c>.</summary>
+        public virtual bool Manual => false;
         public abstract IEnumerator Run(ScenarioContext c);
     }
 
@@ -175,6 +177,7 @@ namespace TreasureRun.Debugging
         private readonly Dictionary<TowerType, long> byType = new Dictionary<TowerType, long>();
         public readonly float StartTime = Time.time;
         public long Total { get; private set; }
+        public long Hits { get; private set; }
 
         public DamageMeter() { Combat.EnemyDamaged += OnHit; }
 
@@ -183,6 +186,7 @@ namespace TreasureRun.Debugging
             byType.TryGetValue(r.Source, out long v);
             byType[r.Source] = v + r.DamageDealt;
             Total += r.DamageDealt;
+            Hits++;
         }
 
         public long Of(TowerType t) => byType.TryGetValue(t, out long v) ? v : 0;
@@ -209,6 +213,7 @@ namespace TreasureRun.Debugging
             new SpeedControlScenario(),
             new UnlockDrawScenario(),
             new BearerScenario(),
+            new AscensionBenchScenario(),
         }.Concat(Phase1Scenarios.All).Concat(Phase2Scenarios.All).Concat(Phase3Scenarios.All).Concat(BalanceScenarios.All).Concat(PoiScenarios.All).ToList();
 
         private static Runner runner;
@@ -216,7 +221,7 @@ namespace TreasureRun.Debugging
         public static void Start(string which)
         {
             List<Scenario> list = which.Equals("all", StringComparison.OrdinalIgnoreCase)
-                ? All.OrderBy(s => s.Permanent ? 1 : 0).ToList()
+                ? All.Where(s => !s.Manual).OrderBy(s => s.Permanent ? 1 : 0).ToList()
                 : All.Where(s => s.Name.IndexOf(which, StringComparison.OrdinalIgnoreCase) >= 0).ToList();
             if (list.Count == 0) { DevConsole.Print($"No scenario matches '{which}'."); return; }
             if (runner == null)

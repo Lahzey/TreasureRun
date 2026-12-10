@@ -120,12 +120,12 @@ enum Rarity { Common, Uncommon, Rare, Epic, Legendary, Mythical }
 - **Card/treasure rules** (`Cards/CardRules.cs`, `docs/content-rules.md`): castle bans by content tag, castle-exclusive cards (also in normal mode) and treasures, starting cards, max-health costs.
 - **Implemented castles** (balance notes in `docs/balance-todo.md`):
   - **Rogue Tower** (default, vanilla)
-  - **Castle Town**: 1.5 × level gold per building next to the castle; 1.5× monsters, 2/3 kill gold.
-  - **Arcane Spire**: 1 health; leaking monsters are destroyed for 5 mana per damage point and still drop kill gold; full mana at start, +5 mana every 2.5 s during waves (each pulse is a lightning bolt from a corner crystal); keeps the corner mana crystals; Mana Siphon unlocked. Animated: floating crystal (also in the menu) and a rune circle across the base; on obliteration the crystal glows and lights up.
-  - **Gilded Vault** (bank): no monster gold; each wave pays 8 × level + level² plus 4% interest (cap 25 × level) as income; kill-gold content banned; vault cards (Vault Interest, Deeper Vaults, Royal Charter).
-  - **Siege Workshop**: the castle cannon is a hosted vanilla Cannon tower (tower menu, levels, upgrades, priorities, range 12; never counts as a built tower, cannot be demolished) with a voxel cannon turret on the roof; towers cost 2×; cards Heavier Shot, Quick Reload and Long Barrel; treasures Wall Cannons and Catapult (rotating weapons on the castle), Grapeshot, Incendiary Shells, Siege Engineer, Grand Bombard and Trebuchet Battery.
-  - **Necropolis**: 6 health; kills within 10.5 of the castle rise as blue ghosts (20% health; the monster's palette remapped to blue) that walk the path backwards and explode on contact; graves on the start tile; Haunted House unlocked; houses pay nothing.
-  - **Druid Grove**: 20 health; trees 1.5× more often, 6 at the start, regrowth after each wave; chopping heals 1; no houses, graves or iron veins (content that needs them is banned); card Heartwood I–III; treasures Sapling Seeds, Ironbark and Golden Sap.
+  - **Castle Town**: 2 × level gold per building next to the castle; 1.5× monsters at 2/3 kill gold; houses twice as often, the hamlet tile (RHamlet) far more likely and forced from wave 4 until one stands.
+  - **Arcane Spire**: 1 health; leaking monsters are destroyed for 10 mana per damage point and still drop kill gold; full mana at start, +5 mana every 2.5 s during waves (each pulse is a lightning bolt from a corner crystal); keeps the corner mana crystals; Mana Siphon unlocked. Animated: floating crystal (also in the menu) and a rune circle across the base; on obliteration the crystal glows and lights up.
+  - **Gilded Vault** (bank): no monster gold; each wave pays 10 × level + 1.25 × level² plus 4% interest (cap 25 × level) as income; kill-gold content banned; vault cards (Vault Interest, Deeper Vaults, Royal Charter).
+  - **Siege Workshop**: the castle cannon is a hosted vanilla Cannon tower (tower menu, levels, upgrades, priorities, range 12; never counts as a built tower, cannot be demolished) with a voxel cannon turret on the roof; towers cost 1.5×; cards Heavier Shot, Quick Reload and Long Barrel; treasures Wall Cannons and Catapult (rotating weapons on the castle), Grapeshot, Incendiary Shells, Siege Engineer, Grand Bombard and Trebuchet Battery.
+  - **Necropolis**: 8 health; kills within 10.5 of the castle rise as blue ghosts (20% health; the monster's palette remapped to blue) that walk the path backwards and explode on contact; graves on the start tile; Haunted House unlocked; houses pay nothing.
+  - **Druid Grove**: 20 health; trees 2.4× as often, 6 at the start, regrowth after each wave weighted towards the grove; every tree pays 33% gold; towers next to a tree or the grove +20% attack speed (green leaves); chopping heals 1; no houses, graves or iron veins (content that needs them is banned); card Heartwood I–III; treasures Sapling Seeds, Ironbark and Golden Sap.
   - **Colosseum**: every 5th wave, one champion replaces the regular monsters (the wave's health × 1.2, heavy castle damage, drops a chest).
   - **Crow's Nest**: a tall tower with one building cell on top that counts as +10 high ground (although it is visually higher); the start tile's free cells are filled with iron veins.
   - **Glass Fortress**: no health (any leak is fatal, health changes have no effect, skull in the HUD); castle-health content banned; max-health costs are free; the model is drawn see-through (Standard shader in Fade mode).
@@ -166,7 +166,7 @@ Treasures that turn a tower into something new. They share an exclusion group pe
   - Four-engine bomber with spinning propellers.
 - **War Blimp** (Mythical): huge, slow (1.5 speed, 40°/s turns).
   - Hovers over the densest crowd in Radar range.
-  - Fires a gatling gun continuously (vanilla bullets at the Radar's fire rate, no magazine) and drops bombs onto monsters on the track.
+  - Fires a gatling gun continuously (vanilla bullets, one every 2 Radar intervals at 25% damage, no magazine). The bombs it once dropped were removed in the big balance test (docs/balance-todo.md).
   - **Tower deck:** an invisible trigger on an unused layer. A `BuildingManager.SamplePoint` / `Build` prefix shows the ghost on the deck and parents the built tower to it, so it flies along.
     - Deck towers count as +3 high ground; their range is extended for their altitude.
     - Radars and Shredder/Encampment can't go on the deck.

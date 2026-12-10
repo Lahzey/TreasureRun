@@ -199,10 +199,17 @@ namespace TreasureRun.Waves
         /// tests the defence for.
         /// </summary>
         public BoardVariant[] Favours = new BoardVariant[0], Punishes = new BoardVariant[0];
+        /// <summary>
+        /// Horde waves: the monsters spread over the spawn points go lane by lane in blocks (AABBCCDD at 4 lanes: the first
+        /// quarter of the wave from one point, then the next) instead of in turn (ABCDABCD), so each lane meets a full
+        /// horde for a while. Only for groups on <see cref="LaneRoute.All"/>; the same at 1 lane.
+        /// </summary>
+        public bool LaneBlocks;
 
         public Wave Add(Group g) { Groups.Add(g); return this; }
         public Wave Favouring(params BoardVariant[] v) { Favours = v; return this; }
         public Wave Punishing(params BoardVariant[] v) { Punishes = v; return this; }
+        public Wave InLaneBlocks() { LaneBlocks = true; return this; }
         public Wave Add(IEnumerable<Group> gs) { Groups.AddRange(gs); return this; }
 
         /// <summary>The groups' monsters, sizes, timing and gold for a run's classes (the same in every lane mode).</summary>

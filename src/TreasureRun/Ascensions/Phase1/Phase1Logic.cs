@@ -195,7 +195,11 @@ namespace TreasureRun.Ascensions.Phase1
         public const int BaseBats = 10;
         public const int BatsPerCard = 3;
         /// <summary>Seconds between bites of one bat.</summary>
-        public const float BiteInterval = 1f;
+        public const float BiteInterval = 1.5f;
+        /// <summary>A bite's share of the lair's damage (full damage measured about 17x a plain lair on single monsters).</summary>
+        public const float BiteDamage = 0.15f;
+
+        public static int BiteDamageOf(int lairDamage) => Mathf.Max(1, Mathf.RoundToInt(lairDamage * BiteDamage));
         /// <summary>Extra bleed per bite (1 = bleed stacks equal to 100% of the damage dealt), on top of the lair's own.</summary>
         public const float BiteBleed = 1f;
 

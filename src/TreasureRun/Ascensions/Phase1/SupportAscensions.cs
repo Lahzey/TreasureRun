@@ -192,7 +192,7 @@ namespace TreasureRun.Ascensions.Phase1
             {
                 Id = Id, Name = "Nest of Bats", Rarity = Rarity.Rare, Kind = AscensionKind.Augment,
                 Target = AscensionTarget.VampireLair, Component = typeof(NestOfBats), CardModel = "ascensions/vampire_lair/nest_of_bats",
-                Description = $"{NestOfBatsLogic.BaseBats} bats fly out to monsters in range and bite each once a second for the lair's damage, " +
+                Description = $"{NestOfBatsLogic.BaseBats} bats fly out to monsters in range and bite every {NestOfBatsLogic.BiteInterval:0.#} s for {NestOfBatsLogic.BiteDamage:P0} of the lair's damage, " +
                               $"causing bleed equal to {NestOfBatsLogic.BiteBleed:P0} of it. They prefer nearby monsters.",
             });
         }
@@ -298,7 +298,7 @@ namespace TreasureRun.Ascensions.Phase1
                 if (b.Bite < NestOfBatsLogic.BiteInterval) continue;
                 b.Bite = 0f;
                 Tower t = Tower;
-                b.Target.TakeDamage(TowerType.VampireLair, t.damage, t.healthDamage, t.armorDamage, t.shieldDamage, t.slowPercent,
+                b.Target.TakeDamage(TowerType.VampireLair, NestOfBatsLogic.BiteDamageOf(t.damage), t.healthDamage, t.armorDamage, t.shieldDamage, t.slowPercent,
                                     t.bleedPercent + NestOfBatsLogic.BiteBleed, t.burnPercent, t.poisonPercent, t.critChance, t.stunChance);
                 SoundLibrary.Play("ascensions/nest_of_bats/bat_bite", next, 0.6f, 0.1f, 3);
             }

@@ -41,8 +41,8 @@ namespace TreasureRun.Ascensions
                 $"(built at the Radar's fire rate) and carpet-bomb the track along the line that hits the most monsters: " +
                 $"one bomb every {CarpetBomber.DropInterval:0.0} s, {CarpetBomber.BombDamageFactor:0}x damage in a small area.");
             Add(WarBlimpId, "War Blimp", "Airship Mast", Rarity.Mythical, AscensionKind.Replace, "planes/war_blimp",
-                "Radar biplanes become huge, slow war blimps that hover over the thickest crowd, fire a gatling gun " +
-                "without pause and drop bombs on the track. Each blimp carries a tower slot on its deck: " +
+                "Radar biplanes become huge, slow war blimps that hover over the thickest crowd and fire a gatling gun " +
+                "without pause. Each blimp carries a tower slot on its deck: " +
                 $"build any tower there and it flies along (counts as +{WarBlimp.DeckHeightBonus} high ground).");
         }
 

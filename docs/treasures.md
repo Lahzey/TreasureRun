@@ -7,7 +7,7 @@ Generated from the source (`src/TreasureRun/Treasures/Effects`, console command 
 
 | Treasure | Effect | Module |
 |---|---|---|
-| **Armor Piercers** (`armor_piercers`) | All towers deal +7 damage multiplier against armor. | Placeholder |
+| **Armor Piercers** (`armor_piercers`) | All towers deal +10 damage multiplier against armor. | Placeholder |
 | **Cryo Conductor** (`cryo_conductor`) | Slowed enemies take +2 damage from direct hits for every 15% slow on them. | Combat |
 | **Field Rations** (`field_rations`) | At the end of every wave, the castle heals 1 health. | Placeholder |
 | **First Strike** (`first_strike`) | The first hit against each enemy deals 50% more damage. | Combat |
@@ -16,7 +16,7 @@ Generated from the source (`src/TreasureRun/Treasures/Effects`, console command 
 | **Oiled Gears** (`oiled_gears`) | All towers attack 18% faster. | Placeholder |
 | **Permafrost** (`permafrost`) | Every direct hit chills (3% slow per 100 damage). Freezes last 50% longer and no longer get shorter when an enemy is frozen repeatedly. | Combat |
 | **Piggy Bank** (`piggy_bank`) | At the end of each wave, gain 7 × level gold. | Starter |
-| **Prodigy** (`prodigy`) | Newly built towers start at level 10. | Build |
+| **Prodigy** (`prodigy`) | Newly built towers start at level 8. | Build |
 | **Repeater** (`repeater`) | Fires 3-bolt bursts at one target: 50 % more damage per second. Bolts still in the air when their target dies are lost. | Ascension |
 | **Scavenger** (`scavenger`) | Enemies killed by a critical hit drop +12 gold. | Economy |
 | **Seeker Rounds** (`seeker_rounds`) | Ballista bolts and biplane bullets home in on their target. | Build |
@@ -28,7 +28,7 @@ Generated from the source (`src/TreasureRun/Treasures/Effects`, console command 
 | **War Chest** (`war_chest`) | Gain 300 + 20 × level gold now. | Placeholder |
 | **Whetstone** (`whetstone`) | All towers deal +4 damage. | Starter |
 | **Witch's Brew** (`witchs_brew`) | Direct hits on poisoned enemies also apply burn equal to 125% of the damage. | Combat |
-| **Woodcutter's Luck** (`woodcutters_luck`) | Chopping a tree has a 15% chance to drop a treasure chest. | Economy |
+| **Woodcutter's Luck** (`woodcutters_luck`) | Chopping a tree has a 20% chance to drop a treasure chest. | Economy |
 
 ## Uncommon
 
@@ -43,7 +43,7 @@ Generated from the source (`src/TreasureRun/Treasures/Effects`, console command 
 | **Firing Line** (`firing_line`) | Adds a "Set Target" button to the Cannon: pick a spot on the map and the cannon fires in that direction non-stop while a wave is on, whether or not a monster is in range. Its balls fly faster and further. | Ascension |
 | **Hemorrhage** (`hemorrhage`) | Critical hits apply bleed equal to 175% of the damage they dealt. | Combat |
 | **Hoarder** (`hoarder`) | Towers deal 2% more damage for every treasure you own. | Build |
-| **Icicle Cannon** (`icicle_cannon`) | Instead of dropping snowflakes, the keep fires icicles in a straight line that pierce every monster they pass (3x damage) and slow them. Base range 6. | Ascension |
+| **Icicle Cannon** (`icicle_cannon`) | Instead of dropping snowflakes, the keep fires icicles in a straight line that pierce every monster they pass (full damage, one every 2.5 s) and slow them. Base range 6. | Ascension |
 | **Iron Gate** (`iron_gate`) | +6 maximum castle health. Also heals 6. | Placeholder |
 | **Keen Eye** (`keen_eye`) | All towers gain +23% crit chance. | Starter |
 | **Loan Shark** (`loan_shark`) | Gain 1800 gold now. Repay 150 gold at the start of each of the next 10 waves (you can go into debt). | Economy |
@@ -63,8 +63,8 @@ Generated from the source (`src/TreasureRun/Treasures/Effects`, console command 
 | **Arcane Overflow** (`arcane_overflow`) | While your mana is above 90%, mana-using towers deal 75% more damage. | Combat |
 | **Arsenal** (`arsenal`) | All towers deal 25% more damage. | Placeholder |
 | **Bulwark** (`bulwark`) | Each wave, your castle ignores the first 2 damage it would take. | Build |
-| **Cluster Munitions** (`cluster_munitions`) | Shells split into 5 bomblets in mid-air, each with 70 % of the damage and 60 % of the blast radius. They land close together: a monster in the middle can be hit by all of them. | Ascension |
-| **Eagle Eye** (`eagle_eye`) | All towers gain +1.75 range. | Placeholder |
+| **Cluster Munitions** (`cluster_munitions`) | Shells split into 5 bomblets in mid-air, each with 55 % of the damage and 60 % of the blast radius. They land close together: a monster in the middle can be hit by all of them. | Ascension |
+| **Eagle Eye** (`eagle_eye`) | All towers gain +1.5 range. | Placeholder |
 | **Executioner** (`executioner`) | Enemies below 20% health take 3.5x damage from everything. | Combat |
 | **Fragmentation** (`fragmentation`) | Mortar shells burst into 3 extra blasts around the impact, each as large and as strong as the shell's own. | Build |
 | **Frost Nova** (`frost_nova`) | Every direct hit chills (6.5% slow per 100 damage), and freezing an enemy slows all enemies within 2 range by 25%. | Combat |
@@ -72,15 +72,15 @@ Generated from the source (`src/TreasureRun/Treasures/Effects`, console command 
 | **High Ground** (`high_ground`) | Elevation bonuses to damage and range are doubled. | Build |
 | **Jackpot** (`jackpot`) | Every 100th enemy killed drops 15 × level gold. | Economy |
 | **Lightning Rod** (`lightning_rod`) | Towers within 2.5 range of a Tesla Coil attack 100% faster. | Build |
-| **Nest of Bats** (`nest_of_bats`) | 10 bats fly out to monsters in range and bite each once a second for the lair's damage, causing bleed equal to 100 % of it. They prefer nearby monsters. | Ascension |
+| **Nest of Bats** (`nest_of_bats`) | 10 bats fly out to monsters in range and bite every 1.5 s for 15 % of the lair's damage, causing bleed equal to 100 % of it. They prefer nearby monsters. | Ascension |
 | **Overkill** (`overkill`) | Towers deal 12% more damage, and excess damage from a killing blow hits the nearest enemy within 3 range. | Combat |
 | **Proving Ground** (`test_ascension`) | Development test ascension: Ballistas wear the Siege Workshop cannon and gain +5 base damage. | Ascension |
 | **Quick Study** (`quick_study`) | Level-up card draws happen every wave instead of every 2. | Starter |
 | **Ricochet Bolts** (`ricochet_bolts`) | Ballista hits bounce to the 2 nearest other enemies within 3 range for 50% damage. | Build |
 | **Shatter** (`shatter`) | Slowed or frozen enemies take 30% more damage from direct hits. | Combat |
 | **Springald** (`springald`) | Fires heavy bolts that pierce up to 5 monsters: full damage to the first, 20 % less of it to each one after. | Ascension |
-| **Static Arc** (`static_arc`) | Direct hits have a 14% chance to arc to 2 nearby enemies, repeating the hit on them. | Combat |
-| **Strike Fighter** (`strike_fighter`) | Radar biplanes become jet fighters: 2.2x flight speed, much tighter turns, 67 % faster fire, a bigger magazine and instant retargeting. | Ascension |
+| **Static Arc** (`static_arc`) | Direct hits have a 12% chance to arc to 2 nearby enemies, repeating the hit on them. | Combat |
+| **Strike Fighter** (`strike_fighter`) | Radar biplanes become jet fighters: 2.2x flight speed, much tighter turns, 43 % faster fire, a bigger magazine and instant retargeting. | Ascension |
 | **Supercapacitor** (`supercapacitor`) | Tesla Coils attack 15% slower but deal 5x damage. | Build |
 | **Supercharge** (`supercharge`) | Each attack also gives the other towers in the coil's range +50 % attack speed for 2.5 s. Buffs from different coils stack. | Ascension |
 | **Thunderclap** (`thunderclap`) | All towers attack 25% faster and gain +6% stun chance. | Starter |
@@ -96,15 +96,15 @@ Generated from the source (`src/TreasureRun/Treasures/Effects`, console command 
 | Treasure | Effect | Module |
 |---|---|---|
 | **Beam Cannon** (`beam_cannon`) | Fires a continuous beam at its target while there is mana: 1.6x the damage per second for 1.2x the mana. The beam hits the first monster in its way. | Ascension |
-| **Bladestorm** (`bladestorm`) | Big saw blades circle the Shredder at the edge of its range and cut every monster they pass (75 % damage per pass, with bleed). More range means a bigger circle with more blades, more attack speed spins them faster. Monsters right next to it are safe. Base range 2. | Ascension |
-| **Carpet Bomber** (`carpet_bomber`) | Radar biplanes become heavy bombers. Instead of shooting they store up to 20 bombs (built at the Radar's fire rate) and carpet-bomb the track along the line that hits the most monsters: one bomb every 0.2 s, 4x damage in a small area. | Ascension |
+| **Bladestorm** (`bladestorm`) | Big saw blades circle the Shredder at the edge of its range and cut every monster they pass (40 % damage per pass, with bleed). More range means a bigger circle with more blades, more attack speed spins them faster. Monsters right next to it are safe. Base range 2. | Ascension |
+| **Carpet Bomber** (`carpet_bomber`) | Radar biplanes become heavy bombers. Instead of shooting they store up to 20 bombs (built at the Radar's fire rate) and carpet-bomb the track along the line that hits the most monsters: one bomb every 0.2 s, 3x damage in a small area. | Ascension |
 | **Contagion** (`contagion`) | When an enemy dies, its bleed, burn and poison spread to up to 6 nearby enemies. | Combat |
 | **Dead Man's Land** (`dead_mans_land`) | Mines stay on the path after the wave ends. A mine thrown onto another one adds a charge to it: a mine with several charges explodes again and again while monsters stand on it. | Ascension |
 | **Glass Cannon** (`glass_cannon`) | All towers deal 70% more damage. Your castle's maximum health is halved. | Combat |
 | **Hex of Frailty** (`hex_of_frailty`) | Your first hit on an enemy hexes it. Hexed enemies take +4 to every damage multiplier. | Combat |
-| **Hivemind** (`hivemind`) | Every tower deals +1 damage for every 2 towers you own. | Starter |
+| **Hivemind** (`hivemind`) | Every tower deals +1 damage for every 3 towers you own. | Starter |
 | **Hwacha** (`hwacha`) | Instead of cannonballs, fires a volley of 20 rockets that land around the target, each with a small blast (55 % damage, 30 % burn). Reloads 2x as long and cannot target monsters within 2 of the cart. | Ascension |
-| **Magma Lobber** (`magma_lobber`) | Instead of flames, slowly lobs big balls of magma: 4x damage to every monster in a large blast, which also catch fire (+100 % burn). The magma pool left behind keeps hurting and burning monsters in it (20 % of the damage per second each). Base range 8. | Ascension |
+| **Magma Lobber** (`magma_lobber`) | Instead of flames, slowly lobs big balls of magma: 8x damage to every monster in a large blast, which also catch fire (+100 % burn). The magma pool left behind keeps hurting and burning monsters in it (20 % of the damage per second each). Base range 8. | Ascension |
 | **Retribution** (`retribution`) | Whenever your castle takes damage, all enemies within 6 range of it take 10% of their maximum health. | Build |
 | **Sealed Fate** (`sealed_fate`) | Each stab of a spirit sword does 1 more damage than the last instead of 1 less, up to 3× the first. Swords never let go before their victim dies. | Ascension |
 | **Triple Threat** (`triple_threat`) | Enemies suffering from bleed, burn and poison at the same time take 2.5x damage. | Combat |
@@ -141,6 +141,6 @@ Generated from the source (`src/TreasureRun/Treasures/Effects`, console command 
 | **Midas Touch** (`midas_touch`) | Gold from monsters, income buildings and trees is doubled. | Starter |
 | **Ritual of the Sun** (`ritual_of_the_sun`) | Show your devotion and be rewarded. Obelisks link with beams of light; close a circle and the sun strikes its centre, burning every monster inside with the circle's average damage (100% burn, wider with more obelisks). Outside circles: 25 % burn. | Ascension |
 | **Time Dilation** (`time_dilation`) | All enemies move 50% slower. | Meta |
-| **War Blimp** (`war_blimp`) | Radar biplanes become huge, slow war blimps that hover over the thickest crowd, fire a gatling gun without pause and drop bombs on the track. Each blimp carries a tower slot on its deck: build any tower there and it flies along (counts as +3 high ground). | Ascension |
+| **War Blimp** (`war_blimp`) | Radar biplanes become huge, slow war blimps that hover over the thickest crowd and fire a gatling gun without pause. Each blimp carries a tower slot on its deck: build any tower there and it flies along (counts as +3 high ground). | Ascension |
 
 Total: 110

@@ -33,7 +33,7 @@ namespace TreasureRun.Treasures.Effects
             Add("shatter", "Shatter", Rarity.Rare,
                 "Slowed or frozen enemies take 30% more damage from direct hits.", tags: new[] { "freeze", "slow", "damage" });
             Add("static_arc", "Static Arc", Rarity.Rare,
-                "Direct hits have a 14% chance to arc to 2 nearby enemies, repeating the hit on them.", tags: new[] { "proc", "chain" });
+                "Direct hits have a 12% chance to arc to 2 nearby enemies, repeating the hit on them.", tags: new[] { "proc", "chain" });
             Add("overkill", "Overkill", Rarity.Rare,
                 "Towers deal 12% more damage, and excess damage from a killing blow hits the nearest enemy within 3 range.", tags: new[] { "on-death", "chain" });
             Add("frost_nova", "Frost Nova", Rarity.Rare,
@@ -135,7 +135,7 @@ namespace TreasureRun.Treasures.Effects
             if (r.WasCrit && !r.Killed && Has("hemorrhage") && !e.bleedImmune && r.DamageDealt > 0)
                 e.bleed += r.DamageDealt * 7 / 4;
 
-            if (r.CanProc && Has("static_arc") && Luck.Check(LuckCategory.Proc, 0.14f))
+            if (r.CanProc && Has("static_arc") && Luck.Check(LuckCategory.Proc, 0.12f))
             {
                 Vector3 from = e.transform.position;
                 foreach (Enemy target in Combat.NearestEnemies(from, 2.5f, 2, e))

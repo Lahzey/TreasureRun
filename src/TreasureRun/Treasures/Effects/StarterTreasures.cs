@@ -65,7 +65,7 @@ namespace TreasureRun.Treasures.Effects
 
             // ---------- Epic ----------
             Add("hivemind", "Hivemind", Rarity.Epic,
-                "Every tower deals +1 damage for every 2 towers you own.",
+                "Every tower deals +1 damage for every 3 towers you own.",
                 (run, restoring) => TowerManager.instance.UpdateAllTowers(), // bonus applied in TowerStatPatches
                 "power", "many-towers");
 

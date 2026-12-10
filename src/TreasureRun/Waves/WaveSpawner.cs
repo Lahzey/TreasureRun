@@ -132,6 +132,9 @@ namespace TreasureRun.Waves
 
             var one = new Dictionary<int, Waypoint>();
             int round = 0;
+            // Horde waves: the spread monsters' place in the whole wave picks their lane, in blocks.
+            int blockTotal = r.Def.LaneBlocks ? events.Count(ev => !r.Groups[ev.G].Def.Chest && r.Groups[ev.G].Def.Route == LaneRoute.All) : 0;
+            int blockIndex = 0;
             double t = 0;
             foreach (var e in events)
             {
@@ -145,7 +148,9 @@ namespace TreasureRun.Waves
                     if (g.Def.Chest) SpawnMiniBoss(sm, g);
                     else
                     {
-                        Waypoint at = Point(sm, g.Def.Route, e.G, e.I, e.N, one, ref round);
+                        Waypoint at = blockTotal > 0 && g.Def.Route == LaneRoute.All
+                            ? Point(sm, LaneRoute.Rotate, e.G, blockIndex++, blockTotal, one, ref round)
+                            : Point(sm, g.Def.Route, e.G, e.I, e.N, one, ref round);
                         if (at != null) SpawnOne(sm, g, at);
                     }
                 }

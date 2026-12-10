@@ -46,7 +46,7 @@ namespace TreasureRun.Recording
     internal static class RunRecorder
     {
         /// <summary>2: every line carries the run id and its sequence number (docs/run-recording.md).</summary>
-        public const int Schema = 2;
+        public const int Schema = 4;
 
         private static IRunSink sink;
         private static string runId;
@@ -59,6 +59,27 @@ namespace TreasureRun.Recording
         private static int waveNumber, kills, leaks, castleDamage, waveGold0;
         private static float waveStart;
         private static readonly Dictionary<string, long> damage = new Dictionary<string, long>();
+        /// <summary>A damage source that replaces the tower type while set (castle mechanics, see <see cref="As"/>).</summary>
+        private static string sourceOverride;
+
+        /// <summary>
+        /// Records the damage dealt inside the scope under <paramref name="source"/> instead of the tower type the hit
+        /// names: castles whose own mechanics deal damage (the Necropolis's minions, the Siege Workshop's cannon) show up
+        /// as themselves. Effects that tick later (bleed, burn) stay with vanilla's sources.
+        /// </summary>
+        public static SourceScope As(string source)
+        {
+            var scope = new SourceScope(sourceOverride);
+            sourceOverride = source;
+            return scope;
+        }
+
+        public readonly struct SourceScope : IDisposable
+        {
+            private readonly string previous;
+            public SourceScope(string previous) { this.previous = previous; }
+            public void Dispose() => sourceOverride = previous;
+        }
         private static int lastDraw;
 
         // automated runs (dev console, scenarios, the autoplay bot): flagged so they can be told apart from played ones
@@ -258,7 +279,7 @@ namespace TreasureRun.Recording
                     Vector3 p = t.transform.position;
                     j.Str("type", t.towerType.ToString()).Num("x", p.x).Num("z", p.z).Num("y", p.y).Num("level", t.level)
                      .Num("damage", t.damage).Num("h", t.healthDamage).Num("a", t.armorDamage).Num("s", t.shieldDamage)
-                     .Num("interval", 60.0 / Math.Max(0.001, t.rpm)).Num("range", t.range).Num("crit", t.critChance).Num("stun", t.stunChance)
+                     .Num("interval", t.rps > 0f ? t.rps : 60.0 / Math.Max(0.001, t.rpm)).Num("range", t.range).Num("crit", t.critChance).Num("stun", t.stunChance)
                      .Num("slow", t.slowPercent).Num("bleed", t.bleedPercent).Num("burn", t.burnPercent).Num("poison", t.poisonPercent)
                      .Num("blast", t.blastRadius).Num("mana", t.consumesMana ? t.finalManaConsumption : 0);
                     if (asc != null && asc.Def != null) j.Str("ascension", asc.Def.Id);
@@ -293,7 +314,7 @@ namespace TreasureRun.Recording
             if (__state < 0 || __instance == null) return;
             int dealt = __state - (Mathf.Max(0, __instance.health) + __instance.armor + __instance.shield);
             if (dealt <= 0) return;
-            string k = whoHitMe.ToString();
+            string k = sourceOverride ?? whoHitMe.ToString();
             damage[k] = (damage.TryGetValue(k, out long v) ? v : 0) + dealt;
         }
 

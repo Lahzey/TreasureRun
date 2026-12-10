@@ -237,7 +237,7 @@ namespace TreasureRun.Debugging
             DamageMeter m = c.Meter();
             yield return c.Wait(20f);
             float pulse = t.damage * t.healthDamage / t.rps;
-            float bites = NestOfBatsLogic.BaseBats * t.damage * t.healthDamage / NestOfBatsLogic.BiteInterval;
+            float bites = NestOfBatsLogic.BaseBats * NestOfBatsLogic.BiteDamageOf(t.damage) * t.healthDamage / NestOfBatsLogic.BiteInterval;
             c.ExpectNear(m.PerSecond(TowerType.VampireLair), pulse + bites, (pulse + bites) * 0.25f, "lair damage per second (pulse + bites)");
             yield return Phase1Scenarios.Picture(c, go, "bats", 3.5f);
         }

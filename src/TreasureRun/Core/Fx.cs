@@ -13,7 +13,7 @@ namespace TreasureRun.Core
         private static Material glowMaterial;
         private static Mesh cube;
 
-        private static Mesh Cube()
+        internal static Mesh Cube()
         {
             if (cube != null) return cube;
             GameObject tmp = GameObject.CreatePrimitive(PrimitiveType.Cube);

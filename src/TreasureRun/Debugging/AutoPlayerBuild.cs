@@ -189,8 +189,9 @@ namespace TreasureRun.Debugging
             if (rm.gold < use.Price + reserve) { saving = starving && planned > 0; return false; }
             if (use == siphon) return Place(siphon.Prefab, crystalSide.Value, siphon.Price, m, "siphon by a crystal");
             // A bank works anywhere: on a cell no tower wants (little track in reach, no house beside it).
+            // In Castle Town a bank beside the castle also pays the town's income.
             Vector2Int? spot = m.CellsNear(6f).Where(c => m.Height(c) != null && !HouseSide(c, m))
-                .OrderBy(c => m.Coverage(new Vector3(c.x, m.Height(c).Value, c.y), 5f)).Cast<Vector2Int?>().FirstOrDefault();
+                .OrderBy(c => TownSide(c) ? 0 : 1).ThenBy(c => m.Coverage(new Vector3(c.x, m.Height(c).Value, c.y), 5f)).Cast<Vector2Int?>().FirstOrDefault();
             return spot != null && Place(bank.Prefab, spot.Value, bank.Price, m, "bank on a poor cell");
         }
 
@@ -214,6 +215,15 @@ namespace TreasureRun.Debugging
         }
 
         // ------------------------------------------------------------------ houses
+
+        /// <summary>Castle Town: the 12 cells sharing an edge with the castle pay like a house side (CastleTownBehaviour).</summary>
+        private static bool TownSide(Vector2Int c)
+        {
+            if (!(Castles.CastleRuntime.Behaviour is Castles.CastleTownBehaviour)) return false;
+            Vector3 castle = Core.GameHelpers.CastlePosition;
+            int dx = Math.Abs(c.x - Mathf.RoundToInt(castle.x)), dz = Math.Abs(c.y - Mathf.RoundToInt(castle.z));
+            return (dx == 2 && dz <= 1) || (dz == 2 && dx <= 1);
+        }
 
         private bool HouseSide(Vector2Int c, BotMap m) =>
             SpawnManager.instance.houses.Any(h => h != null && m.FreeSides(h.transform.position).Contains(c));
@@ -341,7 +351,10 @@ namespace TreasureRun.Debugging
             double reach = Math.Pow(Math.Min(12, i.Range), 1.2);
             double v = i.Damage / Math.Max(0.1, i.Interval) * Hits(i) * i.Accuracy * fit * reach / Math.Max(1, k.Price);
             int n = Math.Max(1, towers.Length);
-            if (k.Area && towers.Count(t => IsArea(t.towerType)) < 0.3 * n) v *= 1.8;
+            // Castle Town's 1.5x monsters call for far more area damage.
+            bool town = Castles.CastleRuntime.Behaviour is Castles.CastleTownBehaviour;
+            if (k.Area && towers.Count(t => IsArea(t.towerType)) < (town ? 0.55 : 0.3) * n) v *= 1.8;
+            if (k.Area && town) v *= 1.5;
             if (k.Area && w.Crowd) v *= 2;
             if (w.S >= 0.25 && i.ShieldMult > i.HealthMult && towers.Count(t => t.shieldDamage > t.healthDamage) < 3) v *= 2.5;
             if (w.A >= 0.25 && i.ArmorMult > i.HealthMult && towers.Count(t => t.armorDamage > t.healthDamage) < 3) v *= 2;
@@ -373,9 +386,16 @@ namespace TreasureRun.Debugging
             return (best, top);
         }
 
-        /// <summary>The best cells, best first (a cell beside an undefended house counts a third more).</summary>
+        /// <summary>
+        /// The best cells, best first (a cell beside an undefended house counts a third more; in the Druid Grove a cell
+        /// next to a tree or the grove counts its haste; in the Necropolis track covered near the castle, where kills
+        /// rise as minions, counts up to 60% more).
+        /// </summary>
         private List<(Vector2Int Cell, double Score)> RankCells(Kind k, BotMap m)
         {
+            bool grove = Castles.CastleRuntime.Behaviour is Castles.DruidGroveBehaviour;
+            bool necropolis = Castles.CastleRuntime.Behaviour is Castles.NecropolisBehaviour;
+            Vector3 castle = Core.GameHelpers.CastlePosition;
             float far = BotMap.RangeAt(k.Prefab, 2f);
             var houseSides = new HashSet<Vector2Int>(SpawnManager.instance.houses.Where(h => h != null && BotMap.DefendersOf(h) < 2)
                 .SelectMany(h => m.FreeSides(h.transform.position)));
@@ -385,7 +405,15 @@ namespace TreasureRun.Debugging
                 float? h = m.Height(c);
                 if (h == null) continue;
                 double s = m.Score(new Vector3(c.x, h.Value, c.y), BotMap.RangeAt(k.Prefab, h.Value));
-                if (houseSides.Contains(c)) s *= 1.33;
+                if (houseSides.Contains(c) || TownSide(c)) s *= 1.33;
+                Vector3 at = new Vector3(c.x, h.Value, c.y);
+                if (grove && Castles.DruidGroveBehaviour.Hasted(at)) s *= Castles.DruidGroveLogic.HasteFactor(true);
+                if (necropolis && s > 0)
+                {
+                    float range = BotMap.RangeAt(k.Prefab, h.Value);
+                    double all = m.Coverage(at, range);
+                    if (all > 0) s *= 1 + 0.6 * m.CoverageWithin(at, range, castle, Castles.NecropolisBehaviour.RiseRadius) / all;
+                }
                 if (s > 0) list.Add((c, s));
             }
             return list.OrderByDescending(x => x.Item2).ToList();

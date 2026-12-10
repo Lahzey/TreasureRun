@@ -7,18 +7,21 @@ namespace TreasureRun.Ascensions
 {
     /// <summary>
     /// War Blimp (Mythical): a huge, slow airship. It hovers over the densest crowd of monsters in Radar range, fires a
-    /// gatling gun continuously (one vanilla bullet per Radar shot interval, no magazine), drops bombs while it is over
-    /// the track with monsters below, and carries a tower deck (<see cref="BlimpDeck"/>): a tower built there flies
+    /// gatling gun continuously (fast, light bullets, no magazine) and carries a tower deck (<see cref="BlimpDeck"/>): a tower built there flies
     /// along.
     /// </summary>
     internal sealed class WarBlimp : AscendedPlane
     {
         public const float MaxSpeed = 1.5f, Accel = 0.6f, TurnRate = 40f, Altitude = 4.4f;
         public const float GatlingRange = 8.5f;
-        /// <summary>Seconds per bomb = the Radar's seconds per shot × this.</summary>
-        public const float BombIntervalFactor = 15f;
-        public const float BombDamageFactor = 3f;
-        public const float BlastRadius = 1f;
+        /// <summary>
+        /// One gatling bullet per this many Radar shot intervals, each dealing <see cref="GatlingDamageFactor"/> of the
+        /// Radar's damage. A gatling should fire fast, so the damage per bullet is the knob (designer): unlike a plane,
+        /// which spends most of its time lining up an approach, the slow blimp stays on target and realises almost all
+        /// of its paper damage (1 bullet per interval at full damage measured about 4,300 damage a second at level 1).
+        /// </summary>
+        public const float GatlingIntervalFactor = 2f;
+        public const float GatlingDamageFactor = 0.25f;
         /// <summary>High ground a tower on the deck counts as having (its real height would give about +15).</summary>
         public const int DeckHeightBonus = 3;
         /// <summary>Blimp hulls (axis to axis) closer than this push each other apart; the hull is ~2.2 wide.</summary>
@@ -33,9 +36,8 @@ namespace TreasureRun.Ascensions
         private static readonly Vector3 EnvelopeCentre = new Vector3(16f, 32f, 18.5f);
         private static readonly Vector3 DeckTop = new Vector3(16f, 32f, 31f);
         private static readonly Vector3 GatlingPoint = new Vector3(16f, 40f, -1.6f);
-        private static readonly Vector3 BombBay = new Vector3(16f, 31f, 0f);
 
-        private float speed, yaw, bank, retarget, fireTimer, bombTimer, spin;
+        private float speed, yaw, bank, retarget, fireTimer, spin;
         private bool placed;
         private Vector3 hoverTarget;
         private Transform gatling, barrels;
@@ -107,7 +109,6 @@ namespace TreasureRun.Ascensions
             if (retarget <= 0f) { retarget = 1f; hoverTarget = PickHoverPoint(); }
             Move(dt);
             Gatling(dt);
-            Bombs(dt);
         }
 
         private Vector3 Forward => new Vector3(Mathf.Sin(yaw * Mathf.Deg2Rad), 0f, Mathf.Cos(yaw * Mathf.Deg2Rad));
@@ -235,36 +236,16 @@ namespace TreasureRun.Ascensions
             spin = Mathf.MoveTowards(spin, target != null ? 1500f : 0f, dt * 2500f);
             if (barrels != null) barrels.Rotate(0f, 0f, spin * dt, Space.Self);
 
-            fireTimer = Mathf.Max(fireTimer - dt, -RadarShotInterval);
+            float interval = RadarShotInterval * GatlingIntervalFactor;
+            fireTimer = Mathf.Max(fireTimer - dt, -interval);
             if (target == null || spin < 900f) return;
             int shots = 0;
             while (fireTimer <= 0f && shots++ < 4)
             {
-                fireTimer += RadarShotInterval;
+                fireTimer += interval;
                 Vector3 muzzle = barrels != null ? barrels.TransformPoint(new Vector3(0f, 0f, 0.5f)) : gatling.position;
-                ShootBullet(muzzle, target.gameObject);
+                ShootBullet(muzzle, target.gameObject, GatlingDamageFactor);
             }
-        }
-
-        private void Bombs(float dt)
-        {
-            bombTimer -= dt;
-            if (bombTimer > 0f || model == null || SpawnManager.instance == null) return;
-            bombTimer = 0.2f;
-            Vector3 bay = transform.TransformPoint(LocalOf(BombBay));
-            if (!PlaneAscensions.OverTrack(bay)) return;
-            float fall = Mathf.Sqrt(2f * Mathf.Max(0.5f, bay.y) / AerialBomb.Gravity);
-            bool worth = false;
-            foreach (Enemy e in Combat.EnemiesInRadius(bay, 3f))
-            {
-                Vector3 p;
-                try { p = e.pathfinder != null && e.pathfinder.currentWaypoint != null ? e.GetFuturePosition(fall) : e.transform.position; }
-                catch { p = e.transform.position; }
-                if (Flat(p - bay).sqrMagnitude <= 1.2f * 1.2f) { worth = true; break; }
-            }
-            if (!worth) return;
-            AerialBomb.Drop(bay, Forward, plane, Mathf.RoundToInt(plane.damage * BombDamageFactor), BlastRadius, 1.2f);
-            bombTimer = RadarShotInterval * BombIntervalFactor;
         }
 
         public string Status =>

@@ -443,6 +443,8 @@ Treasure Run plays the book's waves 1–45 when the setting `Waves.Custom` is on
 
 **Steps:**
 1. **Key rounds out of line** (§13): soften Colossi and The Rush (pressure, or fewer and weaker elites); give The Horde at 4 lanes a pace the towers can answer (a longer stream, or Every scaled by lanes); re-check Iron Line and Giants at 1 lane.
+   - Bot data (big balance test, balance-todo.md): at 2 lanes 6 of 10 runs fell to The Horde from full health; at 1 lane 9 of 328. Stretching its stream by √lanes fails the 4-lane variant check (Area 0.99), since The Horde only just favours Area there (1.06): a pace change needs the claim re-checked too.
+   - **Decided (designer):** The Horde spawns lane by lane in blocks (AABBCCDD at 4 lanes; first a quarter of the wave from one spawn point, then the next) instead of in turn (`Wave.LaneBlocks`, `WaveSpawner`); every other wave keeps the normal split. The formulas and the simulation don't model the order, so the variant checks are unchanged; measure it in game.
 2. **The variant checks:** where simulation and formulas disagree (Rams and the Cannon line, Colossi and damage over time, The Rush), trust the simulation for Ballistas and Mortars. Record the other tower types first (extend `scenario sim-calibrate` with a Tesla Coil, Flame Thrower, Cannon, Obelisk and Frost Keep layout) before trusting it for theirs.
 3. **4-lane calibration:** one recording on a 4-lane map, to check routes and spawn sharing.
 4. **The bosses** sit at margin 0.7–1.4. A boss that gets through ends the run (999), so decide whether boss waves keep the pressure S.

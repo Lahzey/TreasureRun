@@ -13,6 +13,9 @@ namespace TreasureRun.Castles
     /// </summary>
     internal sealed class GildedVaultBehaviour : CastleBehaviour
     {
+        /// <summary>Flat payout: IncomePerLevel × level + IncomePerLevelSquared × level² (was 8L + L²; bot runs found the vault's economy ~20% behind kill gold).</summary>
+        public const int IncomePerLevel = 10;
+        public const float IncomePerLevelSquared = 1.25f;
         public const float BaseInterest = 0.04f;
         public const float InterestPerCard = 0.01f;
         public const int InterestCapPerLevel = 25;
@@ -25,9 +28,9 @@ namespace TreasureRun.Castles
 
         public override float GoldMultiplier(GoldSource source) => source == GoldSource.Kill ? 0f : 1f;
 
-        /// <summary>Flat part of the payout for a level: 8 x level + level², raised by Royal Charter.</summary>
+        /// <summary>Flat part of the payout for a level, raised by Royal Charter.</summary>
         public static int BaseIncome(int level) =>
-            Mathf.RoundToInt((8 * level + level * level) * (1f + CharterBonusPerCard * CardCounters.Get(CastleCards.RoyalCharter)));
+            Mathf.RoundToInt((IncomePerLevel * level + IncomePerLevelSquared * level * level) * (1f + CharterBonusPerCard * CardCounters.Get(CastleCards.RoyalCharter)));
 
         public static float InterestRate => BaseInterest + InterestPerCard * CardCounters.Get(CastleCards.VaultInterest);
 

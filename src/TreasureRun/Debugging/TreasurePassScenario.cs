@@ -78,8 +78,8 @@ namespace TreasureRun.Debugging
             yield return Check("quickdraw", (b, a) => Near(a.Rps, b.Rps / 1.25f, 0.01f), "25% faster");
             yield return Check("thunderclap", (b, a) => Near(a.Rps, b.Rps / 1.25f, 0.01f), "25% faster");
             yield return Check("spyglass", (b, a) => Near(a.Range, b.Range + 0.75f, 0.01f), "+0.75 range");
-            yield return Check("eagle_eye", (b, a) => Near(a.Range, b.Range + 1.75f, 0.01f), "+1.75 range");
-            yield return Check("armor_piercers", (b, a) => a.A == b.A + 7, "+7 against armor");
+            yield return Check("eagle_eye", (b, a) => Near(a.Range, b.Range + 1.5f, 0.01f), "+1.5 range");
+            yield return Check("armor_piercers", (b, a) => a.A == b.A + 10, "+10 against armor");
             yield return Check("shieldbreaker", (b, a) => a.S == b.S + 7, "+7 against shields");
             yield return Check("bloodletter", (b, a) => a.H == b.H + 5, "+5 against health");
             yield return Check("tempered_steel", (b, a) => Near(a.Damage, b.Damage * 1.18f, 1f), "18% more damage");

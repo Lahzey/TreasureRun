@@ -4,13 +4,13 @@ using UnityEngine;
 namespace TreasureRun.Castles
 {
     /// <summary>
-    /// Arcane Spire: 1 health. Leaking monsters are destroyed for mana (5 per damage point) and still give kill gold.
+    /// Arcane Spire: 1 health. Leaking monsters are destroyed for mana (10 per damage point) and still give kill gold.
     /// Starts with full mana and generates mana during waves. The start tile's four corner mana crystals (vanilla
     /// "starting developments", normally tied to skill-tree progress) are always kept.
     /// </summary>
     internal sealed class ArcaneSpireBehaviour : CastleBehaviour
     {
-        public const int ManaPerDamage = 5;
+        public const int ManaPerDamage = 10;
         public const int ManaPerSecond = 2;
         /// <summary>Mana arrives in pulses (each with a lightning bolt from a corner crystal).</summary>
         public const float PulseInterval = 2.5f;

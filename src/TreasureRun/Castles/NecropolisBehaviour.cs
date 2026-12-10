@@ -6,7 +6,7 @@ using UnityEngine;
 namespace TreasureRun.Castles
 {
     /// <summary>
-    /// Necropolis: 6 health. Monsters killed near the castle rise again as ghostly minions that walk back up the path
+    /// Necropolis: 8 health (was 6; big balance test: it leaked no more than the Rogue Tower but fell 3 waves earlier). Monsters killed near the castle rise again as ghostly minions that walk back up the path
     /// and blow themselves up on the first monster they touch, dealing damage equal to their own health
     /// (<see cref="RiseHealthFraction"/> of the original's). Starts with the haunted house unlocked and graves on the
     /// start tile; houses pay nothing (the villagers shun necromancers).
@@ -190,8 +190,11 @@ namespace TreasureRun.Castles
         private void Detonate(Enemy e)
         {
             int dealt = health;
-            if (Fixed) Combat.FixedTrue(e, dealt);
-            else Combat.TrueDamage(e, dealt);
+            using (Recording.RunRecorder.As("Necropolis"))
+            {
+                if (Fixed) Combat.FixedTrue(e, dealt);
+                else Combat.TrueDamage(e, dealt);
+            }
             if (owner != null) { owner.Detonations++; owner.DamageDealt += dealt; }
             OnDetonate?.Invoke(dealt);
             Fx.Burst(transform.position + Vector3.up * 0.3f, Ghost, 26, 0.13f, 2.4f);

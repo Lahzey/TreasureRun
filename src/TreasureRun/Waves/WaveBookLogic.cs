@@ -41,7 +41,7 @@ namespace TreasureRun.Waves
                 Regular((Orc, 0.3), (ArmoredGoblin, 0.3), (Troll, 0.4)),
                 Regular((ArmoredGoblin, 0.3), (Troll, 0.4), (ArmoredOrc, 0.3)),
                 Regular((Troll, 0.4), (ArmoredOrc, 0.6)),
-                Key("The Horde", "A horde of goblins and orcs, all at once: area damage.", 1.3)
+                Key("The Horde", "A horde of goblins and orcs, all at once: area damage.", 1.3).InLaneBlocks()
                     .Favouring(BoardVariant.Area, BoardVariant.CannonLine).Punishing(BoardVariant.SingleTarget, BoardVariant.Tall)
                     .Add(Share(Goblin, 0.4).Every(0.1))
                     .Add(Share(Orc, 0.6).Every(0.12).At(0.05)),

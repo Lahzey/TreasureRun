@@ -164,6 +164,7 @@ namespace TreasureRun.Debugging
                 return;
             }
             if (OpenChest()) return;
+            if (ChopTree()) return;
 
             // One purchase a tick (a new tower counts from its next frame on); the next wave once nothing is left to buy.
             if (Time.unscaledTime < nextSpend) return;
@@ -328,7 +329,8 @@ namespace TreasureRun.Debugging
             if (info.ShieldMult > info.HealthMult && !shieldCovered) v += 20 + 30 * w.S;
             if (info.ArmorMult > info.HealthMult && !kinds.Any(k => k.Info != null && k.Info.ArmorMult > k.Info.HealthMult)) v += 10;
             bool area = info.Shape != Balance.AttackShape.Single && info.Shape != Balance.AttackShape.Mark && info.Shape != Balance.AttackShape.Plane;
-            if (area && towers.Count(t => IsArea(t.towerType)) < 0.25 * Math.Max(1, towers.Length)) v += 8;
+            double areaShare = Castles.CastleRuntime.Behaviour is Castles.CastleTownBehaviour ? 0.5 : 0.25; // Castle Town: 1.5x monsters
+            if (area && towers.Count(t => IsArea(t.towerType)) < areaShare * Math.Max(1, towers.Length)) v += 8;
             if (info.ManaRate > 0 || info.ManaPerSecond > 0) v += manaSource ? 10 : -12;
             // Crowd control: the first Frost Keeps are worth a lot even before mana comes (it hopes for a source later).
             if (info.Kind == Balance.TowerKind.Frost) v += 25;
@@ -350,6 +352,73 @@ namespace TreasureRun.Debugging
             if (chest == null) return false;
             for (int i = 0; i < Patches.CardAndChestPatches.OffersPerChest; i++) TreasureOfferUI.RequestOffer();
             Destroy(chest.gameObject);
+            return true;
+        }
+
+        /// <summary>Trees are chopped (vanilla: level² gold) from this wave on, when they pay well.</summary>
+        public const int ChopFromWave = 15;
+
+        /// <summary>
+        /// Like the playtester: trees are left standing until they pay well (level² gold, from wave
+        /// <see cref="ChopFromWave"/>), except in the Druid Grove, where a chop heals the castle: there it chops whenever
+        /// the castle is missing at least a chop's healing. In the grove a tree also hastes the towers beside it, so it
+        /// only chops spare trees (<see cref="SpareTree"/>).
+        /// </summary>
+        private bool ChopTree()
+        {
+            GameManager gm = GameManager.instance;
+            bool grove = Castles.CastleRuntime.Behaviour is Castles.DruidGroveBehaviour;
+            bool hurt = grove && gm.health + 10 * Castles.DruidGroveBehaviour.HealPerChop <= gm.maxHealth;
+            if (!hurt && SpawnManager.instance.level < ChopFromWave) return false;
+            IEnumerable<TreeSpawn> trees = FindObjectsOfType<TreeSpawn>().Where(t => t != null && t.gameObject.activeInHierarchy);
+            if (grove)
+            {
+                var towerCells = new HashSet<Vector2Int>(FindObjectsOfType<Tower>().Where(t => t != null).Select(t => Cell(t.transform.position)));
+                trees = trees.Where(t => SpareTree(t, towerCells));
+            }
+            TreeSpawn tree = trees.FirstOrDefault();
+            if (tree == null) return false;
+            tree.SpawnUI();
+            TreeUI ui = FindObjectsOfType<TreeUI>().FirstOrDefault();
+            if (ui == null) return false;
+            ui.Chop();
+            return true;
+        }
+
+        private static Vector2Int Cell(Vector3 p) => new Vector2Int(Mathf.RoundToInt(p.x), Mathf.RoundToInt(p.z));
+
+        private int greatSpotLevel = -1;
+        private double greatSpotScore;
+        private float greatSpotRange;
+
+        /// <summary>
+        /// Druid Grove: a tree worth chopping has no tower beside it (it would lose its haste) and no great tower spot
+        /// beside it (a free cell scoring at least 70% of the map's best, for the board's median range; worked out once a
+        /// wave), where a tower would want the haste later.
+        /// </summary>
+        private bool SpareTree(TreeSpawn tree, HashSet<Vector2Int> towerCells)
+        {
+            Vector2Int c = Cell(tree.transform.position);
+            var sides = new[] { c + Vector2Int.right, c + Vector2Int.left, c + Vector2Int.up, c + Vector2Int.down };
+            if (sides.Any(towerCells.Contains)) return false;
+            BotMap m = Map();
+            if (greatSpotLevel != SpawnManager.instance.level)
+            {
+                greatSpotLevel = SpawnManager.instance.level;
+                List<float> ranges = FindObjectsOfType<Tower>().Where(t => t != null && t.range > 0f).Select(t => t.range).OrderBy(r => r).ToList();
+                greatSpotRange = ranges.Count > 0 ? ranges[ranges.Count / 2] : 5f;
+                greatSpotScore = 0;
+                foreach (Vector2Int cell in m.CellsNear(greatSpotRange))
+                {
+                    float? ch = m.Height(cell);
+                    if (ch != null) greatSpotScore = Math.Max(greatSpotScore, m.Score(new Vector3(cell.x, ch.Value, cell.y), greatSpotRange));
+                }
+            }
+            foreach (Vector2Int side in sides)
+            {
+                float? h = m.Height(side);
+                if (h != null && m.Score(new Vector3(side.x, h.Value, side.y), greatSpotRange) >= 0.7 * greatSpotScore) return false;
+            }
             return true;
         }
 

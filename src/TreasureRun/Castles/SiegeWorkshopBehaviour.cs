@@ -17,11 +17,12 @@ namespace TreasureRun.Castles
     /// target priorities and Cannon cards work unchanged), but it fires explosive shells on ballistic arcs instead of
     /// vanilla cannonballs (SiegeCastleTower). Its turret sits on the roof and shows our voxel cannon; the tower itself
     /// stays at ground level (no high-ground bonus). It never counts as a built tower and cannot be demolished.
-    /// Downside: towers cost double. Castle-exclusive cards and treasures upgrade it.
+    /// Downside: towers cost more (TowerPriceMultiplier). Castle-exclusive cards and treasures upgrade it.
     /// </summary>
     internal sealed class SiegeWorkshopBehaviour : CastleBehaviour
     {
-        public const float TowerPriceMultiplier = 2f;
+        /// <summary>Tower price factor (2 until the big balance test: the castle fell ~4 waves short of the others).</summary>
+        public const float TowerPriceMultiplier = 1.5f;
         /// <summary>Height of the turret ring top in castle-model voxels (cannon pivot).</summary>
         public const float CannonVoxelHeight = 26f;
         /// <summary>Size of the cannon model relative to the castle's voxel size.</summary>
@@ -289,7 +290,8 @@ namespace TreasureRun.Castles
         internal static void Hit(Tower t, Enemy e, int baseDamage)
         {
             if (!Combat.IsAlive(e)) return;
-            e.TakeDamage(TowerType.Cannon, baseDamage, t.healthDamage, t.armorDamage, t.shieldDamage,
+            using (Recording.RunRecorder.As("SiegeWorkshop"))
+                e.TakeDamage(TowerType.Cannon, baseDamage, t.healthDamage, t.armorDamage, t.shieldDamage,
                 t.slowPercent, t.bleedPercent, t.burnPercent, t.poisonPercent, t.critChance, t.stunChance);
         }
 

@@ -25,8 +25,8 @@ namespace TreasureRun.Treasures.Effects
                 (t, b) => b.Percent(TowerStat.AttackSpeed, 0.18f), "attack-speed");
             Stat("spyglass", "Spyglass", Rarity.Common, "All towers gain +0.75 range.",
                 (t, b) => b.Flat(TowerStat.Range, 0.75f), "range");
-            Stat("armor_piercers", "Armor Piercers", Rarity.Common, "All towers deal +7 damage multiplier against armor.",
-                (t, b) => b.Flat(TowerStat.ArmorMult, 7f), "armor");
+            Stat("armor_piercers", "Armor Piercers", Rarity.Common, "All towers deal +10 damage multiplier against armor.",
+                (t, b) => b.Flat(TowerStat.ArmorMult, 10f), "armor");
             Stat("shieldbreaker", "Shieldbreaker", Rarity.Common, "All towers deal +7 damage multiplier against shields.",
                 (t, b) => b.Flat(TowerStat.ShieldMult, 7f), "shield");
             Add("field_rations", "Field Rations", Rarity.Common, "At the end of every wave, the castle heals 1 health.",
@@ -56,8 +56,8 @@ namespace TreasureRun.Treasures.Effects
             // ----- Rare -----
             Stat("arsenal", "Arsenal", Rarity.Rare, "All towers deal 25% more damage.",
                 (t, b) => b.Percent(TowerStat.Damage, 0.25f), "damage");
-            Stat("eagle_eye", "Eagle Eye", Rarity.Rare, "All towers gain +1.75 range.",
-                (t, b) => b.Flat(TowerStat.Range, 1.75f), "range");
+            Stat("eagle_eye", "Eagle Eye", Rarity.Rare, "All towers gain +1.5 range.",
+                (t, b) => b.Flat(TowerStat.Range, 1.5f), "range");
 
             // ----- Epic -----
             Stat("warlords_banner", "Warlord's Banner", Rarity.Epic, "All towers deal 15% more damage and gain +1 range.",

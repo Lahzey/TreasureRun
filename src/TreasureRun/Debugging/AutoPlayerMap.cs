@@ -118,6 +118,21 @@ namespace TreasureRun.Debugging
         /// </summary>
         public double Coverage(Vector3 at, float range) => Score(at, range, 0);
 
+        /// <summary>Coverage of the track that lies within <paramref name="radius"/> (ground distance) of <paramref name="center"/>.</summary>
+        public double CoverageWithin(Vector3 at, float range, Vector3 center, float radius)
+        {
+            double sum = 0;
+            float r2 = range * range, c2 = radius * radius;
+            foreach (Sample s in Samples)
+            {
+                float dx = s.P.x - at.x, dy = s.P.y - at.y, dz = s.P.z - at.z;
+                if (dx * dx + dy * dy + dz * dz > r2) continue;
+                float cx = s.P.x - center.x, cz = s.P.z - center.z;
+                if (cx * cx + cz * cz <= c2) sum += s.W;
+            }
+            return sum;
+        }
+
         /// <summary>
         /// Coverage with an uptime bonus (playtester): a spot that reaches track far apart along the way (early and late in
         /// the monsters' walk) shoots for more of the wave; up to <paramref name="spreadBonus"/> more for the full spread.

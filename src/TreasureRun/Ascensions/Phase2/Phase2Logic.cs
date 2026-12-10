@@ -29,8 +29,9 @@ namespace TreasureRun.Ascensions.Phase2
     public static class IcicleCannonLogic
     {
         public const float BaseRange = 6f;
-        public const float BaseInterval = 1.2f;
-        public const int DamageFactor = 3;
+        /// <summary>Seconds per icicle (2 until the big balance test: bot runs +2.2 waves, about 5x a plain Frost Keep on clumps).</summary>
+        public const float BaseInterval = 2.5f;
+        public const int DamageFactor = 1;
         /// <summary>Flight distance in multiples of the range (the vanilla cannonball also flies 2× range).</summary>
         public const float TravelFactor = 2f;
         public const float Speed = 14f;
@@ -49,7 +50,7 @@ namespace TreasureRun.Ascensions.Phase2
     {
         public const int BaseBomblets = 5;
         public const int BombletsPerCard = 1;
-        public const float DamageShare = 0.7f;
+        public const float DamageShare = 0.55f;
         public const float RadiusShare = 0.6f;
         public const float SplitAt = 2f / 3f;
         public const float RingFactor = 0.6f;
@@ -155,8 +156,8 @@ namespace TreasureRun.Ascensions.Phase2
     public static class MagmaLobberLogic
     {
         public const float BaseRange = 8f;
-        public const float BaseInterval = 4f;
-        public const int DamageFactor = 4;
+        public const float BaseInterval = 3f;
+        public const int DamageFactor = 8;
         public const float BlastRadius = 1.4f;
         /// <summary>Burn on top of the tower's own (the Flame Thrower has 100%).</summary>
         public const float ExtraBurn = 1f;
@@ -205,7 +206,7 @@ namespace TreasureRun.Ascensions.Phase2
         public const float BaseRevsPerSecond = 0.4f;
         /// <summary>Blades also spin on their own axis (visual only), the other way round.</summary>
         public const float SpinRevsPerSecond = 3f;
-        public const float DamageFactor = 0.75f;
+        public const float DamageFactor = 0.4f;
         public const int MinBlades = 2, MaxBlades = 24;
 
         public static float BladeRadius => BladeDiameter / 2f;

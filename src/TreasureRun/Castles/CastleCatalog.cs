@@ -21,8 +21,10 @@ namespace TreasureRun.Castles
                     "A bustling town has grown around the keep.\n\n" +
                     $"• Every wave, earns {CastleTownBehaviour.IncomePerBuilding:0.#} × level gold for each building or tower " +
                     "directly next to the castle, like a house.\n" +
+                    $"• Houses appear {CastleTownBehaviour.HouseChanceMultiplier:0.#}× as often, and hamlets full of houses are far more common " +
+                    $"(one by wave {CastleTownBehaviour.HamletGuaranteeBy} if the map allows it).\n" +
                     $"• Draws attention: {CastleTownBehaviour.SpawnMultiplier:0.#}× as many monsters per wave, " +
-                    "but each drops a third less gold.",
+                    "but they drop no more gold in total.",
                 CreateBehaviour = () => new CastleTownBehaviour(),
             });
 
@@ -54,7 +56,7 @@ namespace TreasureRun.Castles
                 Description =
                     "The richest bank in the realm, and it does not deal in loot.\n\n" +
                     "• Monsters drop <b>no gold</b>.\n" +
-                    "• At the start of every wave the vault pays out 8 × level + level² gold, plus " +
+                    $"• At the start of every wave the vault pays out {GildedVaultBehaviour.IncomePerLevel} × level + {GildedVaultBehaviour.IncomePerLevelSquared:0.##} × level² gold, plus " +
                     $"{GildedVaultBehaviour.BaseInterest:P0} interest on your saved gold (max {GildedVaultBehaviour.InterestCapPerLevel} × level).\n" +
                     "• Cards that raise monster gold are replaced by vault cards.",
                 CreateBehaviour = () => new GildedVaultBehaviour(),
@@ -73,7 +75,7 @@ namespace TreasureRun.Castles
                 Description =
                     "Engineers turned the keep into a war machine.\n\n" +
                     "• The castle has its own <b>cannon</b>: a tower that levels up, can be upgraded and fires from the roof.\n" +
-                    $"• All that machinery is expensive: towers cost <b>{SiegeWorkshopBehaviour.TowerPriceMultiplier:0}×</b> as much.",
+                    $"• All that machinery is expensive: towers cost <b>{SiegeWorkshopBehaviour.TowerPriceMultiplier:0.#}×</b> as much.",
                 CreateBehaviour = () => new SiegeWorkshopBehaviour(),
             });
 
@@ -82,13 +84,13 @@ namespace TreasureRun.Castles
                 Id = "necropolis",
                 Name = "Necropolis",
                 Model = "castles/necropolis",
-                StartingHealth = 6,
+                StartingHealth = 8,
                 Description =
                     "The dead do not rest here. They serve.\n\n" +
                     $"• Monsters slain near the castle <b>rise again</b> with {NecropolisBehaviour.RiseHealthFraction:P0} of their health, " +
                     "walk back up the path and explode on the first monster they touch, dealing their health as damage.\n" +
                     "• Starts with graves on the starting tile and the Haunted House unlocked.\n" +
-                    "• Only 6 health, and houses pay nothing: the villagers shun necromancers.",
+                    "• Only 8 health, and houses pay nothing: the villagers shun necromancers.",
                 CreateBehaviour = () => new NecropolisBehaviour(),
             });
 
@@ -100,9 +102,10 @@ namespace TreasureRun.Castles
                 StartingHealth = 20,
                 Description =
                     "An ancient grove, wrapped in roots and bark.\n\n" +
-                    $"• Trees grow {DruidGroveBehaviour.TreeChanceMultiplier - 1f:P0} more often, some surround the grove from the start " +
-                    "and new ones sprout after every wave.\n" +
-                    $"• Chopping a tree heals {DruidGroveBehaviour.HealPerChop} health. <b>20 health</b>.\n" +
+                    $"• Trees grow {DruidGroveLogic.TreeChanceMultiplier:0.#}× as often, some surround the grove from the start " +
+                    "and new ones sprout after every wave, mostly close to the grove.\n" +
+                    $"• Towers next to a tree or the grove get <b>+{DruidGroveLogic.HasteBonus:P0} attack speed</b>.\n" +
+                    $"• Chopping a tree heals {DruidGroveBehaviour.HealPerChop} health but yields only {DruidGroveLogic.TreeGold:P0} of the usual gold. <b>20 health</b>.\n" +
                     "• No houses, graves or iron veins ever appear.",
                 CreateBehaviour = () => new DruidGroveBehaviour(),
             });

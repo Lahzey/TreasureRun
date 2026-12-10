@@ -18,7 +18,7 @@ namespace TreasureRun.Treasures.Effects
                 "Enemies killed by a critical hit drop +12 gold.", tags: new[] { "economy", "crit" });
 
             Add("woodcutters_luck", "Woodcutter's Luck", Rarity.Common,
-                "Chopping a tree has a 15% chance to drop a treasure chest.", tags: new[] { "economy", "chests" });
+                "Chopping a tree has a 20% chance to drop a treasure chest.", tags: new[] { "economy", "chests" });
 
             Add("trophy_hunter", "Trophy Hunter", Rarity.Epic,
                 "Mini-bosses always drop a treasure chest.", tags: new[] { "chests" });
@@ -125,7 +125,7 @@ namespace TreasureRun.Treasures.Effects
         internal static void OnTreeChopped(TreeUI ui)
         {
             if (!Has("woodcutters_luck") || ui.treasureObject == null) return;
-            if (Luck.Check(LuckCategory.TreeChest, 0.15f * Count("woodcutters_luck")))
+            if (Luck.Check(LuckCategory.TreeChest, 0.20f * Count("woodcutters_luck")))
                 Object.Instantiate(ui.treasureObject, ui.transform.position, Quaternion.identity);
         }
     }

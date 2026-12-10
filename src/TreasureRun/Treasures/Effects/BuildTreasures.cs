@@ -19,6 +19,8 @@ namespace TreasureRun.Treasures.Effects
 
         /// <summary>Moat: monsters this close to the castle (ground distance) take this much more damage.</summary>
         public const float MoatRange = 6f, MoatBonus = 0.5f;
+        /// <summary>Prodigy: the level new towers start at (was 10; bot runs found it strong for a Common, balance-todo).</summary>
+        public const int ProdigyLevel = 8;
 
         /// <summary>Whether a monster is inside the Moat's ring round the castle.</summary>
         internal static bool InMoat(Enemy e)
@@ -31,7 +33,7 @@ namespace TreasureRun.Treasures.Effects
         {
             // ----- Uncommon -----
             Add("prodigy", "Prodigy", Rarity.Common,
-                "Newly built towers start at level 10.", tags: new[] { "levels" });
+                $"Newly built towers start at level {ProdigyLevel}.", tags: new[] { "levels" });
             Add("high_ground", "High Ground", Rarity.Rare,
                 "Elevation bonuses to damage and range are doubled.", tags: new[] { "placement" });
             Add("hoarder", "Hoarder", Rarity.Uncommon,
@@ -162,7 +164,7 @@ namespace TreasureRun.Treasures.Effects
         private static void OnTowerBuilt(Tower t)
         {
             if (!Has("prodigy") || t == null) return;
-            for (int i = 0; i < 9; i++) GrantLevel(t, i);
+            for (int i = 0; i < ProdigyLevel - 1; i++) GrantLevel(t, i);
             t.SetStats();
         }
 

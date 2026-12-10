@@ -116,12 +116,13 @@ namespace TreasureRun.Ascensions
         protected float RadarRange => owner != null ? owner.range : 30f;
 
         /// <summary>Vanilla bullet from this plane's muzzle towards a target (stats as the Radar sent them).</summary>
-        protected void ShootBullet(Vector3 from, GameObject target)
+        protected void ShootBullet(Vector3 from, GameObject target, float damageFactor = 1f)
         {
             if (plane.projectile == null || target == null) return;
             Vector3 aim = target.transform.position + new Vector3(Random.Range(-0.3f, 0.3f), Random.Range(-0.2f, 0.2f), Random.Range(-0.3f, 0.3f));
             Projectile p = Instantiate(plane.projectile, from, Quaternion.LookRotation(aim - from)).GetComponent<Projectile>();
-            p?.SetStats(TowerType.Radar, target, plane.projectileSpeed, plane.damage, plane.healthDamage, plane.armorDamage, plane.shieldDamage,
+            p?.SetStats(TowerType.Radar, target, plane.projectileSpeed,
+                        damageFactor == 1f ? plane.damage : Mathf.Max(1, Mathf.RoundToInt(plane.damage * damageFactor)), plane.healthDamage, plane.armorDamage, plane.shieldDamage,
                         plane.slowPercent, plane.bleedPercent, plane.burnPercent, plane.poisonPercent, plane.critChance, plane.stunChance);
         }
     }
@@ -134,7 +135,7 @@ namespace TreasureRun.Ascensions
     {
         public const float SpeedFactor = 2.2f;      // vanilla 6
         public const float TurnTime = 0.55f;        // vanilla 1.5 (max yaw 90°/turnTime per second)
-        public const float FireIntervalFactor = 0.6f;
+        public const float FireIntervalFactor = 0.7f;
         public const int Magazine = 30;             // vanilla 20
 
         protected override string ModelName => "planes/strike_fighter";

@@ -1,0 +1,13 @@
+# Changes not yet covered by `scenario all`
+
+The in-game suite (`scenario all`) and bot runs take hours, so they run with big changes only (the next time: after all treasures are added). Small changes in between are listed here. **Before the next `scenario all`, read this list**: a failure may come from one of these rather than from the change that prompted the run. After a clean run, empty the list (keep the heading) and note the date below.
+
+Last full run: 2026-12-05 (878 passed; `hwacha` and `poi-sections` failed only late in the long run, on a map grown far out, and passed in a fresh launch). Offline tests (`dotnet test`) run with every change and are not listed.
+
+| Change | Files | Not yet checked in game |
+|---|---|---|
+| Castle damage in recordings: the Necropolis minions' explosions record as `Necropolis`, the Siege Workshop's cannon and treasure weapons as `SiegeWorkshop` (schema 4) | `Recording/RunRecorder.cs` (`RunRecorder.As`), `Castles/NecropolisBehaviour.cs`, `Castles/SiegeWorkshopBehaviour.cs`, `docs/run-recording.md` | `scenario recording` (schema check); a Necropolis and a Siege run show the new sources |
+| Druid Grove rework: every tree 33% gold, wild trees 2.4x as often, regrowth `1.2 + 0.08 × level` weighted towards the grove, +20% attack speed next to a tree or the grove (castle hook `TowerAttackSpeedMultiplier`, every mode) with drifting green leaves | `Castles/DruidGroveBehaviour.cs`, `Castles/DruidGroveLogic.cs`, `Castles/CastleDef.cs`, `Patches/TowerStatPatches.cs`, `Core/Fx.cs`, `Castles/CastleCatalog.cs` | the haste in game (interval with and without a tree, after a chop, Shredder/Dropper), the leaf VFX, regrowth near the grove, the chop popup text, normal mode |
+| Castle Town: kill gold exactly 2/3, houses 2x as often, the hamlet tile (RHamlet) with 4 extra copies in tile choices and forced from wave 4 until one stands | `Castles/CastleTownBehaviour.cs`, `Castles/CastleCatalog.cs` | hamlets appear (and how often), the forced one by wave 10, POI omens on a forced hamlet, `poi-sections` still passes |
+| The Horde spawns lane by lane in blocks (AABBCCDD) instead of in turn | `Waves/WaveLogic.cs` (`Wave.LaneBlocks`), `Waves/WaveBookLogic.cs`, `Waves/WaveSpawner.cs` | a multi-lane Horde (`waves jump 11`), `scenario waves` |
+| Bot: Castle Town wants area damage (55% of the board), the Druid Grove values cells next to trees and chops only spare trees, the Necropolis values covering track near the castle | `Debugging/AutoPlayer.cs`, `Debugging/AutoPlayerBuild.cs`, `Debugging/AutoPlayerMap.cs` | a bot run on each of the three castles |

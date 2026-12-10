@@ -324,12 +324,14 @@ namespace TreasureRun.Balance
     public static class Pools
     {
         public const double CardPick = 4.5;
-        public const double CardsPerWave = 1 / 3.0;
-        public const double TreasuresPerWave = 0.25;
+        /// <summary>A Treasure Run's level-up every 2 waves (the starting kit's; vanilla's skill tree gave 1/3).</summary>
+        public const double CardsPerWave = 1.0 / global::TreasureRun.Core.StartingKitLogic.CardEvery;
+        /// <summary>Treasures per wave in recorded Treasure Runs (0.3 to 0.5; the bot about 0.4).</summary>
+        public const double TreasuresPerWave = 0.4;
         /// <summary>Value of one more option in an offer, as a share of the pick.</summary>
         public const double ExtraOption = 0.12;
-        /// <summary>Points of one rarity step on one treasure.</summary>
-        public const double RarityStep = 4;
+        /// <summary>Points of one rarity step on one treasure: the step between the rarity budgets.</summary>
+        public const double RarityStep = 6;
 
         public static double Budget(Rarity r)
         {

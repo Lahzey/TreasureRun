@@ -21,11 +21,11 @@ namespace TreasureRun.Patches
 
         internal static void Initialize()
         {
-            // Hivemind (placeholder treasure): +1 damage per 2 towers.
+            // Hivemind: +1 damage per 3 towers (per 2 until the big balance test: bot runs +3.2 waves, playtests strong too).
             StatLayer.Register("hivemind", (t, b) =>
             {
                 int n = TreasureInventory.CountOf("hivemind");
-                if (n > 0) b.Flat(TowerStat.Damage, n * (GameEvents.TowerCount / 2));
+                if (n > 0) b.Flat(TowerStat.Damage, n * (GameEvents.TowerCount / 3));
             });
 
             // Undivided Attention (card): +100% attack speed shared across all towers.
@@ -44,18 +44,30 @@ namespace TreasureRun.Patches
         private static void TowerSetStatsPostfix(Tower __instance)
         {
             if (TreasureRunMode.Active) StatLayer.ApplyAll(__instance);
+            ApplyCastle(__instance);
+        }
+
+        /// <summary>The castle's attack speed factor (every mode, see CastleBehaviour.TowerAttackSpeedMultiplier).</summary>
+        private static void ApplyCastle(Tower t)
+        {
+            Castles.CastleBehaviour castle = Castles.CastleRuntime.Behaviour;
+            if (castle == null || t == null || t.rps <= 0f) return;
+            float f = castle.TowerAttackSpeedMultiplier(t);
+            if (f > 0f && f != 1f) t.rps /= f;
         }
 
         [HarmonyPostfix, HarmonyPatch(typeof(Dropper), nameof(Dropper.SetStats))]
         private static void DropperSetStatsPostfix(Dropper __instance)
         {
             if (TreasureRunMode.Active) StatLayer.ApplyAttackSpeedOnly(__instance);
+            ApplyCastle(__instance);
         }
 
         [HarmonyPostfix, HarmonyPatch(typeof(Dropper), nameof(Dropper.SetDropPoints))]
         private static void DropperSetDropPointsPostfix(Dropper __instance)
         {
             if (TreasureRunMode.Active) StatLayer.ApplyAttackSpeedOnly(__instance);
+            ApplyCastle(__instance);
         }
 
         // Tower count changed: many modifiers depend on it. (GameEventPatches updates the count first.)

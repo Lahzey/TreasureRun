@@ -492,7 +492,13 @@ namespace TreasureRun.UI
                 Print(message);
             });
 
-            Add("scenario", "scenario [name|all]", "Runs in-game test scenarios (results in out.txt); no name lists them.", true, a =>
+            Add("bench", "bench [ascension ids or tower types]", "Measures ascensions against their plain tower (#bench lines; scenario ascension-bench).", true, a =>
+            {
+                Debugging.AscensionBenchScenario.Only.Clear();
+                Debugging.AscensionBenchScenario.Only.AddRange(a);
+                Debugging.Scenarios.Start("ascension-bench");
+            });
+            Add("scenario", "scenario [name|all]","Runs in-game test scenarios (results in out.txt); no name lists them.", true, a =>
             {
                 if (a.Length == 0)
                 {
@@ -1145,7 +1151,7 @@ namespace TreasureRun.UI
         }
 
         /// <summary>Build button prefab per name (key = prefab name), with its flyweight for the price.</summary>
-        private static List<KeyValuePair<string, KeyValuePair<GameObject, TowerFlyweight>>> BuildPrefabs()
+        internal static List<KeyValuePair<string, KeyValuePair<GameObject, TowerFlyweight>>> BuildPrefabs()
         {
             return Resources.FindObjectsOfTypeAll<BuildButtonUI>()
                 .Where(b => b.gameObject.scene.IsValid() && b.tower != null)

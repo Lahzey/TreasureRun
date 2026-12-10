@@ -139,6 +139,12 @@ namespace TreasureRun.Castles
         /// <summary>Multiplier for tower prices (build buttons, refunds). Non-tower buildings are unaffected.</summary>
         public virtual float TowerCostMultiplier => 1f;
 
+        /// <summary>
+        /// Attack speed factor of a tower (1: unchanged), applied after vanilla's stats and the Treasure Run stat layer in
+        /// every mode (Druid Grove: +20% next to a tree or the grove). Called whenever the tower's stats are recomputed.
+        /// </summary>
+        public virtual float TowerAttackSpeedMultiplier(Tower t) => 1f;
+
         /// <summary>False: vanilla houses pay nothing for adjacent towers.</summary>
         public virtual bool HousesGiveIncome => true;
 

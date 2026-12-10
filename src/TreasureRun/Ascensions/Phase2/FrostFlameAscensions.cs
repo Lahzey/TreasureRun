@@ -34,7 +34,7 @@ namespace TreasureRun.Ascensions.Phase2
                 Id = Id, Name = "Icicle Cannon", Rarity = Rarity.Uncommon, Kind = AscensionKind.Replace,
                 Target = AscensionTarget.FrostKeep, Component = typeof(IcicleCannon), CardModel = "ascensions/frost/icicle_turret",
                 Description = $"Instead of dropping snowflakes, the keep fires icicles in a straight line that pierce every monster " +
-                              $"they pass ({IcicleCannonLogic.DamageFactor}x damage) and slow them. Base range {IcicleCannonLogic.BaseRange:0}.",
+                              $"they pass ({(IcicleCannonLogic.DamageFactor == 1 ? "full" : IcicleCannonLogic.DamageFactor + "x")} damage, one every {IcicleCannonLogic.BaseInterval:0.#} s) and slow them. Base range {IcicleCannonLogic.BaseRange:0}.",
             });
         }
 

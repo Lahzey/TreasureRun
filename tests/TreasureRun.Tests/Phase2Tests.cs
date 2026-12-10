@@ -38,7 +38,7 @@ namespace TreasureRun.Tests
                 for (int j = i + 1; j < landings.Count; j++)
                     Assert.That((landings[i] - landings[j]).magnitude, Is.GreaterThan(0.05f));
             Assert.That(ClusterMunitionsLogic.Count(3), Is.EqualTo(8));
-            Assert.That(ClusterMunitionsLogic.BombletDamage(21), Is.EqualTo(15));
+            Assert.That(ClusterMunitionsLogic.BombletDamage(21), Is.EqualTo(12));
             Assert.That(ClusterMunitionsLogic.BombletDamage(1), Is.EqualTo(1));
         }
 
@@ -178,7 +178,7 @@ namespace TreasureRun.Tests
             Assert.That(IcicleCannonLogic.Interval(1f), Is.EqualTo(IcicleCannonLogic.BaseInterval));
             Assert.That(IcicleCannonLogic.Interval(2f), Is.EqualTo(IcicleCannonLogic.BaseInterval / 2f));
             Assert.That(MagmaLobberLogic.Interval(1.25f), Is.EqualTo(MagmaLobberLogic.BaseInterval / 1.25f).Within(1e-5));
-            Assert.That(MagmaLobberLogic.ManaPerLob(6, 0.25f), Is.EqualTo(6));
+            Assert.That(MagmaLobberLogic.ManaPerLob(8, 0.25f), Is.EqualTo(6));
             // Pool: 20% of a 24 × 6 shot per second = 28.8/s, in half-second ticks.
             Assert.That(MagmaLobberLogic.PoolBurnPerTick(24, 6), Is.EqualTo(14));
             Assert.That(MagmaLobberLogic.PoolDamagePerTick(24), Is.EqualTo(2)); // × the layer multiplier on the hit

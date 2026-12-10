@@ -6,12 +6,15 @@ How to read it (docs/balance-framework.md): **points** ≈ % tougher monsters th
 
 Budgets: cards 2–6, Common 12, Uncommon 18, Rare 24, Epic 30, Legendary 36, Mythical 54; ascensions 25% more than their rarity; Points of Interest 15. All constants are uncalibrated until M8. The treasures are mostly placeholders: no balance changes until M9.
 
-**Summary:** 669 items, 38 over budget, 423 under, 1 unrated, 0 missing specs.
+**Summary:** 669 items, 42 over budget, 423 under, 1 unrated, 0 missing specs.
 
 ## Treasures
 
 | Item | Rarity | Points | Budget | Flag | Early / late / peak | b · b_t | Situation | Split (off/ctl/eco/surv/meta) | Source | Note |
 |---|---|---|---|---|---|---|---|---|---|---|
+| **Lucky Coin** (`lucky_coin`) | Common | 17.2 | 12.0 | **over** | 18.5 / 12.3 / w4 | 1.00 · 0.89 |  | 53/0/0/0/47 | formula | best of two rarity rolls: about half a rarity step per offer |
+| **Armor Piercers** (`armor_piercers`) | Common | 15.8 | 12.0 | **over** | 8.1 / 15.6 / w32 | 1.00 · 0.90 |  | 100/0/0/0/0 | formula |  |
+| **Woodcutter's Luck** (`woodcutters_luck`) | Common | 15.6 | 12.0 | **over** | 16.0 / 6.1 / w17 | 1.00 · 0.79 |  | 0/0/0/0/100 | formula |  |
 | **Field Rations** (`field_rations`) | Common | 15.4 | 12.0 | **over** | 23.6 / 14.4 / w2 | 1.00 · 0.95 |  | 0/0/0/100/0 | formula |  |
 | **Oiled Gears** (`oiled_gears`) | Common | 14.8 | 12.0 |  | 15.8 / 13.7 / w1 | 1.00 · 0.95 |  | 100/0/0/0/0 | formula |  |
 | **Shieldbreaker** (`shieldbreaker`) | Common | 14.3 | 12.0 |  | 3.0 / 12.6 / w16 | 1.00 · 0.79 |  | 100/0/0/0/0 | formula |  |
@@ -22,16 +25,13 @@ Budgets: cards 2–6, Common 12, Uncommon 18, Rare 24, Epic 30, Legendary 36, My
 | **Spyglass** (`spyglass`) | Common | 13.2 | 12.0 |  | 14.1 / 10.7 / w10 | 1.00 · 0.87 |  | 100/0/0/0/0 | formula |  |
 | **Seeker Rounds** (`seeker_rounds`) | Common | 13.1 | 12.0 |  | 26.2 / 14.3 / w25 | 0.25 · 0.81 | Mixed, needs a Radar (not required to be offered) | 100/0/0/0/0 | formula |  |
 | **Scavenger** (`scavenger`) | Common | 12.9 | 12.0 |  | 8.4 / 5.9 / w12 | 1.00 · 0.71 |  | 0/0/100/0/0 | formula |  |
-| **Lucky Coin** (`lucky_coin`) | Common | 12.6 | 12.0 |  | 13.4 / 10.6 / w4 | 1.00 · 0.93 |  | 74/0/0/0/26 | formula | best of two rarity rolls: about half a rarity step per offer |
-| **Armor Piercers** (`armor_piercers`) | Common | 12.6 | 12.0 |  | 6.5 / 12.4 / w32 | 1.00 · 0.90 |  | 100/0/0/0/0 | formula |  |
 | **Sturdy Walls** (`sturdy_walls`) | Common | 12.5 | 12.0 |  | 17.4 / 11.9 / w2 | 1.00 · 0.96 |  | 0/0/0/100/0 | formula |  |
 | **Tithe Box** (`tithe_box`) | Common | 12.2 | 12.0 |  | 19.2 / 2.0 / w1 | 1.00 · 0.55 |  | 0/0/100/0/0 | formula |  |
 | **Mana Well** (`mana_well`) | Common | 11.9 | 12.0 |  | 7.1 / 2.8 / w13 | 1.00 · 0.60 |  | 100/0/0/0/0 | formula |  |
 | **Piggy Bank** (`piggy_bank`) | Common | 11.8 | 12.0 |  | 10.4 / 2.2 / w10 | 1.00 · 0.63 |  | 0/0/100/0/0 | formula |  |
-| **Woodcutter's Luck** (`woodcutters_luck`) | Common | 11.7 | 12.0 |  | 12.0 / 4.6 / w17 | 1.00 · 0.79 |  | 0/0/0/0/100 | formula |  |
 | **Witch's Brew** (`witchs_brew`) | Common | 11.3 | 12.0 |  | 23.8 / 0.0 / w3 | 0.35 · 0.36 | DamageOverTime | 100/0/0/0/0 | formula |  |
 | **War Chest** (`war_chest`) | Common | 11.1 | 12.0 |  | 13.5 / 3.4 / w4 | 1.00 · 0.65 |  | 0/0/100/0/0 | formula |  |
-| **Prodigy** (`prodigy`) | Common | 11.0 | 12.0 |  | 11.7 / 1.9 / w7 | 1.00 · 0.49 |  | 100/0/0/0/0 | formula |  |
+| **Prodigy** (`prodigy`) | Common | 7.6 | 12.0 | under | 9.0 / 1.2 / w5 | 1.00 · 0.48 |  | 100/0/0/0/0 | formula |  |
 | **Sharpened Bolts** (`sharpened_bolts`) | Common | 6.7 | 12.0 | under | 17.8 / 1.1 / w3 | 1.00 · 0.47 |  | 100/0/0/0/0 | formula |  |
 | **Hoarder** (`hoarder`) | Uncommon | 21.1 | 18.0 |  | 4.1 / 24.8 / w45 | 1.00 · 0.70 |  | 100/0/0/0/0 | formula |  |
 | **Keen Eye** (`keen_eye`) | Uncommon | 21.0 | 18.0 |  | 22.9 / 20.7 / w3 | 1.00 · 0.98 |  | 100/0/0/0/0 | formula |  |
@@ -47,14 +47,14 @@ Budgets: cards 2–6, Common 12, Uncommon 18, Rare 24, Epic 30, Legendary 36, My
 | **Long Sight** (`long_sight`) | Uncommon | 17.5 | 18.0 |  | 18.8 / 13.9 / w10 | 1.00 · 0.85 |  | 100/0/0/0/0 | formula |  |
 | **Diverse Portfolio** (`diverse_portfolio`) | Uncommon | 14.2 | 18.0 |  | 9.2 / 6.5 / w12 | 1.00 · 0.71 |  | 0/0/100/0/0 | formula | doubles the vanilla gold per tower type |
 | **Bigger Bombs** (`bigger_bombs`) | Uncommon | 13.8 | 18.0 |  | 16.8 / 6.3 / w9 | 1.00 · 0.63 | needs Mortar | 100/0/0/0/0 | formula |  |
-| **Static Arc** (`static_arc`) | Rare | 29.0 | 24.0 |  | 24.4 / 29.4 / w36 | 1.00 · 0.95 |  | 100/0/0/0/0 | formula |  |
 | **Overkill** (`overkill`) | Rare | 28.1 | 24.0 |  | 42.1 / 19.3 / w2 | 1.00 · 0.76 |  | 100/0/0/0/0 | formula |  |
-| **Eagle Eye** (`eagle_eye`) | Rare | 28.0 | 24.0 |  | 28.8 / 22.9 / w10 | 1.00 · 0.86 |  | 100/0/0/0/0 | formula |  |
 | **Bulwark** (`bulwark`) | Rare | 26.8 | 24.0 |  | 47.2 / 24.6 / w2 | 1.00 · 0.94 |  | 0/0/0/100/0 | formula |  |
 | **Executioner** (`executioner`) | Rare | 26.6 | 24.0 |  | 27.2 / 25.1 / w3 | 1.00 · 0.92 |  | 100/0/0/0/0 | formula |  |
 | **Shatter** (`shatter`) | Rare | 26.4 | 24.0 |  | 26.4 / 31.3 / w3 | 0.60 · 0.96 | Mixed | 100/0/0/0/0 | formula |  |
 | **Arsenal** (`arsenal`) | Rare | 26.2 | 24.0 |  | 24.2 / 26.6 / w3 | 1.00 · 0.96 |  | 100/0/0/0/0 | formula |  |
 | **High Ground** (`high_ground`) | Rare | 25.7 | 24.0 |  | 21.8 / 27.3 / w43 | 1.00 · 0.95 |  | 100/0/0/0/0 | formula |  |
+| **Static Arc** (`static_arc`) | Rare | 25.3 | 24.0 |  | 21.3 / 25.7 / w36 | 1.00 · 0.95 |  | 100/0/0/0/0 | formula |  |
+| **Eagle Eye** (`eagle_eye`) | Rare | 24.9 | 24.0 |  | 26.0 / 19.9 / w9 | 1.00 · 0.85 |  | 100/0/0/0/0 | formula |  |
 | **Frost Nova** (`frost_nova`) | Rare | 24.4 | 24.0 |  | 25.1 / 31.5 / w45 | 1.00 · 0.74 |  | 0/100/0/0/0 | formula | 6.5% slow per 100 damage on every hit; the slow around freezes adds little (needs a freeze source) |
 | **Arcane Overflow** (`arcane_overflow`) | Rare | 24.2 | 24.0 |  | 9.5 / 37.8 / w45 | 0.30 · 0.82 | Mana | 100/0/0/0/0 | formula |  |
 | **Supercapacitor** (`supercapacitor`) | Rare | 24.2 | 24.0 |  | 27.2 / 23.8 / w9 | 1.00 · 0.91 | needs Tesla Coil | 100/0/0/0/0 | formula |  |
@@ -76,15 +76,15 @@ Budgets: cards 2–6, Common 12, Uncommon 18, Rare 24, Epic 30, Legendary 36, My
 | **Hex of Frailty** (`hex_of_frailty`) | Epic | 32.8 | 30.0 |  | 29.0 / 28.1 / w3 | 1.00 · 0.93 |  | 100/0/0/0/0 | formula |  |
 | **Volatile Corpses** (`volatile_corpses`) | Epic | 31.7 | 30.0 |  | 21.6 / 34.3 / w11 | 1.00 · 0.90 |  | 100/0/0/0/0 | formula |  |
 | **Retribution** (`retribution`) | Epic | 31.5 | 30.0 |  | 55.9 / 28.8 / w2 | 1.00 · 0.94 |  | 0/0/0/100/0 | formula | leaks hit monsters within 6 of the castle for 10% of their maximum health (estimated as 2.5 absorbed per wave) |
-| **Hivemind** (`hivemind`) | Epic | 30.4 | 30.0 |  | 24.8 / 34.3 / w45 | 1.00 · 0.86 |  | 100/0/0/0/0 | formula |  |
 | **Contagion** (`contagion`) | Epic | 29.7 | 30.0 |  | 21.9 / 31.2 / w16 | 0.35 · 0.83 | DamageOverTime | 100/0/0/0/0 | formula |  |
+| **Hivemind** (`hivemind`) | Epic | 22.1 | 30.0 | under | 19.1 / 25.0 / w45 | 1.00 · 0.81 |  | 100/0/0/0/0 | formula |  |
 | **Legion** (`legion`) | Legendary | 40.9 | 36.0 |  | 29.7 / 45.4 / w45 | 1.00 · 0.86 |  | 100/0/0/0/0 | formula | about 4 towers within 3 range |
 | **Domino Effect** (`domino_effect`) | Legendary | 40.0 | 36.0 |  | 45.0 / 63.0 / w16 | 0.25 · 0.90 | Mixed | 100/0/0/0/0 | formula |  |
 | **Master of Elements** (`master_of_elements`) | Legendary | 39.5 | 36.0 |  | 45.8 / 23.1 / w4 | 1.00 · 0.79 |  | 100/0/0/0/0 | formula |  |
 | **Second Wind** (`second_wind`) | Legendary | 38.5 | 36.0 |  | 38.5 / 38.5 / w30 | 1.00 · 1.00 |  | 0/0/0/100/0 | formula | survives twice at full health: the safety net x3 |
 | **Monolith** (`monolith`) | Legendary | 37.2 | 36.0 |  | 45.2 / 61.3 / w45 | 0.20 · 0.91 | Tall | 100/0/0/0/0 | formula |  |
-| **Four-Leaf Clover** (`four_leaf_clover`) | Legendary | 14.9 | 36.0 | under | 5.2 / 16.1 / w45 | 1.00 · 0.80 |  | 92/0/0/0/8 | formula |  |
-| **Prism of Ascendance** (`prism_of_ascendance`) | Legendary | 7.4 | 36.0 | under | 8.1 / 2.7 / w1 | 1.00 · 0.77 |  | 0/0/0/0/100 | formula |  |
+| **Prism of Ascendance** (`prism_of_ascendance`) | Legendary | 17.9 | 36.0 | under | 19.4 / 6.5 / w1 | 1.00 · 0.77 |  | 0/0/0/0/100 | formula |  |
+| **Four-Leaf Clover** (`four_leaf_clover`) | Legendary | 16.9 | 36.0 | under | 8.6 / 17.3 / w32 | 1.00 · 0.87 |  | 73/0/0/0/27 | formula |  |
 | **Midas Touch** (`midas_touch`) | Mythical | 64.6 | 54.0 |  | 30.0 / 43.8 / w19 | 1.00 · 0.79 |  | 0/0/100/0/0 | formula |  |
 | **Time Dilation** (`time_dilation`) | Mythical | 58.4 | 54.0 |  | 58.6 / 60.2 / w45 | 1.00 · 0.99 |  | 0/100/0/0/0 | formula |  |
 | **Infinity Engine** (`infinity_engine`) | Mythical | 54.4 | 54.0 |  | 38.4 / 55.5 / w35 | 1.00 · 0.93 |  | 100/0/0/0/0 | formula |  |
@@ -109,19 +109,19 @@ Budgets: cards 2–6, Common 12, Uncommon 18, Rare 24, Epic 30, Legendary 36, My
 | Item | Rarity | Points | Budget | Flag | Early / late / peak | b · b_t | Situation | Split (off/ctl/eco/surv/meta) | Source | Note |
 |---|---|---|---|---|---|---|---|---|---|---|
 | **Repeater** (`repeater`) | Common | 9.2 | 15.0 | under | 26.3 / 1.1 / w1 | 1.00 · 0.42 | needs Ballista | 100/0/0/0/0 | formula (simulate: repeater) | +50% damage per second; bolts in the air are lost on kills (-8%) |
-| **Icicle Cannon** (`icicle_cannon`) | Uncommon | 59.5 | 22.5 | **over** | 63.2 / 55.1 / w20 | 1.00 · 0.94 | needs Frost Keep | 100/0/0/0/0 | formula (simulate: icicle-cannon) | 3x damage, pierces a line (proxy) |
 | **Firing Line** (`firing_line`) | Uncommon | 37.1 | 22.5 | **over** | 43.7 / 43.8 / w16 | 0.60 · 0.95 | CannonLine, needs Cannon | 100/0/0/0/0 | formula (simulate: firing-line) |  |
+| **Icicle Cannon** (`icicle_cannon`) | Uncommon | 25.5 | 22.5 |  | 25.6 / 24.5 / w45 | 1.00 · 0.98 | needs Frost Keep | 100/0/0/0/0 | formula (simulate: icicle-cannon) | full damage every 2.5 s, pierces a line: measured (ascension-bench) about 1x a Frost Keep on single monsters, 3-4x on clumps |
 | **Lone Scout** (`lone_scout`) | Uncommon | 10.0 | 22.5 | under | 10.0 / 10.0 / w34 | 1.00 · 1.00 | needs Lookout | 100/0/0/0/0 | estimated (simulate: lone-scout) | scout shots carry the mark's damage; depends on the Lookout's level |
 | **Chain Lightning** (`chain_lightning`) | Uncommon | 3.4 | 22.5 | under | 3.9 / 3.1 / w7 | 1.00 · 0.87 | needs Tesla Coil | 100/0/0/0/0 | formula (simulate: chain-lightning) | 20 chains reach further than the coil's pulse in dense waves (proxy) |
 | **Springald** (`springald`) | Rare | 27.1 | 30.0 |  | 67.1 / 3.5 / w1 | 1.00 · 0.43 | needs Ballista | 100/0/0/0/0 | formula (simulate: springald) | pierces up to 5 monsters, -20% each (proxy) |
 | **Strike Fighter** (`strike_fighter`) | Rare | 20.0 | 30.0 | under | 26.3 / 14.3 / w25 | 1.00 · 0.81 | needs Radar | 100/0/0/0/0 | formula (simulate: strike-fighter) | faster fire, tighter turns (proxy) |
-| **Nest of Bats** (`nest_of_bats`) | Rare | 17.0 | 30.0 | under | 16.6 / 17.7 / w40 | 1.00 · 0.92 | needs Vampire Lair | 100/0/0/0/0 | formula (simulate: nest-of-bats) | 10 bats biting once a second (proxy) |
+| **Nest of Bats** (`nest_of_bats`) | Rare | 17.7 | 30.0 | under | 17.4 / 18.5 / w40 | 1.00 · 0.92 | needs Vampire Lair | 100/0/0/0/0 | formula (simulate: nest-of-bats) | 10 bats biting for 15% every 1.5 s: about 2.7x a lair on single monsters, 1.9x on clumps (ascension-bench) |
 | **Supercharge** (`supercharge`) | Rare | 12.3 | 30.0 | under | 12.7 / 11.6 / w7 | 1.00 · 0.96 | needs Tesla Coil | 100/0/0/0/0 | formula (simulate: supercharge) | +50% speed for 2.5 s after each zap, longer than the coil's 2 s attack interval: always on near a coil (about 30% of the towers) |
-| **Cluster Munitions** (`cluster_munitions`) | Rare | 7.5 | 30.0 | under | 7.9 / 3.3 / w9 | 1.00 · 0.65 | needs Mortar | 100/0/0/0/0 | formula (simulate: cluster-munitions) | 5 bomblets at 70% damage and 60% radius |
+| **Cluster Munitions** (`cluster_munitions`) | Rare | 6.5 | 30.0 | under | 7.5 / 2.5 / w9 | 1.00 · 0.60 | needs Mortar | 100/0/0/0/0 | formula (simulate: cluster-munitions) | 5 bomblets at 55% damage and 60% radius: measured (ascension-bench) about 3x a Mortar on clumps |
 | **Proving Ground** (`test_ascension`) | Rare | – | 30.0 | unrated |  |  |  |  | unrated | development test ascension |
-| **Magma Lobber** (`magma_lobber`) | Epic | 33.3 | 37.5 |  | 48.2 / 28.2 / w9 | 1.00 · 0.89 | needs Flame Thrower | 100/0/0/0/0 | formula (simulate: magma-lobber) | 4x damage in a large blast plus pools (proxy) |
+| **Magma Lobber** (`magma_lobber`) | Epic | 34.9 | 37.5 |  | 36.9 / 27.9 / w16 | 1.00 · 0.88 | needs Flame Thrower | 100/0/0/0/0 | formula (simulate: magma-lobber) | 8x damage every 3 s in a large blast plus pools: measured (ascension-bench) about 3x a Flame Thrower, 2.6x on clumps |
 | **Hwacha** (`hwacha`) | Epic | 17.9 | 37.5 | under | 30.2 / 13.1 / w12 | 1.00 · 0.72 | needs Cannon | 100/0/0/0/0 | formula (simulate: hwacha) | 20 rockets at 55% landing within 1.5 of the target: about 2.2x a Cannon on one monster, up to 5.5x on a crowd |
-| **Carpet Bomber** (`carpet_bomber`) | Epic | 14.5 | 37.5 | under | 22.2 / 11.5 / w25 | 1.00 · 0.87 | needs Radar | 100/0/0/0/0 | formula (simulate: carpet-bomber) | 4x damage bombs in a line (proxy) |
+| **Carpet Bomber** (`carpet_bomber`) | Epic | 14.5 | 37.5 | under | 22.2 / 11.5 / w25 | 1.00 · 0.87 | needs Radar | 100/0/0/0/0 | formula (simulate: carpet-bomber) | 3x damage bombs in a line (proxy) |
 | **Bladestorm** (`bladestorm`) | Epic | 9.9 | 37.5 | under | 12.3 / 7.9 / w19 | 1.00 · 0.86 | needs Shredder | 100/0/0/0/0 | formula (simulate: bladestorm) | blades circling the Shredder (proxy) |
 | **Dead Man's Land** (`dead_mans_land`) | Epic | 1.1 | 37.5 | under | 1.0 / 1.1 / w39 | 1.00 · 0.93 | needs Encampment | 100/0/0/0/0 | formula (simulate: dead-mans-land) | mines stay and stack charges (proxy) |
 | **Sealed Fate** (`sealed_fate`) | Epic | 0.8 | 37.5 | under | 0.4 / 0.6 / w45 | 1.00 · 0.67 | needs Monument | 100/0/0/0/0 | formula (simulate: sealed-fate) | stabs grow to 3x instead of falling (proxy) |
@@ -131,7 +131,7 @@ Budgets: cards 2–6, Common 12, Uncommon 18, Rare 24, Epic 30, Legendary 36, My
 | **Mega Mortar** (`mega_mortar`) | Legendary | 14.9 | 45.0 | under | 28.2 / 6.5 / w7 | 1.00 · 0.59 | needs Mortar | 100/0/0/0/0 | formula (simulate: mega-mortar) | fused modules: bigger blasts (proxy) |
 | **Ley Line Network** (`ley_line_network`) | Legendary | 11.9 | 45.0 | under | 7.1 / 2.8 / w13 | 1.00 · 0.60 | needs Mana Siphons | 100/0/0/0/0 | formula (simulate: ley-lines) | about 6 mana/s more from a network (proxy) |
 | **Ritual of the Sun** (`ritual_of_the_sun`) | Mythical | 45.8 | 67.5 | under | 58.7 / 37.7 / w20 | 1.00 · 0.90 | needs Obelisk | 100/0/0/0/0 | formula (simulate: ritual-sun) | rings: the average damage on a large area (proxy) |
-| **War Blimp** (`war_blimp`) | Mythical | 33.1 | 67.5 | under | 43.4 / 25.8 / w25 | 1.00 · 0.86 | needs Radar | 100/0/0/0/0 | formula (simulate: war-blimp) | gatling and bombs over the thickest crowd, plus a deck slot (proxy) |
+| **War Blimp** (`war_blimp`) | Mythical | 29.3 | 67.5 | under | 35.4 / 22.3 / w25 | 1.00 · 0.85 | needs Radar | 100/0/0/0/0 | formula (simulate: war-blimp) | fast gatling (a bullet per 2 Radar shots at 25% damage) over the thickest crowd, no bombs, plus a deck slot (proxy; it measured about 45x a plain plane before the cuts) |
 
 ## Custom cards
 
@@ -144,23 +144,25 @@ Budgets: cards 2–6, Common 12, Uncommon 18, Rare 24, Epic 30, Legendary 36, My
 | **Field Repairs I** (`field_repairs`) | card | 15.4 | 2–6 | **over** | 23.6 / 14.4 / w2 | 1.00 · 0.95 |  | 0/0/0/100/0 | formula |  |
 | **Field Repairs II** (`field_repairs`) | card | 15.4 | 2–6 | **over** | 23.6 / 14.4 / w2 | 1.00 · 0.95 |  | 0/0/0/100/0 | formula |  |
 | **War Bonds** (`war_bonds`) | card | 14.0 | 2–6 | **over** | 12.3 / 2.6 / w10 | 1.00 · 0.64 |  | 0/0/100/0/0 | formula |  |
+| **Treasure Sense I** (`treasure_sense`) | card | 11.7 | 2–6 | **over** | 12.0 / 4.6 / w17 | 1.00 · 0.79 |  | 0/0/0/0/100 | formula | 5% per level-up card slot to become a treasure |
+| **Treasure Sense II** (`treasure_sense`) | card | 11.7 | 2–6 | **over** | 12.0 / 4.6 / w17 | 1.00 · 0.79 |  | 0/0/0/0/100 | formula | 5% per level-up card slot to become a treasure |
+| **Treasure Sense III** (`treasure_sense`) | card | 11.7 | 2–6 | **over** | 12.0 / 4.6 / w17 | 1.00 · 0.79 |  | 0/0/0/0/100 | formula | 5% per level-up card slot to become a treasure |
+| **Treasure Sense IV** (`treasure_sense`) | card | 11.7 | 2–6 | **over** | 12.0 / 4.6 / w17 | 1.00 · 0.79 |  | 0/0/0/0/100 | formula | 5% per level-up card slot to become a treasure |
+| **Treasure Sense V** (`treasure_sense`) | card | 11.7 | 2–6 | **over** | 12.0 / 4.6 / w17 | 1.00 · 0.79 |  | 0/0/0/0/100 | formula | 5% per level-up card slot to become a treasure |
 | **Royal Grant** (`royal_grant`) | card | 10.5 | 2–6 | **over** | 19.8 / 1.6 / w1 | 1.00 · 0.52 |  | 0/0/100/0/0 | formula |  |
 | **Lumber Mill** (`lumber_mill`) | card | 8.7 | 2–6 | **over** | 3.9 / 3.2 / w17 | 1.00 · 0.71 |  | 0/0/100/0/0 | formula |  |
-| **Treasure Sense I** (`treasure_sense`) | card | 7.8 | 2–6 | **over** | 8.0 / 3.1 / w17 | 1.00 · 0.79 |  | 0/0/0/0/100 | formula | 5% per level-up card slot to become a treasure |
-| **Treasure Sense II** (`treasure_sense`) | card | 7.8 | 2–6 | **over** | 8.0 / 3.1 / w17 | 1.00 · 0.79 |  | 0/0/0/0/100 | formula | 5% per level-up card slot to become a treasure |
-| **Treasure Sense III** (`treasure_sense`) | card | 7.8 | 2–6 | **over** | 8.0 / 3.1 / w17 | 1.00 · 0.79 |  | 0/0/0/0/100 | formula | 5% per level-up card slot to become a treasure |
-| **Treasure Sense IV** (`treasure_sense`) | card | 7.8 | 2–6 | **over** | 8.0 / 3.1 / w17 | 1.00 · 0.79 |  | 0/0/0/0/100 | formula | 5% per level-up card slot to become a treasure |
-| **Treasure Sense V** (`treasure_sense`) | card | 7.8 | 2–6 | **over** | 8.0 / 3.1 / w17 | 1.00 · 0.79 |  | 0/0/0/0/100 | formula | 5% per level-up card slot to become a treasure |
+| **Cartographer I** (`cartographer`) | card | 7.5 | 2–6 | **over** | 7.7 / 2.9 / w17 | 1.00 · 0.79 |  | 0/0/0/0/100 | formula |  |
+| **Cartographer II** (`cartographer`) | card | 7.5 | 2–6 | **over** | 7.7 / 2.9 / w17 | 1.00 · 0.79 |  | 0/0/0/0/100 | formula |  |
 | **Bounty Hunters** (`bounty_hunters`) | card | 6.6 | 2–6 | **over** | 3.0 / 1.2 / w15 | 1.00 · 0.62 |  | 0/0/100/0/0 | formula |  |
 | **Undivided Attention** (`undivided_attention`) | card | 5.7 | 2–6 |  | 13.5 / 9.1 / w1 | 0.20 · 0.64 | Tall | 100/0/0/0/0 | formula |  |
 | **Trade Route I** (`trade_route`) | card | 5.4 | 2–6 |  | 4.8 / 0.9 / w10 | 1.00 · 0.63 |  | 0/0/100/0/0 | formula |  |
 | **Trade Route II** (`trade_route`) | card | 5.4 | 2–6 |  | 4.8 / 0.9 / w10 | 1.00 · 0.63 |  | 0/0/100/0/0 | formula |  |
 | **Trade Route III** (`trade_route`) | card | 5.4 | 2–6 |  | 4.8 / 0.9 / w10 | 1.00 · 0.63 |  | 0/0/100/0/0 | formula |  |
-| **Cartographer I** (`cartographer`) | card | 4.7 | 2–6 |  | 4.8 / 1.8 / w17 | 1.00 · 0.79 |  | 0/0/0/0/100 | formula |  |
-| **Cartographer II** (`cartographer`) | card | 4.7 | 2–6 |  | 4.8 / 1.8 / w17 | 1.00 · 0.79 |  | 0/0/0/0/100 | formula |  |
 | **Old Growth I** (`old_growth`) | card | 4.5 | 2–6 |  | 2.0 / 1.6 / w17 | 1.00 · 0.70 |  | 0/0/100/0/0 | formula | more trees, more chops (estimated) |
 | **Old Growth II** (`old_growth`) | card | 4.5 | 2–6 |  | 2.0 / 1.6 / w17 | 1.00 · 0.70 |  | 0/0/100/0/0 | formula | more trees, more chops (estimated) |
 | **Master Mason** (`master_mason`) | card | 3.3 | 2–6 |  | 1.4 / 1.9 / w19 | 1.00 · 0.75 |  | 0/0/100/0/0 | formula |  |
+| **Wider Hand I** (`wider_hand`) | card | 2.0 | 2–6 |  | 2.2 / 0.7 / w1 | 1.00 · 0.77 |  | 0/0/0/0/100 | formula |  |
+| **Wider Hand II** (`wider_hand`) | card | 2.0 | 2–6 |  | 2.2 / 0.7 / w1 | 1.00 · 0.77 |  | 0/0/0/0/100 | formula |  |
 | **Restless Dead I** (`restless_dead`) | card | 2.0 | 2–6 |  | 2.0 / 2.0 / w1 | 1.00 · 1.00 | needs Haunted House | 100/0/0/0/0 | estimated | more graves for Haunted Houses |
 | **Restless Dead II** (`restless_dead`) | card | 2.0 | 2–6 |  | 2.0 / 2.0 / w1 | 1.00 · 1.00 | needs Haunted House | 100/0/0/0/0 | estimated | more graves for Haunted Houses |
 | **Forgotten Shrines I** (`forgotten_shrines`) | card | 2.0 | 2–6 |  | 2.0 / 2.0 / w1 | 1.00 · 1.00 | needs University | 100/0/0/0/0 | estimated | more shrines for Universities |
@@ -170,8 +172,6 @@ Budgets: cards 2–6, Common 12, Uncommon 18, Rare 24, Epic 30, Legendary 36, My
 | **Ley Lines I** (`ley_lines`) | card | 2.0 | 2–6 |  | 2.0 / 2.0 / w1 | 1.00 · 1.00 | needs Mana Siphon | 100/0/0/0/0 | estimated | more mana crystals for Siphons |
 | **Ley Lines II** (`ley_lines`) | card | 2.0 | 2–6 |  | 2.0 / 2.0 / w1 | 1.00 · 1.00 | needs Mana Siphon | 100/0/0/0/0 | estimated | more mana crystals for Siphons |
 | **Bulk Discount** (`bulk_discount`) | card | 1.4 | 2–6 | under | 0.1 / 1.8 / w33 | 1.00 · 0.61 |  | 0/0/100/0/0 | formula |  |
-| **Wider Hand I** (`wider_hand`) | card | 1.3 | 2–6 | under | 1.5 / 0.5 / w1 | 1.00 · 0.77 |  | 0/0/0/0/100 | formula |  |
-| **Wider Hand II** (`wider_hand`) | card | 1.3 | 2–6 | under | 1.5 / 0.5 / w1 | 1.00 · 0.77 |  | 0/0/0/0/100 | formula |  |
 | **Compound Interest I** (`compound_interest`) | card | 0.9 | 2–6 | under | 0.8 / 0.4 / w15 | 1.00 · 0.78 |  | 0/0/100/0/0 | formula |  |
 | **Compound Interest II** (`compound_interest`) | card | 0.9 | 2–6 | under | 0.8 / 0.4 / w15 | 1.00 · 0.78 |  | 0/0/100/0/0 | formula |  |
 | **Investment** (`investment`) | card | 0.7 | 2–6 | under | 0.9 / -1.3 / w12 | 1.00 · 0.62 |  | 0/0/100/0/0 | formula |  |
