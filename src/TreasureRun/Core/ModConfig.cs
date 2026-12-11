@@ -21,6 +21,7 @@ namespace TreasureRun.Core
         public static ConfigEntry<bool> LoadingAnimation { get; private set; }
         public static ConfigEntry<bool> DragToBuild { get; private set; }
         public static ConfigEntry<bool> SpeedButton { get; private set; }
+        public static ConfigEntry<bool> ResponsiveTargeting { get; private set; }
         public static ConfigEntry<UnityEngine.KeyCode> SpeedKey { get; private set; }
         public static ConfigEntry<int> HwachaRockets { get; private set; }
         public static ConfigEntry<bool> PoiEnabled { get; private set; }
@@ -45,6 +46,10 @@ namespace TreasureRun.Core
                 "Also in the in-game Options menu.");
             SpeedButton = config.Bind("General", "SpeedButton", true,
                 "Show the game speed button (1x, 2x, 5x) at the bottom right of the game screen, in every mode.");
+            ResponsiveTargeting = config.Bind("General", "ResponsiveTargeting", true,
+                "Towers see a monster entering their range the same physics step (vanilla: every 0.25-1 s), drop a target that " +
+                "died or left their range at once, rank their targets anew every 0.2 s and start each wave ready to fire. " +
+                "Uses one shared grid of the monsters instead of a physics query per tower. In every mode.");
             SpeedKey = config.Bind("General", "SpeedKey", UnityEngine.KeyCode.F,
                 "Key that cycles the game speed (1x, 2x, 5x), like the speed button.");
             HwachaRockets = config.Bind("Ascensions", "HwachaRockets", 20,

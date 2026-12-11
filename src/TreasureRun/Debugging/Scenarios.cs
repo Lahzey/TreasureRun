@@ -205,6 +205,7 @@ namespace TreasureRun.Debugging
             new BallistaDpsScenario(),
             new AscensionAttachScenario(),
             new PaintBuildScenario(),
+            new TargetingScenario(),
             new WaveScenario(),
             new SimCalibrationScenario(),
             new RecordingScenario(),
@@ -214,6 +215,8 @@ namespace TreasureRun.Debugging
             new UnlockDrawScenario(),
             new BearerScenario(),
             new AscensionBenchScenario(),
+            new PerfStressScenario(),
+            new HealthBarBenchScenario(),
         }.Concat(Phase1Scenarios.All).Concat(Phase2Scenarios.All).Concat(Phase3Scenarios.All).Concat(BalanceScenarios.All).Concat(PoiScenarios.All).ToList();
 
         private static Runner runner;

@@ -218,9 +218,10 @@ namespace TreasureRun.Ascensions.Phase2
         {
             Tower t = Tower;
             Enemy target = Phase2Kit.Target(t);
-            if (!Combat.IsAlive(target) && SpawnManager.instance != null && Time.time >= nextRetarget)
+            if (!Combat.IsAlive(target) && SpawnManager.instance != null && Time.time >= nextRetarget && !Targeting.TowerTargeting.Enabled)
             {
-                // Vanilla towers re-detect every 0.25–1 s; the beam swings to the next monster right away.
+                // Only with vanilla targeting (setting ResponsiveTargeting off), which re-detects every 0.25–1 s: the beam
+                // swings to the next monster right away. Responsive targeting already retargets on the next physics step.
                 nextRetarget = Time.time + RetargetInterval;
                 t.DetectEnemies();
                 target = Phase2Kit.Target(t);

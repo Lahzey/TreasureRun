@@ -498,6 +498,46 @@ namespace TreasureRun.UI
                 Debugging.AscensionBenchScenario.Only.AddRange(a);
                 Debugging.Scenarios.Start("ascension-bench");
             });
+            Add("perf", "perf start | report | reset | stop | stress [wave] [towers] [seconds] [speed] [toughness] | bars [count] [modes: vanilla shared none]",
+                "Frame profiler: times every Update of the game and the mod (#perf lines). stress: a late wave on a busy map, measured.", false, a =>
+            {
+                string sub = Arg(a, 0, "report");
+                var ci = System.Globalization.CultureInfo.InvariantCulture;
+                switch (sub)
+                {
+                    case "start": Print(Debugging.FrameProfiler.Start()); break;
+                    case "reset": Debugging.FrameProfiler.Reset(); Print("Profiler counters cleared."); break;
+                    case "stop": Print(Debugging.FrameProfiler.Report()); Debugging.FrameProfiler.Stop(); break;
+                    case "cap":
+                        UI.HealthBarSegments.Enabled = Arg(a, 1, "1") != "0";
+                        Print($"Health bar segment cap {(UI.HealthBarSegments.Enabled ? "on" : "off")} (monsters spawned from now on).");
+                        break;
+                    case "segments":
+                    {
+                        // Health bar segments (tiles) of the monsters now: maxHp in bar units.
+                        var segs = SpawnManager.instance.currentEnemies.Where(e => e != null && e.healthBar != null)
+                            .Select(e => (name: e.gameObject.name, seg: e.healthBar.maxHp)).OrderBy(x => x.seg).ToList();
+                        if (segs.Count == 0) { Print("No monsters."); break; }
+                        Print($"#segments {segs.Count} monsters: min {segs[0].seg:0.#}, median {segs[segs.Count / 2].seg:0.#}, max {segs[segs.Count - 1].seg:0.#} ({segs[segs.Count - 1].name}); " +
+                              string.Join(", ", segs.GroupBy(x => x.name.Replace("(Clone)", "")).Select(g => $"{g.Key} {g.Average(x => x.seg):0.#}")));
+                        break;
+                    }
+                    case "bars":
+                        if (a.Length > 1) Debugging.HealthBarBenchScenario.Count = int.Parse(a[1]);
+                        if (a.Length > 2) Debugging.HealthBarBenchScenario.Modes = a.Skip(2).ToArray();
+                        Debugging.Scenarios.Start("perf-bars");
+                        break;
+                    case "stress":
+                        if (a.Length > 1) Debugging.PerfStressScenario.Wave = int.Parse(a[1]);
+                        if (a.Length > 2) Debugging.PerfStressScenario.Towers = int.Parse(a[2]);
+                        if (a.Length > 3) Debugging.PerfStressScenario.Seconds = float.Parse(a[3], ci);
+                        if (a.Length > 4) Debugging.PerfStressScenario.Speed = float.Parse(a[4], ci);
+                        if (a.Length > 5) Debugging.PerfStressScenario.Toughness = float.Parse(a[5], ci);
+                        Debugging.Scenarios.Start("perf-stress");
+                        break;
+                    default: Print(Debugging.FrameProfiler.Report()); break;
+                }
+            });
             Add("scenario", "scenario [name|all]","Runs in-game test scenarios (results in out.txt); no name lists them.", true, a =>
             {
                 if (a.Length == 0)

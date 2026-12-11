@@ -151,6 +151,9 @@ The balance report is regenerated with it: 36 items over budget and 470 under (3
   - Several lanes: the size is fixed at the lane share when its first wave starts; later splits elsewhere don't change it.
 - **Uncalibrated:** `RuneTowerShare` 3, `KillShare` 1, `FillDelay` 4, `GoldFactor` 1.5.
 
+## Responsive targeting (2026-12-11)
+- Towers now target a monster the physics step it enters their range (vanilla took 0.36–0.43 s on average, up to 0.7 s), drop dead or departed targets at once and start every wave ready to fire. Defenses get a little stronger, most on fast monsters crossing a range edge and on early multi-lane waves (the reason for the change: wave-1 monsters on an unbuilt lane walked past). The next bot batch (big test) shows how much; the wave curve and the bot's own normal-mode baseline were measured with vanilla targeting.
+
 ## Custom waves (M8.5)
 
 From W2 ([custom-waves-plan.md](custom-waves-plan.md) §12, [wave-report.md](wave-report.md)). The curve is computed, not measured: **B4 (the simulation) checks all of it**.
